@@ -1,4 +1,4 @@
-**Discord Chat/Server Invite :** https://discord.gg/ysXeRSwjcb
+**Discord Chat/Server Invite :** [https://discord.gg/ysXeRSwjcb](https://discord.gg/jWqfndmDCb)
 **Trello Board Link :** https://trello.com/invite/b/6998de99d6c5b6049de1a555/ATTI13b6b21f6afbf72d9af19c8337d75e4aEF8FA503/testify
 
 | Full Name             | Section | Student ID | Email                | Best Way to Contact | Discord Username |
