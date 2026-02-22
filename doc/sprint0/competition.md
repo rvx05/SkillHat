@@ -16,3 +16,4 @@
 *   **Cons:** 
     *   **No Long-Term Tracking:** It treats every session independently. It does not track user's mastery over time or remember which questions they got wrong last week to force them to review them today.
     *   **No Gamification:** It lacks the "Streaks" or "Leaderboards" that **users** needs to stay motivated.
+
