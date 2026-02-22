@@ -9,8 +9,6 @@
 
 | Rahul Verma           | M       | 221076039  | rv05@my.yorku.ca     | Discord             | rvx05            |
 
-|                       |         |            |                      |                     |                  |
-
-|                       |         |            |                      |                     |                  |
-
 | Dev Mineshkumar Patel | M       | 220112231  | devx2809@my.yorku.ca |  Email              | devx.28          |
+
+|                       |         |            |                      |                     |                  |
