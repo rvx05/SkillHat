@@ -36,7 +36,7 @@ Our goal is to create a transparent, trust-based ecosystem where speed meets qua
 **Frontend:**
 - **Framework:** Next.js (React)
 - **Styling:** Tailwind CSS
-- **State Management:** Context API / Zustand
+<!-- **State Management:** Context API / Zustand-->
 
 **Backend:**
 - **Runtime:** Node.js
@@ -55,7 +55,7 @@ Follow these instructions to set up the development environment locally.
 Ensure you have the following installed:
 - [Node.js](https://nodejs.org/) (v18 or higher)
 - [Git](https://git-scm.com/)
-- A PostgreSQL connection string (Contact the Tech Lead for the `.env` credentials)
+- A PostgreSQL connection string
 
 ### Step 1: Clone the Repository
 ```bash
