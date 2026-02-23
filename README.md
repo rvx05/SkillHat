@@ -59,8 +59,8 @@ Ensure you have the following installed:
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/YOUR_ORG/SkillHat.git
-cd SkillHat
+git clone https://github.com/EECS3311W26/testify.git
+cd testify
 ```
 
 ### Step 2: Install Dependencies
