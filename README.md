@@ -1,59 +1,167 @@
-# Testify: Adaptive AI Study Companion
+# 🎩 SkillHat
 
-## Motivation and Project Description
-Static study materials, such as PDF worksheets and textbook questions, are often outdated and fail to provide real-time feedback. Students frequently struggle to identify their specific knowledge gaps or track their progress over time. **Testify** addresses this by providing an intelligent, adaptive platform that "remembers" user performance. It utilizes Artificial Intelligence to convert raw course notes into interactive quizzes, employing spaced repetition algorithms to ensure users master difficult concepts through targeted practice.
+> **Hyper-local, Real-time Gig Marketplace connecting homeowners with skilled tradespeople.**
 
-## Key Features
-*   **Image-to-Quiz:** Instantly convert uploaded images of notes or syllabi into interactive quizzes.
-*   **Smart Tracking:** The system records every answer, creating a database of user strengths and weaknesses.
-*   **Spaced Repetition:** An algorithm prioritizes questions answered incorrectly, ensuring they appear more frequently until mastery is achieved.
-*   **Analytics Dashboard:** A visual representation of learning progress, highlighting specific topics that require further review.
+![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
+![Tech Stack](https://img.shields.io/badge/stack-PERN-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## Installation
-To run this project locally, follow these steps:
+---
+
+## 📖 Table of Contents
+1. [Motivation & Project Description](#-motivation--project-description)
+2. [Tech Stack](#-tech-stack)
+3. [Installation & Setup](#-installation--setup)
+4. [Contribution Guidelines](#-contribution-guidelines)
+<!--5. [Project Documents](#-project-documents)-->
+
+---
+
+## 💡 Motivation & Project Description
+
+**Why SkillHat exists:**
+Finding reliable help for urgent domestic issues (like a burst pipe or a power outage) is currently inefficient. Agencies have long lead times, and classified ads lack verification. **SkillHat** bridges this gap by utilizing geolocation technology to connect customers with verified skilled workers in their immediate vicinity.
+
+**What it does:**
+SkillHat is a full-stack web application designed to facilitate real-time connections. 
+- **For Customers:** It solves the problem of urgency by allowing instant requests for nearby help, complete with real-time tracking and secure payments.
+- **For Workers:** It solves the problem of visibility by pushing job alerts to them based on their current location, maximizing their earning potential.
+
+Our goal is to create a transparent, trust-based ecosystem where speed meets quality through a robust rating and verification system.
+
+---
+
+## 🛠 Tech Stack
+
+**Frontend:**
+- **Framework:** Next.js (React)
+- **Styling:** Tailwind CSS
+- **State Management:** Context API / Zustand
+
+**Backend:**
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** PostgreSQL (via Neon Tech)
+- **ORM:** Prisma
+- **Real-time:** Socket.io
+
+---
+
+## 🚀 Installation & Setup
+
+Follow these instructions to set up the development environment locally.
 
 ### Prerequisites
-*   Node.js (v14 or higher)
-*   Python 3.9+ or Node.js (depending on Backend choice)
-*   Docker (for PostgreSQL/MongoDB database)
+Ensure you have the following installed:
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [Git](https://git-scm.com/)
+- A PostgreSQL connection string (Contact the Tech Lead for the `.env` credentials)
 
-### Setup Steps
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/YOUR_ORG/SkillHat.git
+cd SkillHat
+```
 
-1.  **Clone the Repository:**
-    ```bash
-    git clone https://github.com/EECS3311W26/testify.git
-    cd testify
-    ```
+### Step 2: Install Dependencies
 
-2.  **Database Setup:**
-    Start the database container using Docker.
-    ```bash
-    docker-compose up -d db
-    ```
+This project uses a monorepo structure (frontend and backend). You must install dependencies for both.
 
-3.  **Backend Setup:**
-    Navigate to the backend directory and install dependencies.
-    ```bash
-    cd backend
-    npm install
-    # or if using Python: pip install -r requirements.txt
-    npm start
-    # or: python main.py
-    ```
+Frontend:
+```bash
+cd frontend
+npm install
+```
 
-4.  **Frontend Setup:**
-    Open a new terminal, navigate to the frontend directory, and start the client.
-    ```bash
-    cd frontend
-    npm install
-    npm start
-    ```
+Backend:
+Open a new terminal tab:
+```bash
+cd backend
+npm install
+```
 
-## Contribution
-We follow the **Agile** workflow and welcome contributions. To contribute:
+### Step 3: Environment Configuration
 
-1.  Navigate to the **Product Backlog** (Issues tab) and select a task.
-2.  Create a new branch for your feature: `git checkout -b feature/your-feature-name`.
-3.  Commit your changes with clear messages.
-4.  Push your branch to the repository.
-5.  Open a **Pull Request** for code review.
+Create a .env file in the backend directory.
+```bash
+# Inside /backend
+touch .env
+```
+
+Add the following variables (ask the team lead for the actual values):
+```bash
+PORT=5000
+DATABASE_URL="postgres://user:password@cloud-host:5432/skillhat_db"
+JWT_SECRET="your_secret_key"
+```
+
+### Step 4: Database Migration
+
+Initialize the database using Prisma.
+```bash
+# Inside /backend
+npx prisma generate
+npx prisma db push
+```
+
+### Step 5: Run the Application
+
+You need to run both the backend and frontend terminals simultaneously.
+
+#### Terminal 1 (Backend):
+```bash
+cd backend
+npm run dev
+# Backend should run on http://localhost:5000
+```
+#### Terminal 2 (Frontend):
+```bash
+cd frontend
+npm run dev
+# Frontend should run on http://localhost:5000
+```
+
+### 🤝 Contribution Guidelines
+
+We follow a strict Git workflow to ensure code quality and prevent conflicts.
+#### 1. Issue Tracking
+
+Before writing code, ensure there is a card on the Product Backlog (Trello/GitHub Projects) assigned to you.
+#### 2. Branching Strategy
+
+Never push directly to main. Create a new branch for every feature or fix:
+
+- Feature: feature/feature-name (e.g., feature/login-page)
+- Bugfix: fix/bug-name (e.g., fix/map-rendering)
+
+```bash
+git checkout -b feature/my-new-feature
+```
+
+### 3. Commit Messages
+
+Write clear, descriptive commit messages.
+
+```bash
+git commit -m "Added user authentication middleware"
+```
+
+### 4. Pull Requests (PR)
+
+1. Push your branch to GitHub: git push origin feature/my-new-feature
+2. Open a Pull Request against the main branch.
+3. Request a code review from at least one other team member.
+4. Once approved, merge the PR.
+
+
+<!--📂 Project Documents
+
+For detailed information regarding the project planning and architecture, please refer to the following documents:
+
+    Summary & Objectives – Overview of users, scenarios, and design principles.
+    Product Backlog – User stories and feature prioritization for Release 1.
+    Competition Analysis – Analysis of market competitors.
+    Personas – Detailed profiles of our target users.
+    Process – Team roles, meeting schedules, and decision-making framework.
+    Definition of Done – Criteria for completing user stories.
+-->
