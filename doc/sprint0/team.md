@@ -14,4 +14,4 @@
 
 | Dev Mineshkumar Patel | M       | 220112231  | devx2809@my.yorku.ca |  Email              | devx.28          |
 
-|                       |         |            |                      |                     |                  |
+| Angad Ahluwalia       | M       | 220997193  | angada05@my.yorku.ca | Email               | mrawesome0602    |
