@@ -2,9 +2,9 @@
 
 > **Hyper-local, Real-time Gig Marketplace connecting homeowners with skilled tradespeople.**
 
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
+<!--![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Tech Stack](https://img.shields.io/badge/stack-PERN-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-MIT-green)-->
 
 ---
 
