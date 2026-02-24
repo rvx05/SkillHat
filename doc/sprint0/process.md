@@ -31,9 +31,9 @@ Technical choices—such as choosing the techn stack—were made together, with 
 
 The priority of user stores was determined based on need for our app, implementation difficulty, and expected user impact.
 
-The most important features for our app (Registration, Login, Worker Verification, Jobs) were given more priority as they are essential to our app. Less important features (Rating System, Earnings, Job History, Account Deletion) were lower on our list as they seemed as additional optional features and were not necessarily part of the core identity of our app.
+The most important features for our app (Registration, Login, Worker Verification, Jobs) were given priority as they are essential to our app. Less important features (Rating System, Earnings, Job History, Account Deletion) were lower on our list as they seemed as additional optional features and were not necessarily part of the core identity of our app.
 
-The priority rankings were established collaboratively during the creation of the product backlog, with each story assessed based on whether it was necessary for a minimum viable product (MVP), its dependencies on other features, the anticipated value it would deliver to primary users such as customers and service providers, and the estimated complexity of implementation.
+The importance of each individual user story was established collaboratively during the creation of the product backlog, with each story assessed based on whether it was necessary for a minimum viable product (MVP), its dependencies on other features, the anticipated value it would deliver to primary users such as customers and service providers, and the estimated complexity of implementation.
 
 Rankings for user stories were assigned through group discussion and consensus. The team talked through each story, shared perspectives on effort and complexity, and agreed on a value without requiring formal voting rounds. This approach kept the process efficient while ensuring all members had input.
 
@@ -62,6 +62,7 @@ After our experience in this sprint, the teams plans to do a couple of things be
 - Create and enforce smaller internal deadlines apart from official submission limit.
 - Attend weekly standout meetings to ensure everybody in on the same page and good interacation.
 - Divide work in pairs (instead of individually) to reduce workload and ensure quality submission of delivarables.
+
 
 
 
