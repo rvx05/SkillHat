@@ -8,7 +8,7 @@ Our team had five members where responsibilities were distributed based on indiv
 |--------|--------------------------|
 | Saurav | process.md, team.md, initial idea development |
 | Khushi | competition.md, summary.md, final idea development |
-| Rahul | Initial setup (Frontend + Backed), summary.md |
+| Rahul | Initial setup (Frontend + Backed), README.md |
 | Dev | personas.md, PB.md, user interface.png  |
 | Angad | Setting up groupchats (Discord + WhatsApp), team.md |
 | Everyone | done.md, team expectations agreement, proofreading |
@@ -62,6 +62,7 @@ After our experience in this sprint, the teams plans to do a couple of things be
 - Create and enforce smaller internal deadlines apart from official submission limit.
 - Attend weekly standout meetings to ensure everybody in on the same page and good interacation.
 - Divide work in pairs (instead of individually) to reduce workload and ensure quality submission of delivarables.
+
 
 
 
