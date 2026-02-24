@@ -1,4 +1,4 @@
-# SkillHat Sprint 0 Process
+# SkillHat Process
 
 ## Team Organization
 
@@ -67,6 +67,7 @@ After our experience in this sprint, the teams plans to do a couple of things be
 - Create and enforce smaller internal deadlines apart from official submission limit.
 - Attend weekly standout meetings to ensure everybody in on the same page and good interacation.
 - Divide work in pairs (instead of individually) to reduce workload and ensure quality submission of delivarables.
+
 
 
 
