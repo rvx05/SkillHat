@@ -1,6 +1,6 @@
 # SkillHat
 
-> **Hyper-local, Real-time Gig Marketplace connecting homeowners with skilled tradespeople.**
+**Hyper-local, Real-time Gig Marketplace connecting homeowners with skilled tradespeople.**
 
 <!--![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Tech Stack](https://img.shields.io/badge/stack-PERN-blue)
@@ -31,7 +31,7 @@ Our goal is to create a transparent, trust-based ecosystem where speed meets qua
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 **Frontend:**
 - **Framework:** Next.js (React)
