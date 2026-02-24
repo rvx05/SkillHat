@@ -7,25 +7,23 @@ The team consists of five members with responsibilities distributed based on ind
 | Member | Primary Responsibilities |
 |--------|--------------------------|
 | Saurav | process.md, team.md, initial idea development |
-| Khushi | competition.md, initial idea development |
-| Rahul | [Role/Deliverable] |
-| Dev |  |
-| Angad | Setting up groupchats (Discord + WhatsApp |
+| Khushi | competition.md, summary.md, final idea development |
+| Rahul | Initial setup (Frontend + Backed), summary.md |
+| Dev | personas.md, user interface.png  |
+| Angad | Setting up groupchats (Discord + WhatsApp, tean.nd |
 | Everyone | done.md, team expectations agreement, proofreading |
 
-Regular communication was done thorugh a dedicated WhatsApp group for quick, informal updates and a Discord server for more structured discussions and document sharing. GitHub was used for version control and collaborative documentation throughout the sprint.
-
-This structure gave each deliverable a clear owner while keeping the entire team accountable for overall project quality.
+Regular communication was done thorugh a dedicated WhatsApp group for inital discussions and a Discord server for more structured debates and document sharing. GitHub was used for version control and collaborative documentation throughout the sprint.
 
 ---
 
 ## Decision Making
 
-Decisions during Sprint 0 were made through open team discussion aimed at reaching consensus before moving forward.
+Decisions during Sprint 0 were made using our groupchat and involved the input of all members of the team.
 
-At the initial meeting, each member proposed and evaluated project ideas. The team assessed options based on real-world relevance, technical feasibility within the semester, alignment with course requirements for a full-stack architecture, and overall team interest. The service marketplace concept — connecting customers with local skilled workers such as plumbers, cleaners, and electricians — was selected because it addresses a genuine everyday need while remaining well-scoped for the project timeline.
+In our first meeting, we all provided various ideas and then held a vote for which one seemed most worthwhile. In the end we decided to make an AI sample test maker using a ChatGPT/Claude API. However we soon realised that this felt a bit basic and thus decided to return to the drawing board. In the end we came up with our current idea and decided to move forward with it.
 
-Technical decisions, including the choice of tech stack and system architecture, were made collaboratively with preference given to tools familiar to the team in order to reduce onboarding overhead. When differing opinions arose, the team discussed trade-offs openly until a shared direction was agreed upon. Formal voting was not required, as consensus was consistently reachable through discussion.
+Technical choices—such as choosing the techn stack—were made together, with priority given to tools the team already knew well to minimize onboarding effort. When disagreements occurred, the team openly evaluated the trade-offs and worked through them together until reaching a common understanding. Because discussions consistently led to alignment, there was no need for formal voting.
 
 ---
 
@@ -93,3 +91,4 @@ For the next phase, the team plans to:
 - Better synchronize technical work with documentation updates
 
 These adjustments are intended to support a smooth transition from planning into active development and delivery.
+
