@@ -1,4 +1,4 @@
-# 🎩 SkillHat
+# SkillHat
 
 > **Hyper-local, Real-time Gig Marketplace connecting homeowners with skilled tradespeople.**
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 1. [Motivation & Project Description](#-motivation--project-description)
 2. [Tech Stack](#-tech-stack)
 3. [Installation & Setup](#-installation--setup)
@@ -17,7 +17,7 @@
 
 ---
 
-## 💡 Motivation & Project Description
+## Motivation & Project Description
 
 **Why SkillHat exists:**
 Finding reliable help for urgent domestic issues (like a burst pipe or a power outage) is currently inefficient. Agencies have long lead times, and classified ads lack verification. **SkillHat** bridges this gap by utilizing geolocation technology to connect customers with verified skilled workers in their immediate vicinity.
@@ -47,7 +47,7 @@ Our goal is to create a transparent, trust-based ecosystem where speed meets qua
 
 ---
 
-## 🚀 Installation & Setup
+## Installation & Setup
 
 Follow these instructions to set up the development environment locally.
 
@@ -121,7 +121,7 @@ npm run dev
 # Frontend should run on http://localhost:5000
 ```
 
-### 🤝 Contribution Guidelines
+### Contribution Guidelines
 
 We follow a strict Git workflow to ensure code quality and prevent conflicts.
 #### 1. Issue Tracking
@@ -154,7 +154,7 @@ git commit -m "Added user authentication middleware"
 4. Once approved, merge the PR.
 
 
-<!--📂 Project Documents
+<!-- Project Documents
 
 For detailed information regarding the project planning and architecture, please refer to the following documents:
 
