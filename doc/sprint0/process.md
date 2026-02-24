@@ -10,7 +10,7 @@ Our team had five members where responsibilities were distributed based on indiv
 | Khushi | competition.md, summary.md, final idea development |
 | Rahul | Initial setup (Frontend + Backed), summary.md |
 | Dev | personas.md, PB.md, user interface.png  |
-| Angad | Setting up groupchats (Discord + WhatsApp, team.nd |
+| Angad | Setting up groupchats (Discord + WhatsApp), team.md |
 | Everyone | done.md, team expectations agreement, proofreading |
 
 Regular communication was done thorugh a dedicated WhatsApp group for inital discussions and a Discord server for more structured debates and document sharing. GitHub was used for version control and collaborative documentation throughout the sprint.
@@ -29,18 +29,13 @@ Technical choices—such as choosing the techn stack—were made together, with 
 
 ## Prioritizing User Stories
 
-User stories were prioritized based on functional necessity, feature dependencies, and expected user impact.
+The priority of user stores was determined based on need for our app, implementation difficulty, and expected user impact.
 
-Core features required for a working system — such as user registration, service listing, and search/filtering by location — were assigned the highest priority as they underpin all other functionality. Secondary features like ratings and reviews, booking history, and messaging between users were ranked lower since they depend on the foundational layer being in place first.
+The most important features for our app (Registration, Login, Worker Verification, Jobs) were given more priority as they are essential to our app. Less important features (Rating System, Earnings, Job History, Account Deletion) were lower on our list as they seemed as additional optional features and were not necessarily part of the core identity of our app.
 
-Priorities were determined collectively during product backlog construction. Stories were evaluated according to:
+The priority rankings were established collaboratively during the creation of the product backlog, with each story assessed based on whether it was necessary for a minimum viable product (MVP), its dependencies on other features, the anticipated value it would deliver to primary users such as customers and service providers, and the estimated complexity of implementation.
 
-- Whether the feature is essential for a minimal working system
-- Dependencies on other features
-- Expected value to primary users (customers and service providers)
-- Estimated implementation complexity
-
-Point estimates for user stories were assigned through group discussion and consensus. The team talked through each story, shared perspectives on effort and complexity, and agreed on a value without requiring formal voting rounds. This approach kept the process efficient while ensuring all members had input.
+Rankings for user stories were assigned through group discussion and consensus. The team talked through each story, shared perspectives on effort and complexity, and agreed on a value without requiring formal voting rounds. This approach kept the process efficient while ensuring all members had input.
 
 ---
 
@@ -67,6 +62,7 @@ After our experience in this sprint, the teams plans to do a couple of things be
 - Create and enforce smaller internal deadlines apart from official submission limit.
 - Attend weekly standout meetings to ensure everybody in on the same page and good interacation.
 - Divide work in pairs (instead of individually) to reduce workload and ensure quality submission of delivarables.
+
 
 
 
