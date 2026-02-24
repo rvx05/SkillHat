@@ -9,8 +9,8 @@ Our team had five members where responsibilities were distributed based on indiv
 | Saurav | process.md, team.md, initial idea development |
 | Khushi | competition.md, summary.md, final idea development |
 | Rahul | Initial setup (Frontend + Backed), summary.md |
-| Dev | personas.md, user interface.png  |
-| Angad | Setting up groupchats (Discord + WhatsApp, tean.nd |
+| Dev | personas.md, PB.md, user interface.png  |
+| Angad | Setting up groupchats (Discord + WhatsApp, team.nd |
 | Everyone | done.md, team expectations agreement, proofreading |
 
 Regular communication was done thorugh a dedicated WhatsApp group for inital discussions and a Discord server for more structured debates and document sharing. GitHub was used for version control and collaborative documentation throughout the sprint.
@@ -48,48 +48,25 @@ Point estimates for user stories were assigned through group discussion and cons
 
 The team held formal meetings during Sprint 0 supplemented by continuous async communication through WhatsApp and Discord.
 
-### Sprint 0 Meetings
+Aditionally we had an in-person meeting to discuss the change from the inital project idea (Testify) to our current idea (SkillHat). The meeting took us approximately 30 minutes in total as we first had to make the final decision of changing idea AND also come up with a new idea.
 
-| Date | Format | Duration | Key Topics |
-|------|--------|----------|------------|
-| [Date 1] | [Google Meet / In-person] | Approx. [X] minutes | Project idea selection, tech stack decision, role assignment |
-| [Date 2] | [Google Meet / In-person] | Approx. [X] minutes | Status review, backlog refinement, final coordination |
-
-Between meetings, the team used WhatsApp for quick check-ins and time-sensitive updates, and Discord for longer discussions, file sharing, and sprint planning conversations.
-
-### Plan for Sprint 1
-
-The team will maintain WhatsApp and Discord for ongoing communication and will hold regular weekly meetings to review progress, address blockers, and plan upcoming work. Short stand-up check-ins will be added as needed to keep the team aligned during active development.
+Even though we did not have multiple meetings, our communication on WhatsApp and Discord and through individual calls between members was outstanding and thus we felt as if only meeting once for this sprint was more than enough.
 
 ---
 
 ## Next Phase
 
-Sprint 0 gave the team a strong foundation by establishing the product vision, identifying target users, defining core features, and setting up project infrastructure.
+Sprint 0 gave our team a strong foundation by establishing the product vision, identifying target users, defining core features, and setting up project infrastructure.
 
-### What Went Well
+We were very effective in terms of communication as we had multiple communciation channels (Discord and WhatsApp). Also we very efficient in terms of dividng the work so that each member could individually contribute as much as possible. Another aspect of this sprint that went well was every single idea or action was clearly documented on GitHub and we can see the evolution of our project over time.
 
-- Clear role assignments enabled parallel progress across deliverables
-- Early alignment on the project idea reduced uncertainty going forward
-- WhatsApp and Discord together kept communication fast and organized
-- Core documentation and the product backlog were completed on schedule
+That being said, there were also multiple challenges that we faced such as having to scrap our inital idea as we felt it was too basic and not as interesting. This was a huge setback and made our inital work essentially pointless since we had to redo everything. Also since each of us worked individually on each component there was some lack of communciation in the implementation and thus the project structure might feel a bit off. This also made us recommit and change multiple things throughout the sprint.
 
-### Challenges Encountered
+After our experience in this sprint, the teams plans to do a couple of things better for the future such as:
+- Assign roles and tasks earlier in advance to ensure timely delivarables of goals.
+- Create and enforce smaller internal deadlines apart from official submission limit.
+- Attend weekly standout meetings to ensure everybody in on the same page and good interacation.
+- Divide work in pairs (instead of individually) to reduce workload and ensure quality submission of delivarables.
 
-- Aligning schedules across team members required advance coordination
-- Some deliverables had interdependencies that caused brief delays
-- Scoping the feature set required multiple discussions to strike the right balance
-
-### Improvements for Sprint 1
-
-For the next phase, the team plans to:
-
-- Set internal deadlines ahead of official submission dates to reduce last-minute pressure
-- Begin development tasks earlier in the sprint cycle
-- Increase the frequency of progress check-ins to catch blockers sooner
-- Establish a lightweight code review process to maintain quality from the start
-- Better synchronize technical work with documentation updates
-
-These adjustments are intended to support a smooth transition from planning into active development and delivery.
 
 
