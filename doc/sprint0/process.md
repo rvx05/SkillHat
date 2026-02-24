@@ -2,7 +2,7 @@
 
 ## Team Organization
 
-The team consists of five members with responsibilities distributed based on individual strengths and availability. Roles were assigned during the initial Sprint 0 meeting to ensure parallel and efficient progress across all deliverables.
+Our team had five members where responsibilities were distributed based on individual strengths and availability. Roles were assigned during the initial Sprint 0 meeting to ensure parallel and efficient progress across all deliverables.
 
 | Member | Primary Responsibilities |
 |--------|--------------------------|
@@ -91,4 +91,5 @@ For the next phase, the team plans to:
 - Better synchronize technical work with documentation updates
 
 These adjustments are intended to support a smooth transition from planning into active development and delivery.
+
 
