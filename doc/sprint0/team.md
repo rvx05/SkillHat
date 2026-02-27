@@ -1,4 +1,4 @@
-**Discord Chat/Server Invite :** https://discord.gg/42aeeyXFQ6
+**Discord Chat/Server Invite :** https://discord.gg/Axn7yTpDww
 
 **Trello Board Link :** https://trello.com/invite/b/6998de99d6c5b6049de1a555/ATTI13b6b21f6afbf72d9af19c8337d75e4aEF8FA503/testify
 
