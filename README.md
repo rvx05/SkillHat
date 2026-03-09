@@ -154,6 +154,16 @@ git commit -m "Added user authentication middleware"
 4. Once approved, merge the PR.
 
 
+## Documentation
+
+Project documentation is maintained to support onboarding and development.
+
+The following documentation is available in `/docs` folder:
+
+- `frontend.md` – Frontend architecture and structure
+- `backend.md` – Backend architecture and server logic
+- `api.md` – API endpoints documentation
+- `standups.md` – Sprint standup logs
 <!-- Project Documents
 
 For detailed information regarding the project planning and architecture, please refer to the following documents:
