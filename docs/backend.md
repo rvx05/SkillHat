@@ -12,7 +12,7 @@ It is built by using Node.js and Express.js and uses Prisma ORM to interact with
 - PostgreSQL
 
 ## Backend Folder Structure
-
+```
 backend/
 ├── prisma/
 │   └── schema.prisma
@@ -22,7 +22,7 @@ backend/
 ├── package.json
 ├── package-lock.json
 └── .gitignore
-
+```
 ## Folder Explanation
 
 prisma/  
