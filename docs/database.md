@@ -9,7 +9,7 @@ backend/prisma/schema.prisma
 This file defines database models used by the application.
 
 ## User Model
-
+```
 model User {
  id         Int      @id @default(autoincrement())
  email      String   @unique
@@ -28,7 +28,7 @@ enum Role {
  WORKER
  ADMIN
 }
-
+```
 These roles determine the type of user in the system.
 
 CUSTOMER  
