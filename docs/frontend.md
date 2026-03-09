@@ -15,22 +15,25 @@ The frontend communicates with backend API to fetch the data, submit job request
 ## Frontend Folder Structure
 ```
 frontend/
- ├── app/
- │   ├── pages/
- │   ├── layout.tsx
- │   ├── globals.css
- │   └── favicon.ico
- │
- ├── public/
- │  ├── file.svg
- │  ├── globe.svg
- │  ├── next.svg
- │  ├── vercel.svg
- │  └── window.svg
- │
- ├── next.config.ts
- ├── package.json
- └── tsconfig.json
+│
+├── app/
+│   ├── pages/
+│   ├── layout.tsx
+│   ├── globals.css
+│   └── favicon.ico
+│
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+│
+├── next.config.ts
+├── package.json
+├── postcss.config.mjs
+├── eslint.config.mjs
+└── tsconfig.json
 ```
 ## Important Files
 ### pages/
