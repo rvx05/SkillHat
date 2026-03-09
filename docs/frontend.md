@@ -22,7 +22,11 @@ frontend/
  │   └── favicon.ico
  │
  ├── public/
- │   Static assets
+ │  ├── file.svg
+ │  ├── globe.svg
+ │  ├── next.svg
+ │  ├── vercel.svg
+ │  └── window.svg
  │
  ├── next.config.ts
  ├── package.json
