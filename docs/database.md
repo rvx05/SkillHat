@@ -30,7 +30,7 @@ enum Role {
 }
 ```
 These roles determine the type of user in the system.
-
+```
 CUSTOMER  
 Users requesting services.
 
@@ -39,3 +39,4 @@ Users providing services.
 
 ADMIN  
 System administrators.
+```
