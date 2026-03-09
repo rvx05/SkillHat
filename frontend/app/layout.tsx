@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SkillHat - Connecting Homeowners with Skilled Tradespeople",
-  description: "Hyper-local, real-time gig marketplace connecting homeowners with verified skilled workers in your area.",
+  title: "SkillHat | Hyper-local Skilled Worker Marketplace",
+  description:
+    "Connect homeowners with trusted nearby workers in real time for urgent and everyday tasks.",
 };
 
 export default function RootLayout({
