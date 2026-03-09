@@ -111,4 +111,37 @@ router.put('/profile', authenticateToken, async (req, res) => {
   }
 });
 
+router.post('/verify', authenticateToken, async (req, res) => {
+  try {
+    const { certificationUrl } = req.body;
+
+    if (req.user.role !== 'WORKER') {
+      return res.status(403).json({ 
+        message: "Access Denied: Only Workers can submit verification documents." 
+      });
+    }
+
+    if (!certificationUrl) {
+      return res.status(400).json({ message: "Certification URL is required" });
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id: req.user.userId },
+      data: {
+        certificationUrl: certificationUrl,
+        verificationStatus: 'PENDING'
+      }
+    });
+
+    res.json({ 
+      message: "Verification submitted successfully. An admin will review shortly.",
+      status: updatedUser.verificationStatus
+    });
+
+  } catch (error) {
+    console.error("Verification Error:", error);
+    res.status(500).json({ message: "Server error during verification submission" });
+  }
+});
+
 module.exports = router;
