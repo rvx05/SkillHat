@@ -13,7 +13,7 @@ The frontend communicates with backend API to fetch the data, submit job request
 - Tailwind CSS
 
 ## Frontend Folder Structure
-
+```
 frontend/
  ├── app/
  │   ├── pages/
@@ -27,7 +27,7 @@ frontend/
  ├── next.config.ts
  ├── package.json
  └── tsconfig.json
-
+```
 ## Important Files
 ### pages/
 Contains the application routes and page components.
