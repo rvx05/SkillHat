@@ -5,12 +5,14 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const authRoutes = require('./routes/auth');
+const loginRoutes = require('./routes/auth');
 
 // Middleware
 app.use(cors());
 app.use(express.json()); // Allows us to parse JSON in requests
 
 app.use('/api/auth', authRoutes);
+app.use('/api/auth', loginRoutes);
 
 // Basic Route
 app.get("/", (req, res) => {
