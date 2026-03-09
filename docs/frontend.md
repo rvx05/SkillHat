@@ -1,34 +1,57 @@
 # Frontend Documentation
 
 ## Overview
-The SkillHat frontend is built by using Next.js and TypeScript. It provides user interface for both the customers and the workers and helps to communicates with the backend API to fetch and submit data.
+The SkillHat frontend is built by using Next.js with React and TypeScript. It provides user interface that allows the customers and the workers to interact with platform.
 
-## Technologies
+The frontend communicates with backend API to fetch the data, submit job requests, and display real-time updates.
+
+## Technologies Used
+
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
 
-## Main Responsibilities
-- Display job listings
-- Allow customers to create service requests
-- Notify workers of nearby jobs
-- Provide real-time updates using WebSockets
-
-## Folder Structure
+## Frontend Folder Structure
 
 frontend/
- - app/        Application routes and pages
- - public/     Static assets
- - components/ Reusable UI components
- - styles/     Global styling
- - config files
+ ├── app/
+ │   ├── pages/
+ │   ├── layout.tsx
+ │   ├── globals.css
+ │   └── favicon.ico
+ │
+ ├── public/
+ │   Static assets
+ │
+ ├── next.config.ts
+ ├── package.json
+ └── tsconfig.json
+
+## Important Files
+### pages/
+Contains the application routes and page components.
+
+### layout.tsx
+Defines the global layout used across all pages in the application.
+
+### globals.css
+Contains global styling rules for the application.
 
 ## Running the Frontend
 
+Navigate to the frontend folder:
+
 cd frontend
+
+Install dependencies:
+
 npm install
+
+Start development server:
+
 npm run dev
 
-Frontend runs at:
+Frontend runs on:
+
 http://localhost:3000
