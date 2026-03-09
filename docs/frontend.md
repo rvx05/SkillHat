@@ -18,11 +18,11 @@ The SkillHat frontend is built by using Next.js and TypeScript. It provides user
 ## Folder Structure
 
 frontend
- ├── app        Application routes and pages
- ├── public     Static assets
- ├── components Reusable UI components
- ├── styles     Global styling
- └── config files
+ - app        Application routes and pages
+ - public     Static assets
+ - components Reusable UI components
+ - styles     Global styling
+ - config files
 
 ## Running the Frontend
 
