@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { api } from '@/src/utils/api';
 
 interface FormData {
   accountType: 'CUSTOMER' | 'WORKER';
@@ -14,6 +16,7 @@ interface FormData {
 
 export default function RegisterPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     accountType: 'CUSTOMER',
     fullName: '',
@@ -24,6 +27,7 @@ export default function RegisterPage() {
 
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     const role = searchParams.get('role')?.toUpperCase();
@@ -38,6 +42,10 @@ export default function RegisterPage() {
     // Clear error for this field when user starts typing
     if (errors[name as keyof FormData]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+    // Clear general error message
+    if (errorMessage) {
+      setErrorMessage('');
     }
   };
 
@@ -76,41 +84,43 @@ export default function RegisterPage() {
     }
 
     setIsSubmitting(true);
+    setErrorMessage('');
 
     try {
-      // TODO: Replace with actual API endpoint
-      const response = await fetch('http://localhost:5000/api/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          email: formData.email,
-          password: formData.password,
-          role: formData.accountType,
-        }),
+      const response = await api.post('/auth/register', {
+        fullName: formData.fullName,
+        email: formData.email,
+        password: formData.password,
+        role: formData.accountType,
       });
 
-      if (response.ok) {
-        const data = await response.json();
+      if (response.data) {
+        const data = response.data;
         
-        if (formData.accountType === 'WORKER' && data.userId) {
+        // Backend returns newUser object with id property
+        const userId = data.newUser?.id;
+        
+        if (formData.accountType === 'WORKER' && userId) {
           // Redirect to verification page for workers
-          sessionStorage.setItem('userId', data.userId.toString());
+          sessionStorage.setItem('userId', userId.toString());
           alert('Registration successful! Please complete your ID verification to get started.');
-          window.location.href = `/verify-worker?userId=${data.userId}`;
+          router.push(`/verify-worker?userId=${userId}`);
         } else {
-          alert('Registration successful! Please check your email for verification.');
-          window.location.href = '/dashboard';
+          alert('Registration successful! You can now log in.');
+          router.push('/login');
         }
-      } else {
-        const data = await response.json();
-        alert(data.message || 'Registration failed. Please try again.');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Registration error:', error);
-      alert('An error occurred. Please try again later.');
+      console.error('Full error details:', error.response);
+      
+      // Backend can return either 'message' or 'error' field
+      const message = error?.response?.data?.message 
+        || error?.response?.data?.error 
+        || 'An error occurred. Please try again later.';
+      
+      setErrorMessage(message);
+      alert(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -229,6 +239,13 @@ export default function RegisterPage() {
               {errors.confirmPassword && <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>}
             </div>
 
+            {/* Error Message */}
+            {errorMessage && (
+              <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                {errorMessage}
+              </div>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -242,9 +259,9 @@ export default function RegisterPage() {
           {/* Login Link */}
           <p className="text-center mt-6 text-gray-600">
             Already have an account?{' '}
-            <a href="/" className="text-blue-600 hover:text-blue-800 font-medium">
+            <Link href="/login" className="text-blue-600 hover:text-blue-800 font-medium">
               Sign in
-            </a>
+            </Link>
           </p>
         </div>
       </div>
