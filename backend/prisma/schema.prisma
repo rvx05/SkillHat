@@ -19,6 +19,12 @@ enum Role {
   ADMIN
 }
 
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 // Test Model
 model User {
   id    Int     @id @default(autoincrement())
@@ -29,6 +35,13 @@ model User {
   role Role @default(CUSTOMER)
 
   isVerified Boolean @default(false)
+
+  phone       String? 
+  bio         String? 
+  avatarUrl   String? 
+
+  certificationUrl String?
+  verificationStatus VerificationStatus @default(PENDING)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

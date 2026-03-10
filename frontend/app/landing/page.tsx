@@ -16,8 +16,6 @@ const highlights = [
   },
 ];
 
-const logoSrc = "/skillhat_logo_v2.png";
-
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900">
@@ -26,16 +24,16 @@ export default function Home() {
 
       <section className="relative z-10 mx-auto flex w-full max-w-6xl flex-col px-6 pb-16 pt-8 sm:px-10 lg:px-12">
         <header className="mb-14 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Image
-              src={logoSrc}
+              src="/skillhat_logo.png"
               alt="SkillHat logo"
-              width={64}
-              height={64}
+              width={42}
+              height={42}
               priority
-              className="rounded-lg"
+              className="rounded-md"
             />
-            <span className="text-3xl font-bold tracking-tight sm:text-4xl">SkillHat</span>
+            <span className="text-xl font-semibold tracking-tight">SkillHat</span>
           </div>
           <Link
             href="/register"
@@ -65,7 +63,7 @@ export default function Home() {
                 Create Account
               </Link>
               <Link
-                href="/register?role=WORKER"
+                href="/register"
                 className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 transition hover:border-cyan-500 hover:text-cyan-700"
               >
                 Join as Worker

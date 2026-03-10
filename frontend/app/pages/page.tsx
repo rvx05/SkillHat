@@ -65,7 +65,7 @@ export default function Home() {
                 Create Account
               </Link>
               <Link
-                href="/register?role=WORKER"
+                href="/register"
                 className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 transition hover:border-cyan-500 hover:text-cyan-700"
               >
                 Join as Worker
