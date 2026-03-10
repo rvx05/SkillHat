@@ -38,10 +38,10 @@ export default function Home() {
             <span className="text-3xl font-bold tracking-tight sm:text-4xl">SkillHat</span>
           </div>
           <Link
-            href="/register"
+            href="/login"
             className="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold shadow-sm transition hover:border-cyan-500 hover:text-cyan-700"
           >
-            Register
+            Log-in
           </Link>
         </header>
 
@@ -65,7 +65,7 @@ export default function Home() {
                 Create Account
               </Link>
               <Link
-                href="/register"
+                href="/register?role=WORKER"
                 className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 transition hover:border-cyan-500 hover:text-cyan-700"
               >
                 Join as Worker
