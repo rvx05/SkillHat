@@ -8,7 +8,7 @@
 SPRINT 1
 
 Standup 1
-Date: March 3, 2026
+Date: February 28, 2026
 
 1. What did you work on since the last standup?
 
