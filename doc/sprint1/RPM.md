@@ -34,12 +34,11 @@ This release focuses on establishing the **core system architecture** and implem
 By the end of this release, the system should support:
 
 - User account registration
-- Account login
+- User login with JWT authentication
 - Worker registration
-- Worker verification
-- Basic frontend interface
-- Backend API communication
-- Database storage for user information
+- Worker verification submission
+- User profile retrieval and update
+- Backend API routes for authentication and user management
 
 This release establishes the **technical foundation** required for future development.
 
