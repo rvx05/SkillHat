@@ -138,7 +138,7 @@ export default function WorkerRegistration() {
           name="fullName"
           value={formData.fullName}
           onChange={handleChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.fullName ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="John Doe"
@@ -157,7 +157,7 @@ export default function WorkerRegistration() {
           name="email"
           value={formData.email}
           onChange={handleChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.email ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="john@example.com"
@@ -176,7 +176,7 @@ export default function WorkerRegistration() {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.phone ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="+1 (555) 123-4567"
@@ -195,7 +195,7 @@ export default function WorkerRegistration() {
           value={formData.skills}
           onChange={handleChange}
           rows={3}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.skills ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="e.g., Plumbing, Electrical, Carpentry"
@@ -216,7 +216,7 @@ export default function WorkerRegistration() {
           onChange={handleChange}
           min="0"
           max="50"
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.yearsOfExperience ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="5"
@@ -235,7 +235,7 @@ export default function WorkerRegistration() {
           name="password"
           value={formData.password}
           onChange={handleChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.password ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="••••••••"
@@ -254,7 +254,7 @@ export default function WorkerRegistration() {
           name="confirmPassword"
           value={formData.confirmPassword}
           onChange={handleChange}
-          className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+          className={`w-full px-4 py-2 text-gray-900 placeholder-gray-500 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
             errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
           }`}
           placeholder="••••••••"
