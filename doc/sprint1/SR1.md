@@ -58,6 +58,10 @@ These features form the foundation of the platform and enable users and workers 
 
 ---
 
+## Unfinished tasks
+
+No unfinished tasks remain for sprint 1. All 6 user stories have been covered.
+
 ## Improvements for Sprint 2
 
 For the next sprint, the team agreed on the following improvements:
