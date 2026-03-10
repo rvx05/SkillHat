@@ -78,7 +78,7 @@ export default function CustomerRegistration() {
     setIsSubmitting(true);
 
     try {
-      // TODO: Replace with actual API endpoint
+      // Backend auth registration endpoint
       const response = await fetch('http://localhost:5000/api/auth/register', {
         method: 'POST',
         headers: {
