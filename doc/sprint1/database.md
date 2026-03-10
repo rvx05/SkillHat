@@ -38,21 +38,21 @@ Represents the verification state of a worker account.
 
 The **User model** represents all users in the system including customers, workers, and administrators.
 ```
-| Field | Type | Description |
-|-----|-----|-------------|
-| id | Int | Unique user ID |
-| email | String | Unique email address |
-| password | String | Hashed password |
-| fullName | String | User's full name |
-| role | Role | User role (Customer, Worker, Admin) |
-| isVerified | Boolean | Indicates whether a worker is verified |
-| phone | String (optional) | User phone number |
-| bio | String (optional) | Short user description |
-| avatarUrl | String (optional) | Profile picture URL |
-| certificationUrl | String (optional) | Worker certification document |
-| verificationStatus | VerificationStatus | Current worker verification state |
-| createdAt | DateTime | Account creation timestamp |
-| updatedAt | DateTime | Last update timestamp |
+| Field              | Type               | Description                            |
+|--------------------|--------------------|----------------------------------------|
+| id                 | Int                | Unique user ID                         |
+| email              | String             | Unique email address                   |
+| password           | String             | Hashed password                        |
+| fullName           | String             | User's full name                       |
+| role               | Role               | User role (Customer, Worker, Admin)    |
+| isVerified         | Boolean            | Indicates whether a worker is verified |
+| phone              | String (optional)  | User phone number                      |
+| bio                | String (optional)  | Short user description                 |
+| avatarUrl          | String (optional)  | Profile picture URL                    |
+| certificationUrl   | String (optional)  | Worker certification document          |
+| verificationStatus | VerificationStatus | Current worker verification state      |
+| createdAt          | DateTime           | Account creation timestamp             |
+| updatedAt          | DateTime           | Last update timestamp                  |
 ```
 ---
 
