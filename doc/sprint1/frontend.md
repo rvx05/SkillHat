@@ -1,65 +1,231 @@
-
 # Frontend Documentation
 
 ## Overview
-The SkillHat frontend is built by using Next.js with React and TypeScript. It provides user interface that allows the customers and the workers to interact with platform.
 
-The frontend communicates with backend API to fetch the data, submit job requests, and display real-time updates.
+The frontend of the SkillHat system is built using **Next.js**, a React-based framework used for building modern web applications.
 
-## Technologies Used
+The frontend is responsible for displaying the user interface, handling user interactions, and communicating with the backend server through API requests.
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+---
 
-## Frontend Folder Structure
+# Technologies Used
+
+- **Next.js**
+- **React**
+- **TypeScript**
+- **Axios**
+- **CSS**
+
+---
+
+# Frontend Folder Structure
+
 ```
 frontend/
 │
 ├── app/
+│   ├── components/
+│   ├── dashboard/
+│   ├── landing/
+│   ├── login/
 │   ├── pages/
-│   ├── layout.tsx
+│   ├── register/
+│   ├── verify-worker/
+│   ├── favicon.ico
 │   ├── globals.css
-│   └── favicon.ico
+│   ├── layout.tsx
+│   └── page.tsx
 │
 ├── public/
 │   ├── file.svg
 │   ├── globe.svg
 │   ├── next.svg
+│   ├── skillhat_logo_v2.png
 │   ├── vercel.svg
 │   └── window.svg
 │
-├── next.config.ts
+├── src/utils/
+│   └── api.ts
+│       
+│
+├── README.md
 ├── package.json
-├── postcss.config.mjs
+├── package-lock.json
+├── next.config.ts
+├── tsconfig.json
 ├── eslint.config.mjs
-└── tsconfig.json
+├── postcss.config.mjs
+└── .gitignore
 ```
-## Important Files
-### pages/
-Contains the application routes and page components.
 
-### layout.tsx
-Defines the global layout used across all pages in the application.
+---
 
-### globals.css
-Contains global styling rules for the application.
+# Folder Explanation
 
-## Running the Frontend
+## app/
 
-Navigate to the frontend folder:
+The `app` folder contains the main pages and UI components of the Next.js application.
 
-cd frontend
+---
 
-Install dependencies:
+## components/
 
-npm install
+Contains reusable user interface components used across multiple pages.
 
-Start development server:
+Examples include:
 
-npm run dev
+- UI elements  
+- Form components  
+- Navigation components  
 
-Frontend runs on:
+---
 
-http://localhost:3000
+## dashboard/
+
+Contains the dashboard page displayed to users after they log into the system.
+
+---
+
+## landing/
+
+Contains the landing page of the SkillHat application.
+
+This page is usually the first page users see when they visit the website.
+
+---
+
+## login/
+
+Contains the login page where users enter their credentials to access their account.
+
+---
+
+## register/
+
+Contains the registration page where new users can create an account.
+
+---
+
+## verify-worker/
+
+Contains the page where workers can submit their certification documents for verification.
+
+---
+
+## pages/
+
+Contains additional application pages used within the system.
+
+---
+
+## globals.css
+
+Defines global CSS styles applied across the entire frontend application.
+
+---
+
+## layout.tsx
+
+Defines the main layout structure for the application, such as shared navigation or page structure.
+
+---
+
+## page.tsx
+
+Represents the main root page of the Next.js application.
+
+---
+
+# public/
+
+The `public` folder contains static assets used by the frontend application.
+
+These files are directly accessible by the browser.
+
+### Files Included
+
+```
+file.svg
+globe.svg
+next.svg
+skillhat_logo_v2.png
+vercel.svg
+window.svg
+```
+
+### Purpose
+
+- **skillhat_logo_v2.png** – Main logo used in the SkillHat interface.
+- **SVG files** – Used as icons or decorative graphics in the frontend.
+
+---
+
+# src/utils/
+
+The `src/utils` folder contains utility functions used throughout the frontend application.
+
+---
+
+# api.ts
+
+The `api.ts` file configures **Axios**, which is used to send HTTP requests from the frontend to the backend server.
+
+### Base API URL
+
+```
+http://localhost:5000/api
+```
+
+### Axios Configuration
+
+Axios is configured with:
+
+- Base API URL
+- JSON request headers
+- Automatic authentication token handling
+
+---
+
+# Authentication Handling
+
+The application uses **JWT (JSON Web Token)** authentication.
+
+After a user logs in, the backend sends a token which is stored in **localStorage**.
+
+An Axios **request interceptor** automatically attaches the token to API requests.
+
+Example request header:
+
+```
+Authorization: Bearer <token>
+```
+
+This allows the backend server to verify the user before processing protected API requests.
+
+---
+
+# Example API Requests from Frontend
+
+The frontend sends API requests such as:
+
+```
+POST /api/auth/register
+POST /api/auth/login
+GET /api/users/profile
+PUT /api/users/profile
+POST /api/users/verify
+```
+
+These requests are handled by the **Express.js backend server**.
+
+---
+
+# Frontend Responsibilities
+
+The frontend is responsible for:
+
+- Displaying the user interface
+- Handling user input
+- Sending API requests to the backend
+- Displaying responses returned from the backend
+- Managing navigation between pages
