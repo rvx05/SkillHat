@@ -2,7 +2,6 @@
 
 **Project:** SkillHat  
 **Sprint:** Sprint 1  
-**Date of Retrospective Meeting:** March 7, 2026  
 
 ---
 
