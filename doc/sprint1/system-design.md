@@ -294,3 +294,6 @@ Main components:
 - **Database (PostgreSQL)**
 
 Each component has its own responsibility and works together to make the system function correctly.
+
+<img width="2263" height="471" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/7f282453-dc6c-4984-b53b-92b8ea282be0" />
+
