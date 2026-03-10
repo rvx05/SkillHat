@@ -155,24 +155,22 @@ git commit -m "Added user authentication middleware"
 
 ## Documentation
 
-Detailed project documentation is available in `/docs` folder.
+Detailed project documentation is available in the `/doc/sprint1` folder.
 
-The documentation includes:
+The Sprint 1 documentation includes the following files:
 
-- frontend.md – Frontend architecture and setup
-- backend.md – Backend server architecture
-- database.md – Database schema and models
-- api.md – API endpoint documentation
-- standups.md – Sprint standup logs
+- **RPM.md** – Release Planning Meeting document describing the release goal, scope of the project, and meeting participants.
+- **SR1.md** – Sprint report describing the progress and deliverables completed during Sprint 1.
+- **api.md** – API documentation listing the available backend endpoints and how they are used.
+- **backend.md** – Backend architecture, server setup, and route structure.
+- **database.md** – Database schema and model description implemented using Prisma ORM.
+- **frontend.md** – Frontend architecture and folder structure of the Next.js application.
+- **system-design.md** – System design document including architecture description and CRC cards.
+- **standups.md** – Sprint standup updates documenting team progress and blockers.
+- **sprint1.md** – Overview of the Sprint 1 work and deliverables.
+- **sprint1_rubric.md** – Sprint 1 evaluation rubric used for grading.
 
-Documentation tools considered for this project include:
-
-- GitHub Wiki
-- Swagger UI (for API documentation)
-- Storybook (for frontend components)
-- ReadTheDocs (for hosting technical documentation)
-
-The documentation is maintained to ensure the easy onboarding and to keep track of development progress.
+All documentation is written in **Markdown format** so it can be easily viewed directly on GitHub.
 <!-- Project Documents
 
 For detailed information regarding the project planning and architecture, please refer to the following documents:
