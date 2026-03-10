@@ -60,103 +60,127 @@ frontend/
 
 ---
 
+
 # Folder Explanation
 
 ## app/
 
-The `app` folder contains the main pages and UI components of the Next.js application.
+The `app` folder contains the main application pages and UI components used in the SkillHat frontend.
 
 ---
 
-## components/
+# components/
 
-Contains reusable user interface components used across multiple pages.
+The `components` folder contains reusable React components used in different pages of the application.
 
-Examples include:
+### Files
 
-- UI elements  
-- Form components  
-- Navigation components  
+**CredentialForm.tsx**
 
----
+Handles user credential input such as email and password.
 
-## dashboard/
+**CustomerRegistration.tsx**
 
-Contains the dashboard page displayed to users after they log into the system.
+Handles registration logic for customers creating accounts.
 
----
+**WorkerRegistration.tsx**
 
-## landing/
+Handles registration for workers who want to provide services on the platform.
 
-Contains the landing page of the SkillHat application.
+**FileUpload.tsx**
 
-This page is usually the first page users see when they visit the website.
+Allows workers to upload certification or verification documents.
 
 ---
 
-## login/
+# dashboard/
 
-Contains the login page where users enter their credentials to access their account.
+Contains the dashboard page that users see after logging into the system.
 
----
+**page.tsx**
 
-## register/
-
-Contains the registration page where new users can create an account.
+Displays the main dashboard interface.
 
 ---
 
-## verify-worker/
+# landing/
 
-Contains the page where workers can submit their certification documents for verification.
+Contains the landing page of the application.
 
----
+**page.tsx**
 
-## pages/
-
-Contains additional application pages used within the system.
+Displays the homepage that users see when they first visit the SkillHat website.
 
 ---
 
-## globals.css
+# login/
 
-Defines global CSS styles applied across the entire frontend application.
+Contains the login page where users can sign in to their account.
 
----
+**page.tsx**
 
-## layout.tsx
-
-Defines the main layout structure for the application, such as shared navigation or page structure.
+Handles user login functionality.
 
 ---
 
-## page.tsx
+# register/
 
-Represents the main root page of the Next.js application.
+Contains the registration page for new users.
+
+**page.tsx**
+
+Handles user account creation.
+
+---
+
+# verify-worker/
+
+Contains the page where workers submit documents for verification.
+
+**page.tsx**
+
+Handles worker verification submissions.
+
+---
+
+# pages/
+
+Contains additional pages used within the application.
+
+---
+
+# globals.css
+
+Defines global styles that apply to the entire frontend application.
+
+---
+
+# layout.tsx
+
+Defines the overall layout structure of the application, such as shared headers or navigation elements.
+
+---
+
+# page.tsx
+
+Defines the main root page of the application.
 
 ---
 
 # public/
 
-The `public` folder contains static assets used by the frontend application.
+The `public` folder contains static assets used in the frontend.
 
-These files are directly accessible by the browser.
+### Files
 
-### Files Included
+- file.svg
+- globe.svg
+- next.svg
+- skillhat_logo_v2.png
+- vercel.svg
+- window.svg
 
-```
-file.svg
-globe.svg
-next.svg
-skillhat_logo_v2.png
-vercel.svg
-window.svg
-```
-
-### Purpose
-
-- **skillhat_logo_v2.png** – Main logo used in the SkillHat interface.
-- **SVG files** – Used as icons or decorative graphics in the frontend.
+These files include icons, images, and graphics used in the interface.
 
 ---
 
@@ -190,23 +214,21 @@ Axios is configured with:
 
 The application uses **JWT (JSON Web Token)** authentication.
 
-After a user logs in, the backend sends a token which is stored in **localStorage**.
+After login, the backend sends a token which is stored in **localStorage**.
 
-An Axios **request interceptor** automatically attaches the token to API requests.
+An Axios interceptor automatically attaches this token to API requests.
 
-Example request header:
+Example header:
 
 ```
 Authorization: Bearer <token>
 ```
 
-This allows the backend server to verify the user before processing protected API requests.
-
 ---
 
 # Example API Requests from Frontend
 
-The frontend sends API requests such as:
+The frontend sends requests such as:
 
 ```
 POST /api/auth/register
@@ -227,5 +249,5 @@ The frontend is responsible for:
 - Displaying the user interface
 - Handling user input
 - Sending API requests to the backend
-- Displaying responses returned from the backend
-- Managing navigation between pages
+- Displaying responses from the backend
+- Managing page navigation
