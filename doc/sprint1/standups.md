@@ -33,7 +33,7 @@ The team does not currently have any blockers.
 --------------------------------------------------
 
 Standup 2
-Date: March 4, 2026
+Date: March 3, 2026
 
 1. What did you work on since the last standup?
 
@@ -48,7 +48,7 @@ Next the team will update the registration logic to handle user roles properly a
 
 3. When do you think you'll be done?
 
-The team expects to complete the updated registration logic by **March 4, 2026** including implementing role-based verification for worker accounts.
+The team expects to complete the updated registration logic by **March 8, 2026** including implementing role-based verification for worker accounts.
 
 4. Do you have any blockers?
 
@@ -57,7 +57,7 @@ The team does not currently have any blockers.
 --------------------------------------------------
 
 Standup 3
-Date: March 4, 2026
+Date: March 8, 2026
 
 1. What did you work on since the last standup?
 
