@@ -75,8 +75,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Implement registration form UI with input validation | Frontend | ______ |
-| Create backend endpoint to store new user accounts in the database | Backend | ______ |
+| Implement registration form UI with input validation | Frontend | Saurav and Khushi |
+| Create backend endpoint to store new user accounts in the database | Backend | Rahul and Angad |
 
 ---
 
@@ -85,8 +85,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Extend registration UI to allow selecting worker role and entering worker details | Frontend | ______ |
-| Implement backend logic to create worker profiles and store worker-specific data | Backend | ______ |
+| Extend registration UI to allow selecting worker role and entering worker details | Frontend | Saurav and Khushi |
+| Implement backend logic to create worker profiles and store worker-specific data | Backend | Rahul and Angad |
 
 ---
 
@@ -95,8 +95,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Build login page UI and connect it to authentication request | Frontend | ______ |
-| Implement authentication logic to validate credentials and return session/token | Backend | ______ |
+| Build login page UI and connect it to authentication request | Frontend | Saurav and Khushi |
+| Implement authentication logic to validate credentials and return session/token | Backend | Rahul and Angad |
 
 ---
 
@@ -105,8 +105,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Add logout button and redirect functionality in the interface | Frontend | ______ |
-| Implement backend logout/session termination logic | Backend | ______ |
+| Add logout button and redirect functionality in the interface | Frontend | Saurav and Khushi |
+| Implement backend logout/session termination logic | Backend | Rahul and Angad |
 
 ---
 
@@ -115,8 +115,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Create edit profile page allowing users to update personal information | Frontend | ______ |
-| Implement backend API to update user profile information in database | Backend | ______ |
+| Create edit profile page allowing users to update personal information | Frontend | Saurav and Khushi |
+| Implement backend API to update user profile information in database | Backend | Rahul and Angad |
 
 ---
 
@@ -125,8 +125,8 @@ The team identified the following spikes for Sprint 1:
 
 | Task | Type | Assigned To |
 |-----|------|-------------|
-| Design verification UI allowing workers to submit identification information | Frontend | ______ |
-| Implement backend logic to store verification data and update verification status | Backend | ______ |
+| Design verification UI allowing workers to submit identification information | Frontend | Saurav and Khushi |
+| Implement backend logic to store verification data and update verification status | Backend | Rahul and Angad |
 
 ## Dependencies and Notes
 
