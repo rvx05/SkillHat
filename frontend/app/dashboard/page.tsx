@@ -13,22 +13,10 @@ interface UserProfile {
   isVerified: boolean;
 }
 
-interface EditFormData {
-  fullName: string;
-  email: string;
-}
-
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isEditing, setIsEditing] = useState(false);
-  const [editFormData, setEditFormData] = useState<EditFormData>({
-    fullName: '',
-    email: '',
-  });
-  const [saveMessage, setSaveMessage] = useState('');
-  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -42,10 +30,6 @@ export default function DashboardPage() {
         const response = await api.get('/users/profile');
         const userData = response.data;
         setUser(userData);
-        setEditFormData({
-          fullName: userData.fullName,
-          email: userData.email,
-        });
       } catch (error) {
         console.error('Failed to fetch profile:', error);
         localStorage.removeItem('token');
@@ -61,43 +45,6 @@ export default function DashboardPage() {
   const handleLogout = () => {
     localStorage.removeItem('token');
     router.push('/login');
-  };
-
-  const handleEditClick = () => {
-    setIsEditing(true);
-    setSaveMessage('');
-  };
-
-  const handleCancelEdit = () => {
-    setIsEditing(false);
-    setEditFormData({
-      fullName: user?.fullName || '',
-      email: user?.email || '',
-    });
-    setSaveMessage('');
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setEditFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSaveProfile = async () => {
-    setIsSaving(true);
-    setSaveMessage('');
-
-    try {
-      const response = await api.put('/users/profile', editFormData);
-      setUser(response.data);
-      setIsEditing(false);
-      setSaveMessage('Profile updated successfully!');
-      setTimeout(() => setSaveMessage(''), 3000);
-    } catch (error) {
-      console.error('Failed to update profile:', error);
-      setSaveMessage('Failed to update profile. Please try again.');
-    } finally {
-      setIsSaving(false);
-    }
   };
 
   if (loading) {
@@ -176,73 +123,15 @@ export default function DashboardPage() {
           <div className="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-gray-900">Profile Information</h3>
-              {!isEditing && (
-                <button
-                  onClick={handleEditClick}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                  Edit Profile
-                </button>
-              )}
+              <button
+                onClick={() => router.push('/profile/edit')}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Edit Profile
+              </button>
             </div>
 
-            {saveMessage && (
-              <div
-                className={`mb-4 p-3 rounded-lg text-sm ${
-                  saveMessage.includes('success')
-                    ? 'bg-green-50 text-green-700 border border-green-200'
-                    : 'bg-red-50 text-red-700 border border-red-200'
-                }`}
-              >
-                {saveMessage}
-              </div>
-            )}
-
-            {isEditing ? (
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={editFormData.fullName}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={editFormData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-                <div className="flex gap-3 pt-2">
-                  <button
-                    onClick={handleSaveProfile}
-                    disabled={isSaving}
-                    className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
-                  >
-                    {isSaving ? 'Saving...' : 'Save Changes'}
-                  </button>
-                  <button
-                    onClick={handleCancelEdit}
-                    disabled={isSaving}
-                    className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
+            <div className="space-y-4">
                 <div className="flex items-center py-3 border-b border-gray-200">
                   <span className="text-sm font-medium text-gray-600 w-32">Full Name:</span>
                   <span className="text-gray-900">{user.fullName}</span>
@@ -268,7 +157,6 @@ export default function DashboardPage() {
                   </span>
                 </div>
               </div>
-            )}
           </div>
 
           {/* Quick Actions Sidebar */}
@@ -307,6 +195,15 @@ export default function DashboardPage() {
                 <div className="bg-white rounded-lg shadow-md p-4">
                   <h4 className="font-semibold text-gray-900 mb-3">Worker Actions</h4>
                   <div className="space-y-2">
+                    {!user.isVerified && (
+                      <button
+                        onClick={() => router.push('/verify-worker')}
+                        className="w-full text-left px-4 py-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors border border-blue-200"
+                      >
+                        <p className="text-sm font-medium text-blue-900">Request Verification</p>
+                        <p className="text-xs text-blue-700">Complete verification process</p>
+                      </button>
+                    )}
                     <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                       <p className="text-sm font-medium text-gray-900">Browse Jobs</p>
                       <p className="text-xs text-gray-600">Find new opportunities</p>
