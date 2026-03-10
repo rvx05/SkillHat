@@ -29,18 +29,20 @@ The following team members participated in the Release Planning Meeting and cont
 
 The goal of this release is to develop the **first functional version of the SkillHat platform**.
 
-This release focuses on establishing the **core system architecture** and implementing the main authentication features required for the platform.
+This release focuses on establishing the **core system architecture** and implementing the main authentication and account management features required for the platform.
 
 By the end of this release, the system should support:
 
 - User account registration
-- User login with JWT authentication
+- Account login using JWT authentication
 - Worker registration
 - Worker verification submission
-- User profile retrieval and update
-- Backend API routes for authentication and user management
+- User profile management
+- Basic frontend interface
+- Backend API communication
+- Database storage for user information
 
-This release establishes the **technical foundation** required for future development.
+This release establishes the **technical foundation** required for future development of the platform.
 
 ---
 
@@ -59,6 +61,8 @@ This epic focuses on creating the basic account system required for the platform
 - User account registration
 - Secure user login
 - Role-based user accounts
+- User profile retrieval
+- User profile update functionality
 - Storage of user credentials in the database
 
 ---
@@ -81,6 +85,7 @@ This epic ensures that worker accounts can be verified before they can operate o
 
 **Key Features**
 
+- Worker verification submission
 - Worker verification status stored in the database
 - Ability to update worker verification state
 - Support for verified and non-verified workers
@@ -95,9 +100,9 @@ This epic establishes the technical infrastructure of the platform.
 
 - Frontend built using **Next.js**
 - Backend server built using **Node.js** and **Express**
+- API communication between frontend and backend
 - Database management using **PostgreSQL**
 - Database access using **Prisma ORM**
-- API communication between frontend and backend
 
 ---
 
@@ -112,7 +117,8 @@ The following deliverables are expected by the end of this release.
 - User registration functionality
 - Account login functionality
 - Worker registration functionality
-- Worker verification support
+- Worker verification submission
+- User profile retrieval and update functionality
 - Initial system architecture documentation
 
 ---
@@ -138,6 +144,7 @@ The team agreed to prioritize:
 
 - Core authentication features
 - Worker registration and verification
+- User profile management
 - Initial system architecture
 
 This release will establish the **foundation required for future development** of the platform.
