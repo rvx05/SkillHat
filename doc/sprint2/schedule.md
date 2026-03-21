@@ -146,3 +146,14 @@ At the end of Sprint 2, this section will include:
 - Any delays in the critical path  
 - Challenges faced during development  
 - Improvements for future sprints  
+
+## How the Team Stayed on Schedule
+
+To ensure the sprint stayed on track:
+
+- Critical path tasks were started early in the sprint  
+- Independent tasks (UI, fixes) were completed in parallel  
+- Backend APIs were implemented before frontend integration  
+- Regular standups helped identify blockers early  
+
+This approach minimized delays and ensured steady progress throughout the sprint.
