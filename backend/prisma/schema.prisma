@@ -25,7 +25,25 @@ enum VerificationStatus {
   REJECTED
 }
 
-// Test Model
+model ServiceRequest {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  category    String
+  
+  latitude    Float
+  longitude   Float
+  address     String?
+
+  // Relations
+  customerId  Int
+  customer    User     @relation("CustomerRequests", fields: [customerId], references: [id])
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model User {
   id    Int     @id @default(autoincrement())
   email String  @unique
@@ -45,4 +63,6 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  customerRequests ServiceRequest[] @relation("CustomerRequests")
 }
