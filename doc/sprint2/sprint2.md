@@ -113,7 +113,7 @@ The team divided user stories into implementation tasks:
 | Sprint 1 retrospective | SR1.md | Dev |
 | Sprint 2 planning document | sprint2.md | Dev |
 | Product backlog update | PB.md | Dev |
-| System design updates | system-design.md | Rahul |
+| System design updates | system-design.md | Dev|
 | Burndown chart | burndown.pdf | Dev |
 | Network diagram | schedule.pdf | Dev |
 | README updates | README.md | Dev |
