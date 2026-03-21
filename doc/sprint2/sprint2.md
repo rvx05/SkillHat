@@ -164,4 +164,5 @@ The team divided user stories into implementation tasks:
 | Burndown chart | burndown.pdf | Dev |
 | Network diagram | schedule.pdf | Dev |
 | README updates | README.md | Dev |
+| Standups | standups.md | Dev |
 
