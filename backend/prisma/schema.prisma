@@ -57,8 +57,13 @@ model ServiceRequest {
   workerId    Int?
   worker      User?     @relation("WorkerJobs", fields: [workerId], references: [id])
   
+  // Scheduling Fields
+  scheduledDate DateTime @default(now()) // Defaults to now for immediate jobs
+  reminderSent  Boolean  @default(false)
+  
   @@index([status])
   @@index([workerId])
+
 
 }
 
