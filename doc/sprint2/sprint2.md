@@ -91,18 +91,18 @@ The team divided user stories into implementation tasks:
 
 | Story | Task | Assigned To |
 |------|------|------------|
-| 6 — Worker Verification Fix | Fix verification logic and API | Rahul |
-| 7 — Create Service Request | Service request UI | Khushi |
-|  | POST /api/jobs endpoint | Rahul |
-| 8 — Instant Job Acceptance | Accept job button (UI) | Saurav |
-|  | Job assignment logic | Angad |
-| 10 — Job Status Updates | Status update UI | Khushi |
-|  | PATCH /jobs/:id/status endpoint | Rahul |
-| 11 — Scheduled Jobs | Scheduling logic | Angad |
-|  | Store scheduled jobs in database | Rahul |
-|  | Display scheduled jobs UI | Saurav |
-| 12 — Automated Reminders | Reminder system logic | Angad |
-|  | Notification handling | Khushi |
+| 6 — Worker Verification Fix | Fix verification logic and API | Rahul & Angad |
+| 7 — Create Service Request | Service request UI |Khushi & Saurav |
+|  | POST /api/jobs endpoint | Rahul & Angad |
+| 8 — Instant Job Acceptance | Accept job button (UI) | Khushi & Saurav |
+|  | Job assignment logic | Rahul & Angad |
+| 10 — Job Status Updates | Status update UI | Khushi & Saurav |
+|  | PATCH /jobs/:id/status endpoint | Rahul & Angad |
+| 11 — Scheduled Jobs | Scheduling logic | Rahul & Angad |
+|  | Store scheduled jobs in database | Rahul & Angad |
+|  | Display scheduled jobs UI | Khushi & Saurav |
+| 12 — Automated Reminders | Reminder system logic | Rahul & Angad |
+|  | Notification handling | Khushi & Saurav |
 
 ---
 
