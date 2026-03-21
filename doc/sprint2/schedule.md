@@ -4,7 +4,12 @@
 
 **Sprint:** Sprint 2  
 **Sprint Duration:** March 10 – March 23, 2026  
-**Team Members:** SkillHat Team  
+**Team Members:** 
+Dev
+Saurav
+Rahul
+Angad
+Khushi
 
 ---
 
