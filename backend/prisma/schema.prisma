@@ -25,6 +25,14 @@ enum VerificationStatus {
   REJECTED
 }
 
+enum JobStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
 model ServiceRequest {
   id          Int      @id @default(autoincrement())
   title       String
@@ -42,6 +50,16 @@ model ServiceRequest {
   // Timestamps
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  // Job Status and Worker Assignment
+  status      JobStatus @default(PENDING)
+  
+  workerId    Int?
+  worker      User?     @relation("WorkerJobs", fields: [workerId], references: [id])
+  
+  @@index([status])
+  @@index([workerId])
+
 }
 
 model User {
@@ -65,4 +83,6 @@ model User {
   updatedAt DateTime @updatedAt
 
   customerRequests ServiceRequest[] @relation("CustomerRequests")
+
+  workerJobs       ServiceRequest[] @relation("WorkerJobs")
 }
