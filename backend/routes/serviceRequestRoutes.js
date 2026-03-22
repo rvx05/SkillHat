@@ -11,5 +11,7 @@ router.get('/nearby', serviceRequestController.getNearbyRequests);
 
 router.put('/:id/accept', serviceRequestController.acceptRequest);
 
+router.put('/:id/status', serviceRequestController.updateJobStatus);
+
 module.exports = router;
 
