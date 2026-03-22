@@ -53,7 +53,7 @@ exports.getNearbyRequests = async (req, res) => {
 
     const jobs = await prisma.$queryRaw`
       SELECT 
-        id, title, description, category, price, latitude, longitude, "scheduledDate",
+        id, title, description, category, latitude, longitude, "scheduledDate",
         ( 6371 * acos( cos( radians(${parseFloat(lat)}) ) * cos( radians( latitude ) ) 
         * cos( radians( longitude ) - radians(${parseFloat(lng)}) ) + sin( radians(${parseFloat(lat)}) ) 
         * sin( radians( latitude ) ) ) ) AS distance 
