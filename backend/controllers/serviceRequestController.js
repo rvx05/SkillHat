@@ -113,3 +113,46 @@ exports.acceptRequest = async (req, res) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+exports.updateJobStatus = async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body; 
+  const userId = req.user.userId;
+
+  try {
+    const job = await prisma.serviceRequest.findUnique({
+      where: { id: parseInt(id) }
+    });
+
+    if (!job) return res.status(404).json({ error: 'Job not found' });
+
+    if (job.workerId !== userId) {
+      return res.status(403).json({ error: 'You are not assigned to this job.' });
+    }
+
+    const validTransitions = {
+      'PENDING': ['ASSIGNED', 'CANCELLED'], 
+      'ASSIGNED': ['IN_PROGRESS', 'CANCELLED'],
+      'IN_PROGRESS': ['COMPLETED', 'CANCELLED'],
+      'COMPLETED': [],
+      'CANCELLED': [] 
+    };
+
+    if (!validTransitions[job.status].includes(status)) {
+      return res.status(400).json({ 
+        error: `Cannot move status from ${job.status} to ${status}` 
+      });
+    }
+
+    const updatedJob = await prisma.serviceRequest.update({
+      where: { id: parseInt(id) },
+      data: { status }
+    });
+
+    res.json({ message: `Job status updated to ${status}`, job: updatedJob });
+
+  } catch (error) {
+    console.error('Error updating status:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
