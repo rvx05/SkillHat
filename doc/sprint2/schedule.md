@@ -1,4 +1,4 @@
-# Network Diagram and Critical Path (schedule)
+# Network Diagram and Critical Path
 
 ## Sprint Information
 
