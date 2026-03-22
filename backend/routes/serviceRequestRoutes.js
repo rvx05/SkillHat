@@ -7,4 +7,9 @@ router.use(authenticateToken);
 
 router.post('/', serviceRequestController.createServiceRequest);
 
+router.get('/nearby', serviceRequestController.getNearbyRequests);
+
+router.put('/:id/accept', serviceRequestController.acceptRequest);
+
 module.exports = router;
+

@@ -42,3 +42,74 @@ exports.createServiceRequest = async (req, res) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+exports.getNearbyRequests = async (req, res) => {
+  try {
+    const { lat, lng, radius = 10 } = req.query;
+
+    if (!lat || !lng) {
+      return res.status(400).json({ error: 'Latitude and Longitude are required' });
+    }
+
+    const jobs = await prisma.$queryRaw`
+      SELECT 
+        id, title, description, category, price, latitude, longitude, "scheduledDate",
+        ( 6371 * acos( cos( radians(${parseFloat(lat)}) ) * cos( radians( latitude ) ) 
+        * cos( radians( longitude ) - radians(${parseFloat(lng)}) ) + sin( radians(${parseFloat(lat)}) ) 
+        * sin( radians( latitude ) ) ) ) AS distance 
+      FROM "ServiceRequest"
+      WHERE status = 'PENDING'
+      ORDER BY distance ASC
+    `;
+    
+    const nearbyJobs = jobs.filter(job => job.distance <= parseFloat(radius));
+
+    res.json(nearbyJobs);
+  } catch (error) {
+    console.error('Error fetching nearby jobs:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+exports.acceptRequest = async (req, res) => {
+  const { id } = req.params;
+  const workerId = req.user.userId;
+
+  try {
+    const user = await prisma.user.findUnique({ where: { id: workerId } });
+    if (user.role !== 'WORKER') {
+      return res.status(403).json({ error: 'Only workers can accept jobs.' });
+    }
+
+    const job = await prisma.$transaction(async (tx) => {
+      const existingJob = await tx.serviceRequest.findUnique({
+        where: { id: parseInt(id) }
+      });
+
+      if (!existingJob) {
+        throw new Error('Job not found');
+      }
+
+      if (existingJob.status !== 'PENDING') {
+        throw new Error('This job has already been taken by another worker.');
+      }
+
+      return await tx.serviceRequest.update({
+        where: { id: parseInt(id) },
+        data: {
+          status: 'ASSIGNED',
+          workerId: workerId
+        }
+      });
+    });
+
+    res.json({ message: 'Job Accepted!', job });
+
+  } catch (error) {
+    console.error('Error accepting job:', error);
+    if (error.message === 'This job has already been taken by another worker.') {
+      return res.status(409).json({ error: error.message }); // 409 Conflict
+    }
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
