@@ -13,5 +13,8 @@ router.put('/:id/accept', serviceRequestController.acceptRequest);
 
 router.put('/:id/status', serviceRequestController.updateJobStatus);
 
+router.get('/upcoming', serviceRequestController.getUpcomingJobs);
+
+
 module.exports = router;
 
