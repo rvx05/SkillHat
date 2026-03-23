@@ -164,7 +164,7 @@ exports.getUpcomingJobs = async (req, res) => {
     const user = await prisma.user.findUnique({ where: { id: userId } });
     
     let whereClause = {
-      status: { in: ['PENDING', 'ASSIGNED', 'IN_PROGRESS'] },
+      status: { in: ['ASSIGNED', 'IN_PROGRESS'] },
       scheduledDate: { gte: new Date() }
     };
 
