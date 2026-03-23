@@ -174,9 +174,9 @@ Tracking on Trello Total Mark: __ / 24
 ---
 ## System Design (PDF or MD file or another suitable format) (max 10 marks) 
   - Cover Page and Table of Contents (max 2 marks)
-    2 marks = both are present
-    1 mark  = at least one is present
-    0 marks = None present
+    - 2 marks = both are present
+    - 1 mark  = at least one is present
+    - 0 marks = None present
     
     Your Mark: _ 
   
@@ -207,7 +207,7 @@ Tracking on Trello Total Mark: __ / 24
 ---
 
 ## Documentation (max 1 mark)
-	- 1 mark = documentation is updated, is concise & informative for contributors
+  - 1 mark = documentation is updated, is concise & informative for contributors
   - 0 marks = documentation has not been updated or is unclear & not maintained properly
    
   Your Mark: __ / 1
