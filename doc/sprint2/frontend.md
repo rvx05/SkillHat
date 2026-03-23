@@ -20,7 +20,7 @@ The frontend communicates with the backend using REST APIs and handles authentic
 
 ## Project Structure
 
-
+```
 frontend/
 ├── app/
 │ ├── components/
@@ -65,7 +65,7 @@ frontend/
 │
 ├── public/
 ├── package.json
-
+```
 
 ---
 
