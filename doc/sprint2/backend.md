@@ -21,7 +21,7 @@ It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to int
 ---
 
 ## Backend Folder Structure
-'''
+```
 backend/
 ├── controllers/
 │   ├── serviceRequestController.js
@@ -44,7 +44,7 @@ backend/
 ├── package.json
 ├── package-lock.json
 └── .gitignore
-'''
+```
 ---
 
 ## Folder Explanation
