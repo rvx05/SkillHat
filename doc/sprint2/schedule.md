@@ -1,4 +1,4 @@
-# Network Diagram and Critical Path (schedule.md)
+# Network Diagram and Critical Path 
 
 ## Sprint Information
 
@@ -98,16 +98,16 @@ Start
 │
 └── Story 11 & 12: Scheduling + Reminders
 └── Scheduling logic implementation
-↓
-Store scheduled job
-↓
-Display scheduled jobs
-↓
-Reminder system implementation
-↓
-Notification before job
-↓
-End
+    ↓
+    Store scheduled job
+    ↓
+    Display scheduled jobs
+    ↓
+    Reminder system implementation
+    ↓
+    Notification before job
+    ↓
+    End
 ## Network Diagram
 
 
