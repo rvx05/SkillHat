@@ -15,12 +15,36 @@ interface UserProfile {
   certificationUrl?: string;
 }
 
+interface UpcomingJob {
+  id: number;
+  title: string;
+  category: string;
+  status: 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'PENDING' | 'CANCELLED';
+  scheduledDate: string;
+  address?: string;
+  worker?: {
+    fullName?: string;
+    phone?: string;
+  };
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [upcomingJobs, setUpcomingJobs] = useState<UpcomingJob[]>([]);
+  const [jobsLoading, setJobsLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const hasSubmittedVerification =
     user?.role === 'WORKER' && Boolean(user.certificationUrl);
+
+  const formatScheduledDate = (dateString: string) =>
+    new Date(dateString).toLocaleString(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -34,6 +58,19 @@ export default function DashboardPage() {
         const response = await api.get('/users/profile');
         const userData = response.data;
         setUser(userData);
+
+        if (userData.role === 'CUSTOMER') {
+          setJobsLoading(true);
+          try {
+            const jobsResponse = await api.get('/service-requests/upcoming');
+            setUpcomingJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
+          } catch (jobsError) {
+            console.error('Failed to fetch upcoming jobs:', jobsError);
+            setUpcomingJobs([]);
+          } finally {
+            setJobsLoading(false);
+          }
+        }
       } catch (error) {
         console.error('Failed to fetch profile:', error);
         localStorage.removeItem('token');
@@ -167,6 +204,59 @@ export default function DashboardPage() {
                   </span>
                 </div>
               </div>
+
+            {user.role === 'CUSTOMER' && (
+              <div className="mt-8 border-t border-gray-200 pt-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Upcoming Jobs</h3>
+
+                {jobsLoading && <p className="text-sm text-gray-600">Loading upcoming jobs...</p>}
+
+                {!jobsLoading && upcomingJobs.length === 0 && (
+                  <p className="text-sm text-gray-600">
+                    No upcoming jobs yet. Once a worker accepts your request, it will appear here.
+                  </p>
+                )}
+
+                {!jobsLoading && upcomingJobs.length > 0 && (
+                  <div className="space-y-3">
+                    {upcomingJobs.map((job) => (
+                      <article key={job.id} className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <p className="text-base font-semibold text-gray-900">{job.title}</p>
+                            <p className="text-sm text-gray-600">{job.category}</p>
+                          </div>
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-medium ${
+                              job.status === 'IN_PROGRESS'
+                                ? 'bg-amber-100 text-amber-800'
+                                : 'bg-blue-100 text-blue-800'
+                            }`}
+                          >
+                            {job.status.replace('_', ' ')}
+                          </span>
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-1 gap-2 text-sm text-gray-700 sm:grid-cols-2">
+                          <p>
+                            <span className="font-medium text-gray-900">Scheduled:</span>{' '}
+                            {formatScheduledDate(job.scheduledDate)}
+                          </p>
+                          <p>
+                            <span className="font-medium text-gray-900">Worker:</span>{' '}
+                            {job.worker?.fullName || 'Not assigned'}
+                          </p>
+                          <p className="sm:col-span-2">
+                            <span className="font-medium text-gray-900">Location:</span>{' '}
+                            {job.address || 'Pinned location'}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Quick Actions Sidebar */}
@@ -216,7 +306,10 @@ export default function DashboardPage() {
                         <p className="text-xs text-blue-700">Complete verification process</p>
                       </button>
                     )}
-                    <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button
+                      onClick={() => router.push('/worker/jobs')}
+                      className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
                       <p className="text-sm font-medium text-gray-900">Browse Jobs</p>
                       <p className="text-xs text-gray-600">Find new opportunities</p>
                     </button>
@@ -245,7 +338,10 @@ export default function DashboardPage() {
                     <p className="text-sm font-medium text-gray-900">Post a Job</p>
                     <p className="text-xs text-gray-600">Find workers for your task</p>
                   </button>
-                  <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <button
+                    onClick={() => router.push('/my-jobs')}
+                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
                     <p className="text-sm font-medium text-gray-900">My Jobs</p>
                     <p className="text-xs text-gray-600">View posted jobs</p>
                   </button>

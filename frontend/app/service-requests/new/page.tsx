@@ -21,6 +21,8 @@ interface CreateRequestFormData {
   title: string;
   category: ServiceCategory;
   description: string;
+  scheduledDate: string;
+  scheduledTime: string;
   latitude: string;
   longitude: string;
 }
@@ -29,6 +31,8 @@ interface CreateRequestFormErrors {
   title?: string;
   category?: string;
   description?: string;
+  scheduledDate?: string;
+  scheduledTime?: string;
   latitude?: string;
   longitude?: string;
   form?: string;
@@ -51,6 +55,8 @@ export default function CreateServiceRequestPage() {
     title: '',
     category: 'Plumbing',
     description: '',
+    scheduledDate: '',
+    scheduledTime: '',
     latitude: '',
     longitude: '',
   });
@@ -61,6 +67,12 @@ export default function CreateServiceRequestPage() {
     () => 'Click on the map to pin the exact job location. Coordinates are filled automatically.',
     []
   );
+
+  const minScheduledDay = useMemo(() => {
+    const now = new Date();
+    const offsetMs = now.getTimezoneOffset() * 60 * 1000;
+    return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
+  }, []);
 
   const handleLocationSelect = (lat: number, lng: number) => {
     setFormData((prev) => ({
@@ -100,6 +112,23 @@ export default function CreateServiceRequestPage() {
       newErrors.description = 'Description is required';
     }
 
+    if (!formData.scheduledDate.trim()) {
+      newErrors.scheduledDate = 'Scheduled date is required';
+    }
+
+    if (!formData.scheduledTime.trim()) {
+      newErrors.scheduledTime = 'Scheduled time is required';
+    }
+
+    if (formData.scheduledDate.trim() && formData.scheduledTime.trim()) {
+      const selectedDate = new Date(`${formData.scheduledDate}T${formData.scheduledTime}`);
+      if (Number.isNaN(selectedDate.getTime())) {
+        newErrors.scheduledDate = 'Please select a valid date and time';
+      } else if (selectedDate.getTime() < Date.now() - 60 * 1000) {
+        newErrors.scheduledDate = 'Scheduled date must be in the future';
+      }
+    }
+
     const latitude = Number(formData.latitude);
     const longitude = Number(formData.longitude);
 
@@ -129,10 +158,13 @@ export default function CreateServiceRequestPage() {
     setIsSubmitting(true);
 
     try {
+      const scheduledDateTime = new Date(`${formData.scheduledDate}T${formData.scheduledTime}`);
+
       await api.post('/service-requests', {
         title: formData.title.trim(),
         category: formData.category,
         description: formData.description.trim(),
+        scheduledDate: scheduledDateTime.toISOString(),
         latitude: Number(formData.latitude),
         longitude: Number(formData.longitude),
       });
@@ -227,6 +259,43 @@ export default function CreateServiceRequestPage() {
               }`}
             />
             {errors.description && <p className="mt-1 text-sm text-red-600">{errors.description}</p>}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="scheduledDate" className="mb-1 block text-sm font-medium text-gray-700">
+                Scheduled Date
+              </label>
+              <input
+                id="scheduledDate"
+                name="scheduledDate"
+                type="date"
+                value={formData.scheduledDate}
+                min={minScheduledDay}
+                onChange={handleChange}
+                className={`w-full rounded-lg border px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-cyan-500 ${
+                  errors.scheduledDate ? 'border-red-500' : 'border-gray-300'
+                }`}
+              />
+              {errors.scheduledDate && <p className="mt-1 text-sm text-red-600">{errors.scheduledDate}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="scheduledTime" className="mb-1 block text-sm font-medium text-gray-700">
+                Scheduled Time
+              </label>
+              <input
+                id="scheduledTime"
+                name="scheduledTime"
+                type="time"
+                value={formData.scheduledTime}
+                onChange={handleChange}
+                className={`w-full rounded-lg border px-4 py-2 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-cyan-500 ${
+                  errors.scheduledTime ? 'border-red-500' : 'border-gray-300'
+                }`}
+              />
+              {errors.scheduledTime && <p className="mt-1 text-sm text-red-600">{errors.scheduledTime}</p>}
+            </div>
           </div>
 
           <div className="rounded-xl border border-cyan-100 bg-cyan-50 p-4">
