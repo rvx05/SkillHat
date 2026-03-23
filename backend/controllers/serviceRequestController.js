@@ -156,3 +156,38 @@ exports.updateJobStatus = async (req, res) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+exports.getUpcomingJobs = async (req, res) => {
+  const userId = req.user.userId;
+
+  try {
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+    
+    let whereClause = {
+      status: { in: ['ASSIGNED', 'IN_PROGRESS'] },
+      scheduledDate: { gte: new Date() }
+    };
+
+    if (user.role === 'WORKER') {
+      whereClause.workerId = userId;
+    } else {
+      whereClause.customerId = userId;
+    }
+
+    const jobs = await prisma.serviceRequest.findMany({
+      where: whereClause,
+      orderBy: {
+        scheduledDate: 'asc'
+      },
+      include: {
+        customer: { select: { fullName: true, phone: true } },
+        worker: { select: { fullName: true, phone: true } }
+      }
+    });
+
+    res.json(jobs); 
+  } catch (error) {
+    console.error('Error fetching upcoming jobs:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
