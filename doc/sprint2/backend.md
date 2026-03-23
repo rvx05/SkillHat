@@ -2,21 +2,26 @@
 
 ## Overview
 
-The backend of SkillHat is responsible for handling API requests, authentication, business logic, and communication with the database.
+The backend of SkillHat handles all application logic, API requests, authentication, and database communication.
 
-It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to interact with a PostgreSQL database.
-
----
-
-## Technologies Used
+It is built using:
 
 - Node.js
 - Express.js
 - Prisma ORM
 - PostgreSQL
-- JSON Web Token (JWT)
-- bcrypt.js
-- node-cron
+
+In Sprint 2, new features like service requests and automated reminders were added.
+
+---
+
+## Technologies Used
+
+- Node.js – Runtime environment
+- Express.js – Backend framework
+- Prisma ORM – Database ORM
+- PostgreSQL – Database
+- node-cron – For scheduled background jobs (reminders)
 
 ---
 
@@ -24,8 +29,8 @@ It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to int
 ```
 backend/
 ├── controllers/
-│   ├── serviceRequestController.js
-│   └── userController.js
+│   ├── userController.js
+│   └── serviceRequestController.js
 │
 ├── routes/
 │   ├── auth.js
@@ -33,6 +38,8 @@ backend/
 │   └── serviceRequestRoutes.js
 │
 ├── middleware/
+│   └── authMiddleware.js
+│
 ├── cron/
 │   └── reminderJob.js
 │
@@ -50,210 +57,93 @@ backend/
 ## Folder Explanation
 
 ### controllers/
-
-Contains business logic for handling requests.
-
-- **serviceRequestController.js**
-  Handles logic for:
-  - Creating service requests
-  - Managing job scheduling
-  - Handling job-related operations
+Contains the logic for handling API requests.
 
 - **userController.js**
-  Handles logic for:
-  - User profile management
-  - Worker verification
-  - User-related operations
+  - Handles user-related logic
+  - Registration, login, worker verification
+  - Handles reminder-related logic (Sprint 2)
+
+- **serviceRequestController.js**
+  - Handles creation and management of service requests
+  - Supports scheduling-related logic (Sprint 2)
 
 ---
 
 ### routes/
-
 Defines API endpoints and connects them to controllers.
 
 - **auth.js**
-  - User registration
-  - User login
+  - Login and authentication routes
 
 - **users.js**
-  - Profile retrieval
-  - Profile update
-  - Worker verification
+  - User registration and worker verification routes
 
 - **serviceRequestRoutes.js**
-  - Create service requests
-  - Handle job-related operations
-  - Scheduling logic endpoints
+  - Routes for creating and managing service requests
 
 ---
 
 ### middleware/
 
-Contains reusable middleware functions.
-
-Example:
-- JWT authentication middleware
-- Request validation
+- **authMiddleware.js**
+  - Protects routes using JWT authentication
+  - Ensures only authorized users can access certain endpoints
 
 ---
 
 ### cron/
 
-Contains scheduled background jobs.
-
 - **reminderJob.js**
-  - Uses node-cron
-  - Sends automated reminders for scheduled jobs
-  - Runs periodically in the background
+  - Uses node-cron to run scheduled background tasks
+  - Sends automated reminders for scheduled jobs (Sprint 2 feature)
 
 ---
 
 ### prisma/
 
-Contains database schema and configuration.
-
 - **schema.prisma**
-  Defines:
-  - User model
-  - Roles (CUSTOMER, WORKER, ADMIN)
-  - Verification status
-  - Additional user fields (bio, phone, avatar, etc.)
+  - Defines database models (User, etc.)
+  - Includes roles and verification status
 
 ---
-
-## Main Server File
 
 ### index.js
 
-Entry point of the backend server.
-
-Responsibilities:
-- Initialize Express app
-- Apply middleware (CORS, JSON parsing)
-- Register route handlers
-- Start server on specified port
+- Main server entry point
+- Starts Express server
+- Connects routes and middleware
+- Initializes cron jobs
 
 ---
 
-## API Structure
+## Key Features (Sprint 1 + Sprint 2)
 
-Base URL:
+### Authentication
+- User registration
+- Login with JWT
+- Protected routes using middleware
 
-http://localhost:5000/api
+### Worker Features
+- Worker registration
+- Worker verification (partially completed in Sprint 1, improved in Sprint 2)
 
----
+### Service Requests (NEW – Sprint 2)
+- Customers can create service requests
+- Requests include job details and scheduling logic
 
-### Authentication APIs
-
-POST /api/auth/register  
-Registers a new user
-
-POST /api/auth/login  
-Logs in user and returns JWT token
-
----
-
-### User APIs
-
-GET /api/users/profile  
-Fetch logged-in user profile (Protected)
-
-PUT /api/users/profile  
-Update user profile
-
-POST /api/users/verify  
-Submit worker verification request
+### Scheduled Jobs & Reminders (NEW – Sprint 2)
+- Background jobs using node-cron
+- Automated reminders for scheduled services
 
 ---
 
-### Service Request APIs
+## API Example
 
-POST /api/requests  
-Create a service request
+### GET /
 
-GET /api/requests  
-Fetch service requests
+Returns server status.
 
-POST /api/requests/accept  
-Accept a job (Worker)
-
----
-
-### Scheduling & Automation (Sprint 2)
-
-- Scheduled job handling
-- Job status updates
-- Automated reminders using cron jobs
-
----
-
-## Authentication
-
-The backend uses JWT-based authentication.
-
-### Flow:
-1. User logs in
-2. Server generates a JWT token
-3. Token is stored on frontend
-4. Token is sent in request headers
-
-Example:
-
-Authorization: Bearer <token>
-
-Middleware verifies the token before granting access.
-
----
-
-## Error Handling
-
-Handles common errors:
-
-- 400 → Bad request (invalid input)
-- 401 → Unauthorized (no token)
-- 403 → Forbidden (invalid token / role)
-- 500 → Internal server error
-
----
-
-## Background Jobs
-
-Using **node-cron**:
-
-- reminderJob.js runs automatically
-- Sends reminders for scheduled jobs
-- Improves user engagement and reliability
-
----
-
-## Running the Backend
-
-1. Navigate to backend folder
-
-cd backend
-
-2. Install dependencies
-
-npm install
-
-3. Start server
-
-npm run dev
-
-Server runs at:
-
-http://localhost:5000
-
----
-
-## Summary
-
-The backend follows a modular architecture:
-
-- Routes → Define API endpoints  
-- Controllers → Handle business logic  
-- Middleware → Handle authentication and validation  
-- Prisma → Manages database interaction  
-- Cron jobs → Handle automation  
-
-This structure ensures scalability, maintainability, and clean separation of concerns.
+**Response**
+```json
+{ "message": "SkillHat Backend is working" }
