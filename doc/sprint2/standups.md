@@ -48,12 +48,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
-
+- Fixed the verificationStatus logic for workers (SH-6) to ensure certification URLs are stored correctly. Started designing the geospatial search query for the marketplace.
+  
 What do you commit to next?  
+- Implement the backend endpoint for finding nearby jobs and the atomic logic for accepting them (SH-8).
 
 When do you think you'll be done?  
+- March 16
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
@@ -117,12 +121,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
+- Completed the backend for SH-8, including the race-condition handling for job acceptance. Started working on the scheduling logic for upcoming jobs (SH-11).
 
 What do you commit to next?  
+- Finalize the GET /upcoming endpoint (SH-11) and assist with the background notification logic (SH-12).
 
 When do you think you'll be done?  
+- March 20
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
@@ -187,12 +195,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
+- Completed the backend for SH-11 (Scheduling) and helped integrate the notification triggers into the job scheduler (SH-12).
 
 What do you commit to next?  
+- Perform integration testing to ensure the schedule and notification systems work together seamlessly.
 
 When do you think you'll be done?  
+- March 23
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
