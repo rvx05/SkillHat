@@ -1,6 +1,6 @@
 # SkillHat — Product Backlog (Updated after Sprint 2)
 
-The following user stories were completed in **Sprint 1** and are no longer part of the active backlog:
+The following user stories were completed in **Sprint 1** and **Sprint 2** and are no longer part of the active backlog:
 
 - User Story 1 – Account Registration  
 - User Story 2 – Worker Registration  
@@ -12,7 +12,7 @@ The following user stories were completed in **Sprint 1** and are no longer part
 - User Story 8 - Instant Job Acceptance
 - User Story 10 - Job Status Updates
 - User Story 11 - Scheduled Jobs
-- User Story 12 - Automated Reminders 
+- User Story 12 - Automated Reminders
 
 ---
 
