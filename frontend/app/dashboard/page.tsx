@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/src/utils/api';
 import Image from 'next/image';
+import StatusBadge from '@/app/components/StatusBadge';
 
 interface UserProfile {
   id: number;
@@ -15,12 +16,41 @@ interface UserProfile {
   certificationUrl?: string;
 }
 
+type JobStatus = 'PENDING' | 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+
+interface JobPerson {
+  fullName?: string;
+  phone?: string;
+}
+
+interface UpcomingJob {
+  id: number;
+  title: string;
+  category: string;
+  status: JobStatus;
+  scheduledDate: string;
+  address?: string | null;
+  worker?: JobPerson | null;
+  customer?: JobPerson | null;
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [upcomingJobs, setUpcomingJobs] = useState<UpcomingJob[]>([]);
+  const [jobsLoading, setJobsLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const hasSubmittedVerification =
     user?.role === 'WORKER' && Boolean(user.certificationUrl);
+
+  const formatScheduledDate = (dateString: string) =>
+    new Date(dateString).toLocaleString(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -34,6 +64,17 @@ export default function DashboardPage() {
         const response = await api.get('/users/profile');
         const userData = response.data;
         setUser(userData);
+
+        setJobsLoading(true);
+        try {
+          const jobsResponse = await api.get('/service-requests/upcoming');
+          setUpcomingJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
+        } catch (jobsError) {
+          console.error('Failed to fetch upcoming jobs:', jobsError);
+          setUpcomingJobs([]);
+        } finally {
+          setJobsLoading(false);
+        }
       } catch (error) {
         console.error('Failed to fetch profile:', error);
         localStorage.removeItem('token');
@@ -167,6 +208,62 @@ export default function DashboardPage() {
                   </span>
                 </div>
               </div>
+
+              <div className="mt-8 border-t border-gray-200 pt-6">
+                <div className="mb-4">
+                  <h4 className="text-lg font-semibold text-gray-900">Upcoming Jobs</h4>
+                </div>
+
+                {jobsLoading && <p className="text-sm text-gray-600">Loading upcoming jobs...</p>}
+
+                {!jobsLoading && upcomingJobs.length === 0 && (
+                  <p className="text-sm text-gray-600">
+                    No upcoming jobs yet. Once a worker accepts your request, it will appear here.
+                  </p>
+                )}
+
+                {!jobsLoading && upcomingJobs.length > 0 && (
+                  <div className="space-y-3">
+                    {upcomingJobs.slice(0, 3).map((job) => {
+                      const workerName = job.worker?.fullName || 'Not assigned yet';
+                      const workerPhone = job.worker?.phone || 'N/A';
+
+                      return (
+                        <article key={job.id} className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                          <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                              <h5 className="text-base font-semibold text-gray-900">{job.title}</h5>
+                              <p className="text-sm text-gray-600">
+                                {job.category} • {formatScheduledDate(job.scheduledDate)}
+                              </p>
+                              {job.address && (
+                                <p className="mt-1 text-xs text-gray-500">{job.address}</p>
+                              )}
+                            </div>
+                            <StatusBadge status={job.status} />
+                          </div>
+
+                          <div className="mt-3 rounded-md bg-white p-3 border border-gray-200">
+                            <p className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">
+                              Worker Details
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                              <p className="text-gray-700">
+                                <span className="font-medium text-gray-600">Name: </span>
+                                {workerName}
+                              </p>
+                              <p className="text-gray-700">
+                                <span className="font-medium text-gray-600">Phone: </span>
+                                {workerPhone}
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
           </div>
 
           {/* Quick Actions Sidebar */}
@@ -245,7 +342,10 @@ export default function DashboardPage() {
                     <p className="text-sm font-medium text-gray-900">Post a Job</p>
                     <p className="text-xs text-gray-600">Find workers for your task</p>
                   </button>
-                  <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <button
+                    onClick={() => router.push('/my-jobs')}
+                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
                     <p className="text-sm font-medium text-gray-900">My Jobs</p>
                     <p className="text-xs text-gray-600">View posted jobs</p>
                   </button>
