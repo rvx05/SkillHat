@@ -78,7 +78,7 @@ These must follow order:
 
 ## Network Diagram
 
-
+```
 Start
 │
 ├── Story 6: Worker Verification Fix
@@ -110,8 +110,7 @@ Notification before job
 End
 ## Network Diagram
 
-```
-graph TD
+
 
 Start --> V[Worker Verification Fix]
 
