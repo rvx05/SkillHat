@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const loginRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const serviceRequestRoutes = require('./routes/serviceRequestRoutes'); 
+const notificationRoutes = require('./routes/notifications');
 const startReminderService = require('./cron/reminderJob');
 
 // Middleware
@@ -18,6 +19,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/auth', loginRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/service-requests', serviceRequestRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 // Start the Background Job
 startReminderService();

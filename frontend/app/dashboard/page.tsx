@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { api } from '@/src/utils/api';
 import Image from 'next/image';
 import StatusBadge from '@/app/components/StatusBadge';
+import NotificationBell from '@/app/components/NotificationBell';
 
 interface UserProfile {
   id: number;
@@ -122,12 +123,15 @@ export default function DashboardPage() {
             />
             <h1 className="text-2xl font-bold text-gray-900">SkillHat</h1>
           </div>
-          <button
-            onClick={handleLogout}
-            className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
-          >
-            Logout
-          </button>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <button
+              onClick={handleLogout}
+              className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
+            >
+              Logout
+            </button>
+          </div>
         </div>
       </header>
 
