@@ -1,164 +1,202 @@
-# Network Diagram and Critical Path
+# Network Diagram and Critical Path (schedule.md)
 
 ## Sprint Information
 
-**Sprint:** Sprint 2  
-**Sprint Duration:** March 10 – March 23, 2026  
-**Team Members:** 
-Dev,
-Saurav,
-Rahul,
-Angad,
-Khushi
+- **Sprint:** Sprint 2  
+- **Sprint Duration:** March 10 – March 23, 2026  
+- **Team Members:** Dev, Saurav, Rahul, Angad, Khushi  
 
 ---
 
 ## Overview
 
-This document describes the task dependency network for Sprint 2 and identifies the critical path for the sprint. The goal is to understand how development tasks depend on each other, determine which sequence of tasks is most time-sensitive, and ensure the sprint stays on schedule.
+This document describes the task dependency network for Sprint 2 and identifies the critical path.
+
+The goal is to understand how tasks depend on each other, determine the most time-sensitive sequence, and ensure the sprint stays on schedule.
 
 ---
 
-## Sprint 2 Tasks Considered in the Schedule
+## Sprint 2 Tasks Considered
 
-The following tasks are planned for Sprint 2 based on selected user stories:
+- Fix Worker Verification (bug fixes and improvements)  
+- Service Request UI (Create Job UI)  
+- POST `/api/jobs` endpoint  
+- Instant Job Acceptance logic  
+- Job assignment handling (first worker gets job)  
+- Job Status Update system  
+- PATCH `/jobs/:id/status` endpoint  
+- Scheduled Jobs UI  
+- Scheduling logic implementation  
+- Automated Reminder logic  
+- Notification system  
 
-- Fix Worker Verification flow (bug fixes and improvements)
-- Create Service Request UI
-- POST /api/jobs (Create Service Request endpoint)
-- Instant Job Acceptance logic
-- Job assignment handling (first worker gets job)
-- Job Status Update system
-- Status update API (PATCH /jobs/:id/status)
-- Scheduled Jobs UI
-- Scheduling logic for future jobs
-- Automated Reminder logic
-- Notification system (reminders before job)
+---
+
+## Task Identification and Traceability
+
+Each task maps to Sprint 2 user stories:
+
+- **Story 6** — Worker Verification (Fix)  
+- **Story 7** — Create Service Request  
+- **Story 8** — Instant Job Acceptance  
+- **Story 10** — Job Status Updates  
+- **Story 11** — Scheduled Jobs  
+- **Story 12** — Automated Reminders  
+
+### Implementation Mapping
+
+- Branch naming: `feature/SH-XX-description`  
+- Commit format: `SH-XX short description`  
+- Tasks assigned to team members  
+
+This ensures traceability from **story → code → feature**
 
 ---
 
 ## Task Dependency Analysis
 
-Many Sprint 2 tasks can be developed in parallel.
+### Parallel Tasks
 
-For example:
+These can be done at the same time:
+
 - Worker verification fixes  
 - Service request UI  
-- Job acceptance logic  
+- Job acceptance UI  
+- Job status UI  
 
-These can start early without depending on other tasks.
+### Sequential Tasks (Critical Flow)
 
-However, some features have strong dependencies, especially scheduling and job flow.
+These must follow order:
 
-The scheduling and job lifecycle tasks follow a sequence:
-
-- A job must first be created  
-- Then accepted by a worker  
-- Then status updates can be applied  
-- Scheduled jobs depend on job creation  
-- Reminders depend on scheduled jobs  
-
-Because these tasks depend on each other, they form the most time-sensitive chain in the sprint.
+1. Create job  
+2. Accept job  
+3. Update job status  
+4. Apply scheduling  
+5. Send reminders  
 
 ---
 
 ## Network Diagram
 
-```
-Start
-|
-v
-[Worker Verification Fix]
-|
-v
-[Service Request Creation]
-|
-v
-[Job Acceptance]
-|
-v
-[Job Status Updates]
-|
-v
-[Scheduling Logic]
-|
-v
-[Reminder System]
-|
-v
-End
-```
 
+Start
+│
+├── Story 6: Worker Verification Fix
+│ └── Fix verification logic and API
+│
+├── Story 7: Create Service Request
+│ ├── Service request UI
+│ └── POST /api/jobs endpoint
+│
+├── Story 8: Instant Job Acceptance
+│ ├── Accept job button
+│ └── Job assignment logic
+│
+├── Story 10: Job Status Updates
+│ ├── Status update UI
+│ └── PATCH /jobs/:id/status endpoint
+│
+└── Story 11 & 12: Scheduling + Reminders
+└── Scheduling logic implementation
+↓
+Store scheduled job
+↓
+Display scheduled jobs
+↓
+Reminder system implementation
+↓
+Notification before job
+↓
+End
+## Network Diagram
+
+```
+graph TD
+
+Start --> V[Worker Verification Fix]
+
+Start --> SR[Service Request UI]
+SR --> API[POST /api/jobs]
+
+API --> JA[Job Acceptance]
+JA --> ASSIGN[Assign Worker]
+
+ASSIGN --> STATUS[Job Status Updates]
+STATUS --> PATCH[PATCH /jobs/:id/status]
+
+PATCH --> SCHED[Scheduling Logic]
+SCHED --> STORE[Store Scheduled Job]
+
+STORE --> DISPLAY[Display Scheduled Jobs]
+
+DISPLAY --> REMINDER[Reminder System]
+REMINDER --> NOTIFY[Send Notification]
+
+NOTIFY --> End
+```
 ---
 
 ## Critical Path
 
-The critical path identified for Sprint 2 is:
+**Service Request Creation → Job Acceptance → Job Status Updates → Scheduling Logic → Reminder System**
 
-Service Request Creation  
-→ Job Acceptance  
-→ Job Status Updates  
-→ Scheduling Logic  
-→ Reminder System  
+---
 
-This sequence forms the critical path because:
+## Critical Path Justification
 
-- Jobs must exist before they can be accepted  
+- Jobs must be created before acceptance  
 - Jobs must be accepted before status updates  
 - Scheduling depends on job creation  
-- Reminders depend on scheduled jobs  
+- Reminders depend on scheduling  
 
-Any delay in these steps will directly affect the sprint timeline.
+Any delay here delays the entire sprint.
 
 ---
 
 ## Plan for Staying on Schedule
 
-To reduce delays:
+- Backend and frontend work split across team  
+- Independent tasks done in parallel  
+- Core job flow prioritized early  
+- APIs tested before frontend integration  
 
-- Backend and frontend tasks will be divided among team members  
-- Independent tasks (UI, verification fixes) will be done in parallel  
-- Core job flow (create → accept → update → schedule) will be prioritized early  
-- APIs will be tested before frontend integration  
+Team practices:
 
-The team will:
+- GitHub tracking  
+- Regular standups  
+- Early blocker communication  
 
-- Use GitHub for task tracking  
-- Conduct regular standups  
-- Communicate blockers early  
+---
+
+## Timeline Overview
+
+- **March 10–12:** Planning  
+- **March 13–16:** Backend development  
+- **March 17–20:** Frontend integration  
+- **March 21–23:** Testing and documentation  
 
 ---
 
 ## Sprint Outcome and Reflection
 
-At the end of Sprint 2, the team successfully completed all planned core features.
+Most planned features were completed, including:
 
-### Completed Work
-- Worker verification flow was fixed and improved  
-- Service request creation (UI + backend API) was implemented  
-- Job acceptance logic was completed  
-- Job status update system was implemented  
-- Scheduling functionality for future jobs was added  
-- Automated reminder system using cron jobs was successfully integrated  
+- Service request creation  
+- Job acceptance  
+- Job status updates  
+- Scheduling system  
 
-### Challenges Faced
-- Integrating frontend and backend took longer than expected  
-- Some bugs in worker verification required additional fixes  
-- Scheduling and reminder logic required careful testing to handle edge cases  
+The critical path was accurate, especially for scheduling and reminders which required sequential development.
 
-### How Challenges Were Addressed
-- Team members collaborated closely to debug issues  
-- Backend APIs were tested independently before frontend integration  
-- Extra time was spent near the end of the sprint to complete remaining tasks  
+Some integration issues occurred but were resolved through testing and communication.
 
-### Lessons Learned
-- Start critical backend features earlier in the sprint  
-- Improve coordination between frontend and backend development  
-- Test features in smaller parts instead of all at once  
+The sprint stayed on schedule due to parallel development.
 
-### Final Outcome
+---
 
-All major Sprint 2 tasks were completed by March 23, 2026.  
-The critical path identified earlier accurately reflected the most important sequence of tasks.  
+## Lessons Learned
 
-The team was able to stay on schedule by completing independent tasks in parallel and prioritizing core features early.
+- Plan dependencies early  
+- Break complex features into steps  
+- Do backend first for smoother integration  
+- Keep communication frequent  
