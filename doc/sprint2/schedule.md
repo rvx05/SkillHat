@@ -111,27 +111,6 @@ End
 ## Network Diagram
 
 
-
-Start --> V[Worker Verification Fix]
-
-Start --> SR[Service Request UI]
-SR --> API[POST /api/jobs]
-
-API --> JA[Job Acceptance]
-JA --> ASSIGN[Assign Worker]
-
-ASSIGN --> STATUS[Job Status Updates]
-STATUS --> PATCH[PATCH /jobs/:id/status]
-
-PATCH --> SCHED[Scheduling Logic]
-SCHED --> STORE[Store Scheduled Job]
-
-STORE --> DISPLAY[Display Scheduled Jobs]
-
-DISPLAY --> REMINDER[Reminder System]
-REMINDER --> NOTIFY[Send Notification]
-
-NOTIFY --> End
 ```
 ---
 
