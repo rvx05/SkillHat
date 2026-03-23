@@ -238,7 +238,10 @@ export default function DashboardPage() {
               <div className="bg-white rounded-lg shadow-md p-4">
                 <h4 className="font-semibold text-gray-900 mb-3">Customer Actions</h4>
                 <div className="space-y-2">
-                  <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                  <button
+                    onClick={() => router.push('/service-requests/new')}
+                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
                     <p className="text-sm font-medium text-gray-900">Post a Job</p>
                     <p className="text-xs text-gray-600">Find workers for your task</p>
                   </button>
