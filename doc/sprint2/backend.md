@@ -1,6 +1,8 @@
+# Backend Documentation
+
 ## Overview
 
-The backend of SkillHat is responsible for handling API requests, business logic, authentication, and communication with the database.
+The backend of SkillHat is responsible for handling API requests, authentication, business logic, and communication with the database.
 
 It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to interact with a PostgreSQL database.
 
@@ -12,9 +14,9 @@ It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to int
 - Express.js
 - Prisma ORM
 - PostgreSQL
-- JSON Web Token (JWT) for authentication
-- bcrypt.js for password hashing
-- node-cron for automated background tasks
+- JSON Web Token (JWT)
+- bcrypt.js
+- node-cron
 
 ---
 
@@ -22,16 +24,25 @@ It is built using **Node.js** and **Express.js**, and uses **Prisma ORM** to int
 
 backend/
 ├── controllers/
+│   ├── serviceRequestController.js
+│   └── userController.js
+│
 ├── routes/
+│   ├── auth.js
+│   ├── users.js
+│   └── serviceRequestRoutes.js
+│
 ├── middleware/
 ├── cron/
+│   └── reminderJob.js
+│
 ├── prisma/
 │   └── schema.prisma
 │
 ├── index.js
+├── prisma.config.ts
 ├── package.json
 ├── package-lock.json
-├── prisma.config.ts
 └── .gitignore
 
 ---
@@ -39,47 +50,74 @@ backend/
 ## Folder Explanation
 
 ### controllers/
-Contains the business logic for handling requests.
-Each controller processes incoming requests and interacts with the database.
+
+Contains business logic for handling requests.
+
+- **serviceRequestController.js**
+  Handles logic for:
+  - Creating service requests
+  - Managing job scheduling
+  - Handling job-related operations
+
+- **userController.js**
+  Handles logic for:
+  - User profile management
+  - Worker verification
+  - User-related operations
 
 ---
 
 ### routes/
+
 Defines API endpoints and connects them to controllers.
-Example:
-- Auth routes (login, register)
-- User routes (profile, verification)
-- Service request routes
+
+- **auth.js**
+  - User registration
+  - User login
+
+- **users.js**
+  - Profile retrieval
+  - Profile update
+  - Worker verification
+
+- **serviceRequestRoutes.js**
+  - Create service requests
+  - Handle job-related operations
+  - Scheduling logic endpoints
 
 ---
 
 ### middleware/
+
 Contains reusable middleware functions.
 
 Example:
-- Authentication middleware (JWT verification)
+- JWT authentication middleware
 - Request validation
 
 ---
 
 ### cron/
+
 Contains scheduled background jobs.
 
-Example:
-- Automated reminders using node-cron
-- Scheduled job processing
+- **reminderJob.js**
+  - Uses node-cron
+  - Sends automated reminders for scheduled jobs
+  - Runs periodically in the background
 
 ---
 
 ### prisma/
-Contains Prisma ORM configuration and database schema.
 
-#### schema.prisma
-Defines:
-- User model
-- Roles (Customer, Worker, Admin)
-- Verification status
-- Other database fields
+Contains database schema and configuration.
+
+- **schema.prisma**
+  Defines:
+  - User model
+  - Roles (CUSTOMER, WORKER, ADMIN)
+  - Verification status
+  - Additional user fields (bio, phone, avatar, etc.)
 
 ---
 
@@ -87,13 +125,13 @@ Defines:
 
 ### index.js
 
-This is the entry point of the backend server.
+Entry point of the backend server.
 
 Responsibilities:
 - Initialize Express app
-- Configure middleware (CORS, JSON parsing)
-- Register API routes
-- Start server on defined port
+- Apply middleware (CORS, JSON parsing)
+- Register route handlers
+- Start server on specified port
 
 ---
 
@@ -103,47 +141,49 @@ Base URL:
 
 http://localhost:5000/api
 
-### Authentication Routes
+---
 
-POST /auth/register  
+### Authentication APIs
+
+POST /api/auth/register  
 Registers a new user
 
-POST /auth/login  
-Logs in a user and returns a JWT token
+POST /api/auth/login  
+Logs in user and returns JWT token
 
 ---
 
-### User Routes
+### User APIs
 
-GET /users/profile  
-Fetch user profile (protected)
+GET /api/users/profile  
+Fetch logged-in user profile (Protected)
 
-PUT /users/profile  
+PUT /api/users/profile  
 Update user profile
 
-POST /users/verify  
-Submit worker verification documents
+POST /api/users/verify  
+Submit worker verification request
 
 ---
 
-### Service Request Routes (Sprint 2)
+### Service Request APIs
 
-POST /requests  
-Create a new service request
+POST /api/requests  
+Create a service request
 
-GET /requests  
-Fetch available requests
+GET /api/requests  
+Fetch service requests
 
-POST /requests/accept  
-Worker accepts a job
+POST /api/requests/accept  
+Accept a job (Worker)
 
 ---
 
-### Job & Scheduling (Sprint 2)
+### Scheduling & Automation (Sprint 2)
 
+- Scheduled job handling
 - Job status updates
-- Scheduled jobs
-- Automated reminders (node-cron)
+- Automated reminders using cron jobs
 
 ---
 
@@ -151,36 +191,38 @@ Worker accepts a job
 
 The backend uses JWT-based authentication.
 
-Flow:
+### Flow:
 1. User logs in
-2. Server generates JWT token
+2. Server generates a JWT token
 3. Token is stored on frontend
-4. Token is sent in Authorization header:
+4. Token is sent in request headers
+
+Example:
 
 Authorization: Bearer <token>
 
-Middleware verifies token before allowing access to protected routes.
+Middleware verifies the token before granting access.
 
 ---
 
 ## Error Handling
 
-The backend handles errors such as:
+Handles common errors:
 
-- Invalid input (400)
-- Unauthorized access (401)
-- Forbidden actions (403)
-- Server errors (500)
+- 400 → Bad request (invalid input)
+- 401 → Unauthorized (no token)
+- 403 → Forbidden (invalid token / role)
+- 500 → Internal server error
 
 ---
 
 ## Background Jobs
 
-Using node-cron:
+Using **node-cron**:
 
-- Sends automated reminders for scheduled jobs
-- Runs at defined intervals
-- Helps improve user experience
+- reminderJob.js runs automatically
+- Sends reminders for scheduled jobs
+- Improves user engagement and reliability
 
 ---
 
@@ -194,7 +236,7 @@ cd backend
 
 npm install
 
-3. Run server
+3. Start server
 
 npm run dev
 
@@ -206,12 +248,12 @@ http://localhost:5000
 
 ## Summary
 
-The backend is designed using a modular structure:
+The backend follows a modular architecture:
 
-- Routes handle endpoints
-- Controllers handle logic
-- Middleware handles security
-- Prisma handles database operations
-- Cron jobs handle automation
+- Routes → Define API endpoints  
+- Controllers → Handle business logic  
+- Middleware → Handle authentication and validation  
+- Prisma → Manages database interaction  
+- Cron jobs → Handle automation  
 
-This structure ensures scalability, maintainability, and clean code organization.
+This structure ensures scalability, maintainability, and clean separation of concerns.
