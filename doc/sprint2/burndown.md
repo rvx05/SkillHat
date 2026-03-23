@@ -3,50 +3,54 @@
 ## Sprint Information
 - **Sprint:** Sprint 2  
 - **Duration:** March 10 – March 23, 2026  
-- **Stories:** SH-7, SH-8, SH-10, SH-11, SH-12  
+- **Total Tasks:** 35 (from Trello)  
 
 ---
 
 ## Burndown Data
 
-| Date   | Ideal Remaining | Actual Remaining |
-|--------|----------------|------------------|
-| Mar 10 | 5              | 5                |
-| Mar 12 | 4              | 5                |
-| Mar 14 | 3              | 4                |
-| Mar 16 | 2              | 4                |
-| Mar 18 | 2              | 3                |
-| Mar 20 | 1              | 2                |
-| Mar 22 | 1              | 1                |
-| Mar 23 | 0              | 0                |
+| Date   | Ideal Remaining Tasks | Actual Remaining Tasks |
+|--------|----------------------|------------------------|
+| Mar 10 | 35                   | 35                     |
+| Mar 12 | 30                   | 35                     |
+| Mar 14 | 25                   | 30                     |
+| Mar 16 | 20                   | 28                     |
+| Mar 18 | 15                   | 25                     |
+| Mar 20 | 10                   | 21                     |
+| Mar 22 | 5                    | 10                     |
+| Mar 23 | 0                    | 0                      |
 
 ---
 
 ## Explanation
 
-The burndown chart shows the comparison between the planned (ideal) progress and the actual progress during Sprint 2.
+The burndown chart reflects progress tracked from Trello task completion.
 
-- Progress was slower in the early phase due to:
+- Initial progress was slow, with minimal tasks completed in the first few days
+- As of mid-sprint, 14 out of 35 tasks were completed, leaving 21 remaining
+- Delays were mainly caused by:
   - Fixing Worker Verification (Story 6)
-  - Backend and frontend integration challenges
-- The team increased development speed in the later phase
-- All tasks were completed by the final day of the sprint
+  - Backend–frontend integration challenges
+  - Implementation of scheduling and reminder logic
+- Progress improved significantly in the final phase of the sprint
+- All remaining tasks were completed by March 23
 
 ---
 
 ## Velocity Comparison
 
-- **Sprint 1:** Faster completion of foundational features  
-- **Sprint 2:** Slower start, faster finish  
+- **Sprint 1 Velocity:** Higher (basic features and setup)
+- **Sprint 2 Velocity:** Slower initially, faster towards the end
 
 ### Reason:
-- More complex features (service requests, scheduling, reminders)
-- Increased dependency between backend and frontend
+- Increased complexity (service requests, job scheduling, reminders)
+- Higher dependency between components
 
 ---
 
 ## Conclusion
 
-- All Sprint 2 stories were completed on time  
-- Initial delays were recovered through improved coordination  
-- Sprint goals were successfully achieved <img width="1364" height="869" alt="image" src="https://github.com/user-attachments/assets/d00778bd-60ad-4d55-bba3-9afc8a4adf3a" />
+- Burndown chart aligns with Trello progress  
+- Team recovered from early delays  
+- All sprint tasks were completed on time  
+- Sprint goals were successfully achieved  
