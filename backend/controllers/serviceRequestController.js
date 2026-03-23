@@ -164,7 +164,7 @@ exports.getUpcomingJobs = async (req, res) => {
     const user = await prisma.user.findUnique({ where: { id: userId } });
     
     let whereClause = {
-      status: { in: ['ASSIGNED', 'IN_PROGRESS'] },
+      status: { in: ['PENDING', 'ASSIGNED', 'IN_PROGRESS'] },
       scheduledDate: { gte: new Date() }
     };
 
@@ -188,6 +188,34 @@ exports.getUpcomingJobs = async (req, res) => {
     res.json(jobs); 
   } catch (error) {
     console.error('Error fetching upcoming jobs:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+exports.getMyJobs = async (req, res) => {
+  const userId = req.user.userId;
+
+  try {
+    const user = await prisma.user.findUnique({ where: { id: userId } });
+
+    const whereClause = user.role === 'WORKER'
+      ? { workerId: userId }
+      : { customerId: userId };
+
+    const jobs = await prisma.serviceRequest.findMany({
+      where: whereClause,
+      orderBy: {
+        createdAt: 'desc'
+      },
+      include: {
+        customer: { select: { fullName: true, phone: true } },
+        worker: { select: { fullName: true, phone: true } }
+      }
+    });
+
+    res.json(jobs);
+  } catch (error) {
+    console.error('Error fetching my jobs:', error);
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
