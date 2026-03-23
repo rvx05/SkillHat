@@ -131,22 +131,34 @@ The team will:
 
 ## Sprint Outcome and Reflection
 
-**[TO BE UPDATED AT SPRINT END]**
+At the end of Sprint 2, the team successfully completed all planned core features.
 
-At the end of Sprint 2, this section will include:
+### Completed Work
+- Worker verification flow was fixed and improved  
+- Service request creation (UI + backend API) was implemented  
+- Job acceptance logic was completed  
+- Job status update system was implemented  
+- Scheduling functionality for future jobs was added  
+- Automated reminder system using cron jobs was successfully integrated  
 
-- Confirmation of completed tasks  
-- Any delays in the critical path  
-- Challenges faced during development  
-- Improvements for future sprints  
+### Challenges Faced
+- Integrating frontend and backend took longer than expected  
+- Some bugs in worker verification required additional fixes  
+- Scheduling and reminder logic required careful testing to handle edge cases  
 
-## How the Team Stayed on Schedule
+### How Challenges Were Addressed
+- Team members collaborated closely to debug issues  
+- Backend APIs were tested independently before frontend integration  
+- Extra time was spent near the end of the sprint to complete remaining tasks  
 
-To ensure the sprint stayed on track:
+### Lessons Learned
+- Start critical backend features earlier in the sprint  
+- Improve coordination between frontend and backend development  
+- Test features in smaller parts instead of all at once  
 
-- Critical path tasks were started early in the sprint  
-- Independent tasks (UI, fixes) were completed in parallel  
-- Backend APIs were implemented before frontend integration  
-- Regular standups helped identify blockers early  
+### Final Outcome
 
-This approach minimized delays and ensured steady progress throughout the sprint.
+All major Sprint 2 tasks were completed by March 23, 2026.  
+The critical path identified earlier accurately reflected the most important sequence of tasks.  
+
+The team was able to stay on schedule by completing independent tasks in parallel and prioritizing core features early.
