@@ -16,7 +16,6 @@ interface UserProfile {
   certificationUrl?: string;
 }
 
-<<<<<<< feature/SH-10-JobStatusUpdate
 type JobStatus = 'PENDING' | 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 
 interface JobPerson {
@@ -24,27 +23,15 @@ interface JobPerson {
   phone?: string;
 }
 
-=======
->>>>>>> main
 interface UpcomingJob {
   id: number;
   title: string;
   category: string;
-<<<<<<< feature/SH-10-JobStatusUpdate
   status: JobStatus;
   scheduledDate: string;
   address?: string | null;
   worker?: JobPerson | null;
   customer?: JobPerson | null;
-=======
-  status: 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'PENDING' | 'CANCELLED';
-  scheduledDate: string;
-  address?: string;
-  worker?: {
-    fullName?: string;
-    phone?: string;
-  };
->>>>>>> main
 }
 
 export default function DashboardPage() {
@@ -78,7 +65,6 @@ export default function DashboardPage() {
         const userData = response.data;
         setUser(userData);
 
-<<<<<<< feature/SH-10-JobStatusUpdate
         setJobsLoading(true);
         try {
           const jobsResponse = await api.get('/service-requests/upcoming');
@@ -88,19 +74,6 @@ export default function DashboardPage() {
           setUpcomingJobs([]);
         } finally {
           setJobsLoading(false);
-=======
-        if (userData.role === 'CUSTOMER') {
-          setJobsLoading(true);
-          try {
-            const jobsResponse = await api.get('/service-requests/upcoming');
-            setUpcomingJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
-          } catch (jobsError) {
-            console.error('Failed to fetch upcoming jobs:', jobsError);
-            setUpcomingJobs([]);
-          } finally {
-            setJobsLoading(false);
-          }
->>>>>>> main
         }
       } catch (error) {
         console.error('Failed to fetch profile:', error);
@@ -236,16 +209,10 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-<<<<<<< feature/SH-10-JobStatusUpdate
               <div className="mt-8 border-t border-gray-200 pt-6">
                 <div className="mb-4">
                   <h4 className="text-lg font-semibold text-gray-900">Upcoming Jobs</h4>
                 </div>
-=======
-            {user.role === 'CUSTOMER' && (
-              <div className="mt-8 border-t border-gray-200 pt-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Upcoming Jobs</h3>
->>>>>>> main
 
                 {jobsLoading && <p className="text-sm text-gray-600">Loading upcoming jobs...</p>}
 
@@ -257,7 +224,6 @@ export default function DashboardPage() {
 
                 {!jobsLoading && upcomingJobs.length > 0 && (
                   <div className="space-y-3">
-<<<<<<< feature/SH-10-JobStatusUpdate
                     {upcomingJobs.slice(0, 3).map((job) => {
                       const workerName = job.worker?.fullName || 'Not assigned yet';
                       const workerPhone = job.worker?.phone || 'N/A';
@@ -298,46 +264,6 @@ export default function DashboardPage() {
                   </div>
                 )}
               </div>
-=======
-                    {upcomingJobs.map((job) => (
-                      <article key={job.id} className="rounded-lg border border-gray-200 bg-gray-50 p-4">
-                        <div className="flex flex-wrap items-start justify-between gap-3">
-                          <div>
-                            <p className="text-base font-semibold text-gray-900">{job.title}</p>
-                            <p className="text-sm text-gray-600">{job.category}</p>
-                          </div>
-                          <span
-                            className={`px-3 py-1 rounded-full text-xs font-medium ${
-                              job.status === 'IN_PROGRESS'
-                                ? 'bg-amber-100 text-amber-800'
-                                : 'bg-blue-100 text-blue-800'
-                            }`}
-                          >
-                            {job.status.replace('_', ' ')}
-                          </span>
-                        </div>
-
-                        <div className="mt-3 grid grid-cols-1 gap-2 text-sm text-gray-700 sm:grid-cols-2">
-                          <p>
-                            <span className="font-medium text-gray-900">Scheduled:</span>{' '}
-                            {formatScheduledDate(job.scheduledDate)}
-                          </p>
-                          <p>
-                            <span className="font-medium text-gray-900">Worker:</span>{' '}
-                            {job.worker?.fullName || 'Not assigned'}
-                          </p>
-                          <p className="sm:col-span-2">
-                            <span className="font-medium text-gray-900">Location:</span>{' '}
-                            {job.address || 'Pinned location'}
-                          </p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
->>>>>>> main
           </div>
 
           {/* Quick Actions Sidebar */}
