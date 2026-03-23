@@ -155,7 +155,7 @@ git commit -m "Added user authentication middleware"
 
 ## Documentation
 
-Detailed project documentation is available in the `/doc/sprint1` folder.
+Detailed project documentation is available in the `/doc` folder.
 
 The Sprint 1 documentation includes the following files:
 
@@ -169,6 +169,20 @@ The Sprint 1 documentation includes the following files:
 - **standups.md** – Sprint standup updates documenting team progress and blockers.
 - **sprint1.md** – Overview of the Sprint 1 work and deliverables.
 - **sprint1_rubric.md** – Sprint 1 evaluation rubric used for grading.
+
+The Sprint 2 documentation includes the following files:
+
+- **PB.md** – Updated Product Backlog including refined and newly added user stories for upcoming work.  
+- **SR1.md** – Sprint 1 Retrospective documenting team reflections, improvements, and lessons learned.  
+- **sprint2.md** – Sprint 2 planning document outlining sprint goals, selected user stories, and task breakdown.  
+- **standups.md** – Standup logs capturing team progress, commitments, and blockers throughout the sprint.  
+- **backend.md** – Updates to backend architecture, including new routes, services, or logic implemented in Sprint 2.  
+- **frontend.md** – Frontend updates including new components, pages, and UI improvements.  
+- **database.md** – Changes and updates to the database schema and models.  
+- **Burndown Chart.pdf** – Burndown chart visualizing sprint progress, velocity, and comparison with planned work.  
+- **schedule.md** – Description and analysis of task dependencies and sprint scheduling.  
+- **schedule.pdf** – Network diagram illustrating task dependencies and the critical path for the sprint.  
+- **sprint2_rubric.md** – Sprint 2 evaluation rubric outlining grading criteria.
 
 All documentation is written in **Markdown format** so it can be easily viewed directly on GitHub.
 <!-- Project Documents
