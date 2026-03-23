@@ -1,12 +1,20 @@
-# Sprint 1 Retrospective (SR1.md)
+# Sprint Retrospective 1 (SR1)
 
+**Project:** SkillHat  
 **Sprint:** Sprint 1  
-**Sprint Duration:** March 3 – March 9, 2026  
-**Participants:**  Dev, Saurav, Angad, Rahul, Khushi 
 
 ---
 
-## Sprint Goal
+## Participants
+
+- Khushi Maan  
+- Saurav Poona  
+- Rahul Verma  
+- Dev Patel  
+- Angad Ahluwalia  
+---
+
+## Sprint Summary
 
 The goal of Sprint 1 was to build the foundational authentication system for SkillHat.  
 By the end of the sprint, users should be able to register accounts (customer and worker), log in securely, update profile information, and allow workers to submit verification details.
@@ -37,7 +45,7 @@ Better planning of API structure earlier in the sprint could have reduced rework
 
 ---
 
-## Practices to Continue
+## Habits to Maintain
 
 - Dividing work into backend and frontend tasks and documentation  
 - Using GitHub for version control and collaboration  
@@ -46,7 +54,7 @@ Better planning of API structure earlier in the sprint could have reduced rework
 
 ---
 
-## New Practices for the Next Sprint
+## Fresh Approaches for the Upcoming Sprint
 
 For Sprint 2, the team plans to:
 
@@ -57,7 +65,7 @@ For Sprint 2, the team plans to:
 
 ---
 
-## Practices to Stop
+## Habits to Eliminate
 
 - Delaying integration testing between frontend and backend  
 - Making changes without updating documentation  
@@ -72,10 +80,10 @@ No tasks were carried over to Sprint 2.
 
 ---
 
-## Best & Worst Experiences
+## Satisfactions & Setbacks
 
-**Best:**  
+**Satisfactions:**  
 The authentication system (registration, login, worker verification) was implemented successfully and connected with the database. Both frontend and backend were able to communicate correctly.
 
-**Worst:**  
+**Setbacks:**  
 Frontend and backend integration took more time than expected, especially while handling API connections and debugging errors.
