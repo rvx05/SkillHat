@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const loginRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const serviceRequestRoutes = require('./routes/serviceRequestRoutes'); 
+const startReminderService = require('./cron/reminderJob');
 
 // Middleware
 app.use(cors());
@@ -17,6 +18,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api/auth', loginRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/service-requests', serviceRequestRoutes);
+
+// Start the Background Job
+startReminderService();
 
 // Basic Route
 app.get("/", (req, res) => {
