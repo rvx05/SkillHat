@@ -11,12 +11,16 @@ interface UserProfile {
   fullName: string;
   role: 'WORKER' | 'CUSTOMER';
   isVerified: boolean;
+  verificationStatus?: 'PENDING' | 'APPROVED' | 'REJECTED';
+  certificationUrl?: string;
 }
 
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const hasSubmittedVerification =
+    user?.role === 'WORKER' && Boolean(user.certificationUrl);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -150,10 +154,16 @@ export default function DashboardPage() {
                     className={`px-3 py-1 rounded-full text-sm ${
                       user.isVerified
                         ? 'bg-green-100 text-green-800'
-                        : 'bg-yellow-100 text-yellow-800'
+                        : hasSubmittedVerification
+                          ? 'bg-blue-100 text-blue-800'
+                          : 'bg-yellow-100 text-yellow-800'
                     }`}
                   >
-                    {user.isVerified ? 'Verified' : 'Pending Verification'}
+                    {user.isVerified
+                      ? 'Verified'
+                      : hasSubmittedVerification
+                        ? 'Verification Submitted'
+                        : 'Pending Verification'}
                   </span>
                 </div>
               </div>
@@ -182,10 +192,12 @@ export default function DashboardPage() {
                       </svg>
                       <div>
                         <h4 className="text-sm font-semibold text-yellow-900 mb-1">
-                          Verification Pending
+                          {hasSubmittedVerification ? 'Verification Submitted' : 'Verification Required'}
                         </h4>
                         <p className="text-xs text-yellow-800">
-                          Your account is under review. You'll be notified once verified.
+                          {hasSubmittedVerification
+                            ? "Your account is under review. You'll be notified once verified."
+                            : 'Submit your certification URL to start verification.'}
                         </p>
                       </div>
                     </div>
@@ -195,7 +207,7 @@ export default function DashboardPage() {
                 <div className="bg-white rounded-lg shadow-md p-4">
                   <h4 className="font-semibold text-gray-900 mb-3">Worker Actions</h4>
                   <div className="space-y-2">
-                    {!user.isVerified && (
+                    {!user.isVerified && !hasSubmittedVerification && (
                       <button
                         onClick={() => router.push('/verify-worker')}
                         className="w-full text-left px-4 py-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors border border-blue-200"

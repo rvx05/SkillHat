@@ -309,7 +309,7 @@ export default function EditProfilePage() {
                 </div>
 
                 {/* Verification Button */}
-                {!user.isVerified && (
+                {!user.isVerified && !user.certificationUrl && (
                   <div>
                     <button
                       type="button"
