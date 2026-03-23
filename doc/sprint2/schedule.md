@@ -66,34 +66,27 @@ Because these tasks depend on each other, they form the most time-sensitive chai
 
 ```
 Start
-│
-├── Story 6: Worker Verification Fix
-│   └── Fix verification logic and API
-│
-├── Story 7: Create Service Request
-│   ├── Service request UI
-│   └── POST /api/jobs endpoint
-│
-├── Story 8: Instant Job Acceptance
-│   ├── Accept job button
-│   └── Job assignment logic
-│
-├── Story 10: Job Status Updates
-│   ├── Status update UI
-│   └── PATCH /jobs/:id/status endpoint
-│
-└── Story 11 & 12: Scheduling + Reminders
-    └── Scheduling logic implementation
-        ↓
-       Store scheduled job
-        ↓
-       Display scheduled jobs (UI)
-        ↓
-       Reminder system implementation
-        ↓
-       Notification before job time
-        ↓
-       End
+|
+v
+[Worker Verification Fix]
+|
+v
+[Service Request Creation]
+|
+v
+[Job Acceptance]
+|
+v
+[Job Status Updates]
+|
+v
+[Scheduling Logic]
+|
+v
+[Reminder System]
+|
+v
+End
 ```
 
 ---
