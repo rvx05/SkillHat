@@ -1,26 +1,45 @@
-# Frontend Documentation – TaskPilot
+# Frontend System Design – TaskPilot
 
-## Overview
-The TaskPilot frontend is developed using **Next.js (App Router)** with **TypeScript**. It provides a modular and scalable interface for managing service requests, job tracking, scheduling, and worker interactions.
+## 1. Overview
 
-The frontend communicates with the backend using REST APIs and handles authentication using JWT tokens.
+The TaskPilot frontend is a web-based user interface built using **Next.js (App Router)** and **TypeScript**. It enables users to manage service requests, track job progress, interact with workers, and receive automated notifications.
 
----
+The system follows a **client-server architecture**, where the frontend communicates with backend services via REST APIs secured with JWT authentication.
 
-## Technologies Used
-
-- Framework: Next.js (App Router)
-- Language: TypeScript
-- Styling: CSS (globals.css)
-- State Management: React Hooks
-- API Communication: Fetch API
-- Maps: Leaflet (Map component)
+Sprint 2 extends the frontend with advanced features such as:
+- Service request creation with map integration
+- Job status tracking
+- Scheduled jobs display
+- Automated notifications
+- Worker verification
 
 ---
 
-## Project Structure
+## 2. Technologies Used
 
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** CSS (globals.css)
+- **State Management:** React Hooks (useState, useEffect)
+- **API Communication:** Fetch API
+- **Map Integration:** Leaflet (Map.tsx)
+
+---
+
+## 3. Frontend Architecture
+
+The frontend follows a **component-based architecture** using Next.js App Router:
+
+- **Pages (Routing Layer):** Handles navigation and page rendering
+- **Components (UI Layer):** Reusable UI elements
+- **API Interaction Layer:** Handles communication with backend
+- **State Layer:** Manages UI state using React hooks
+
+---
+
+## 4. Project Structure
 ```
+
 frontend/
 ├── app/
 │ ├── components/
@@ -36,9 +55,7 @@ frontend/
 │ │ └── page.tsx
 │ │
 │ ├── landing/
-│ │
 │ ├── login/
-│ │
 │ ├── register/
 │ │
 │ ├── profile/
@@ -69,37 +86,35 @@ frontend/
 
 ---
 
-## Component-Level Design
+## 5. Component Design
 
 ### CredentialForm.tsx
-- Handles login form input
-- Validates credentials
-- Sends authentication requests
+- Handles login input and validation
+- Sends authentication requests to backend
 
 ### CustomerRegistration.tsx
-- Allows customer account creation
-- Collects user details and sends to backend
+- Allows customers to create accounts
+- Sends user data to backend
 
 ### WorkerRegistration.tsx
-- Handles worker registration
-- Includes additional fields (role-specific)
+- Handles worker-specific registration
+- Includes role-based fields
 
 ### FileUpload.tsx
-- Used for uploading files (e.g., verification documents)
+- Uploads files (e.g., verification documents)
 
 ### Map.tsx (SH-7)
-- Integrates Leaflet map
+- Leaflet-based map component
 - Allows users to:
-  - Click to drop a pin
-  - Automatically set latitude & longitude
+  - Drop pin on map
+  - Automatically update latitude/longitude
 
 ### NotificationBell.tsx (SH-12)
 - Displays notifications/reminders
-- Fetches data from `/api/notifications`
+- Fetches from `/api/notifications`
 
 ### StatusBadge.tsx (SH-10)
-- Displays job status visually
-- Color-coded:
+- Displays job status using color coding:
   - PENDING
   - ASSIGNED
   - IN_PROGRESS
@@ -107,57 +122,44 @@ frontend/
 
 ---
 
-## Page-Level Features
+## 6. Page-Level Functionality
 
 ### Dashboard (`/dashboard`)
-- Displays overview of:
-  - Active jobs
-  - Notifications
-  - Quick navigation
+- Displays job summaries and notifications
 - Integrates NotificationBell
 
 ---
 
-### Login (`/login`)
+### Authentication
+
+#### Login (`/login`)
 - Uses CredentialForm
-- Sends login request
-- Stores JWT token
+- Stores JWT after login
 
----
-
-### Register (`/register`)
+#### Register (`/register`)
 - Uses:
   - CustomerRegistration
   - WorkerRegistration
-- Handles role-based signup
 
 ---
 
-### Profile Edit (`/profile/edit`) – SH-6
-- Update user information
-- Manage availability
-- Sends:
-  - `PUT /profile`
+### Profile Management (`/profile/edit`) – SH-6
+- Update profile and availability
+- Connected to backend via PUT API
 
 ---
 
-### Service Request Creation (`/service-requests/new`) – SH-7
-- Form for:
-  - Category
-  - Description
-  - Location
+### Service Request (`/service-requests/new`) – SH-7
+- Create service request
 - Uses Map component
-- Sends:
-  - `POST /api/service-requests`
+- Sends POST request to backend
 
 ---
 
 ### My Jobs (`/my-jobs`) – SH-10
-- Displays:
-  - Customer jobs
-  - Job status updates
-- Fix implemented:
-  - Upcoming jobs visibility bug resolved
+- Displays customer jobs
+- Shows real-time job status updates
+- Bug fix: upcoming jobs visibility
 
 ---
 
@@ -169,13 +171,12 @@ frontend/
 
 ---
 
-### Verify Worker (`/verify-worker`) – SH-6
-- Handles worker verification process
-- Restricts access based on role
+### Worker Verification (`/verify-worker`) – SH-6
+- Ensures only verified workers access features
 
 ---
 
-## API Integration
+## 7. API Integration
 
 | Feature | Endpoint |
 |--------|--------|
@@ -189,32 +190,26 @@ frontend/
 
 ---
 
-## State Management
+## 8. State Management
 
-- Uses React Hooks:
-  - `useState`
-  - `useEffect`
-- Manages:
-  - Form inputs
-  - API responses
-  - UI state updates
+The frontend uses React Hooks:
+- `useState` for managing component state
+- `useEffect` for API calls and lifecycle events
 
 ---
 
-## Error Handling
+## 9. Error Handling
 
-- Form validation:
-  - Missing fields → error message
-- API responses:
-  - 400 → Bad Request
-  - 403 → Forbidden (role issues)
+- Form validation for required fields
+- API error handling:
+  - 400 → Invalid input
+  - 403 → Unauthorized access
   - 500 → Server error
-- UI feedback:
-  - Alerts and validation messages
+- Errors displayed to users via UI messages
 
 ---
 
-## Security
+## 10. Security
 
 - JWT-based authentication
 - Protected routes
@@ -224,37 +219,28 @@ frontend/
 
 ---
 
-## Performance Considerations
+## 11. Performance Considerations
 
-- Component-based architecture
-- Efficient API usage
-- Minimal re-renders
-- Modular file structure
+- Component reuse
+- Efficient API calls
+- Modular structure
+- Reduced unnecessary re-renders
 
 ---
 
-## Feature Mapping (Trello → Frontend)
+## 12. Feature Mapping (Sprint 2)
 
 | Story | Feature |
 |------|--------|
 | SH-6 | Profile edit + Worker verification |
-| SH-7 | Service request + Map integration |
+| SH-7 | Service request + Map |
 | SH-8 | Job acceptance |
 | SH-10 | Job status updates |
 | SH-11 | Scheduled jobs |
-| SH-12 | Notifications system |
+| SH-12 | Notifications |
 
 ---
 
-## Future Improvements
+## 13. Conclusion
 
-- Global state management (Redux / Context API)
-- Real-time updates using WebSockets
-- UI/UX improvements
-- Notification enhancements
-
----
-
-## Conclusion
-
-The TaskPilot frontend follows a modular and scalable architecture using Next.js App Router.
+The TaskPilot frontend is designed using a modular and scalable architecture. It integrates 
