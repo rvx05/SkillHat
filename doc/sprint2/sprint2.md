@@ -8,7 +8,11 @@
 
 ## Participants
 
-SkillHat Team  
+- Khushi Maan  
+- Saurav Poona  
+- Rahul Verma  
+- Dev Patel  
+- Angad Ahluwalia  
 
 ---
 
@@ -68,7 +72,7 @@ Each team member will contribute to at least one major feature.
 
 ---
 
-## Spikes / Research Items
+## Spikes
 
 The team identified areas requiring research before implementation:
 
