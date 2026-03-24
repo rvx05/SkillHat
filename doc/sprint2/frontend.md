@@ -325,4 +325,4 @@ The frontend is responsible for:
 
 ## Summary
 
-The SkillHat frontend is a modular and scalable application built using Next.js. It follows 
+The SkillHat frontend is a modular and scalable application built using Next.js. It follows a component-based architecture and integrates seamlessly with the backend through REST APIs, ensuring efficient user interaction and data handling.
