@@ -118,161 +118,211 @@ frontend/
 
 ---
 
-## 5. Component Design
+## Folder Explanation
 
-### CredentialForm.tsx
-- Handles login input and validation
-- Sends authentication requests to backend
-
-### CustomerRegistration.tsx
-- Allows customers to create accounts
-- Sends user data to backend
-
-### WorkerRegistration.tsx
-- Handles worker-specific registration
-- Includes role-based fields
-
-### FileUpload.tsx
-- Uploads files (e.g., verification documents)
-
-### Map.tsx (SH-7)
-- Leaflet-based map component
-- Allows users to:
-  - Drop pin on map
-  - Automatically update latitude/longitude
-
-### NotificationBell.tsx (SH-12)
-- Displays notifications/reminders
-- Fetches from `/api/notifications`
-
-### StatusBadge.tsx (SH-10)
-- Displays job status using color coding:
-  - PENDING
-  - ASSIGNED
-  - IN_PROGRESS
-  - COMPLETED
+### app/
+The `app/` folder contains all pages and UI components using the Next.js App Router.
 
 ---
 
-## 6. Page-Level Functionality
+### components/
+Contains reusable React components used across multiple pages.
 
-### Dashboard (`/dashboard`)
-- Displays job summaries and notifications
-- Integrates NotificationBell
+#### Files
 
----
+**CredentialForm.tsx**  
+Handles user credential input such as email and password.
 
-### Authentication
+**CustomerRegistration.tsx**  
+Handles registration logic for customers.
 
-#### Login (`/login`)
-- Uses CredentialForm
-- Stores JWT after login
+**WorkerRegistration.tsx**  
+Handles worker registration for service providers.
 
-#### Register (`/register`)
-- Uses:
-  - CustomerRegistration
-  - WorkerRegistration
+**FileUpload.tsx**  
+Allows users to upload documents (e.g., verification files).
 
----
+**Map.tsx**  
+Provides location tracking and map-based input.
 
-### Profile Management (`/profile/edit`) – SH-6
-- Update profile and availability
-- Connected to backend via PUT API
+**NotificationBell.tsx**  
+Displays notifications and reminders.
 
----
-
-### Service Request (`/service-requests/new`) – SH-7
-- Create service request
-- Uses Map component
-- Sends POST request to backend
+**StatusBadge.tsx**  
+Displays job status (e.g., pending, completed).
 
 ---
 
-### My Jobs (`/my-jobs`) – SH-10
-- Displays customer jobs
-- Shows real-time job status updates
-- Bug fix: upcoming jobs visibility
+### dashboard/
+Contains the dashboard page displayed after login.
+
+**page.tsx**  
+Displays user overview, notifications, and system activity.
 
 ---
 
-### Worker Jobs (`/worker/jobs`) – SH-8, SH-11
-- Workers can:
-  - View nearby jobs
-  - Accept jobs
-  - View scheduled jobs
+### landing/
+Contains the landing (home) page.
+
+**page.tsx**  
+Displays the first screen users see when visiting the application.
 
 ---
 
-### Worker Verification (`/verify-worker`) – SH-6
-- Ensures only verified workers access features
+### login/
+Contains the login page.
+
+**page.tsx**  
+Handles user authentication.
 
 ---
 
-## 7. API Integration
+### register/
+Contains the registration page.
 
-| Feature | Endpoint |
-|--------|--------|
-| Create Request | POST /api/service-requests |
-| Accept Job | PUT /api/service-requests/:id/accept |
-| Nearby Jobs | GET /api/service-requests/nearby |
-| Upcoming Jobs | GET /api/service-requests/upcoming |
-| Update Status | PATCH /api/service-requests/:id/status |
-| Notifications | GET /api/notifications |
-| Profile Update | PUT /profile |
+**page.tsx**  
+Handles account creation for both customers and workers.
 
 ---
 
-## 8. State Management
+### profile/edit/
+Contains profile editing functionality.
 
-The frontend uses React Hooks:
-- `useState` for managing component state
-- `useEffect` for API calls and lifecycle events
-
----
-
-## 9. Error Handling
-
-- Form validation for required fields
-- API error handling:
-  - 400 → Invalid input
-  - 403 → Unauthorized access
-  - 500 → Server error
-- Errors displayed to users via UI messages
+**page.tsx**  
+Allows users to update their personal details.
 
 ---
 
-## 10. Security
+### my-jobs/
+Contains job tracking functionality.
 
-- JWT-based authentication
-- Protected routes
-- Role-based access:
-  - Customer
-  - Worker
+**page.tsx**  
+Displays upcoming and completed jobs.
 
 ---
 
-## 11. Performance Considerations
+### service-requests/new/
+Handles creation of new service requests.
 
-- Component reuse
-- Efficient API calls
-- Modular structure
-- Reduced unnecessary re-renders
-
----
-
-## 12. Feature Mapping (Sprint 2)
-
-| Story | Feature |
-|------|--------|
-| SH-6 | Profile edit + Worker verification |
-| SH-7 | Service request + Map |
-| SH-8 | Job acceptance |
-| SH-10 | Job status updates |
-| SH-11 | Scheduled jobs |
-| SH-12 | Notifications |
+**page.tsx**  
+Allows users to create and schedule service requests.
 
 ---
 
-## 13. Conclusion
+### verify-worker/
+Handles worker verification.
 
-The TaskPilot frontend is designed using a modular and scalable architecture. It integrates 
+**page.tsx**  
+Allows workers to submit documents for approval.
+
+---
+
+### worker/jobs/
+Contains worker job management.
+
+**page.tsx**  
+Displays jobs assigned to workers.
+
+---
+
+### pages/
+Contains additional or supporting pages (if any).
+
+---
+
+### layout.tsx
+Defines the global layout (navigation, headers, structure).
+
+---
+
+### page.tsx
+Defines the root page of the application.
+
+---
+
+### globals.css
+Contains global styling for the application.
+
+---
+
+## public/
+Contains static assets such as images and icons.
+
+### Files
+- file.svg  
+- globe.svg  
+- next.svg  
+- skillhat_logo_v2.png  
+- vercel.svg  
+- window.svg  
+
+---
+
+## src/utils/
+
+Contains utility functions used across the application.
+
+### api.ts
+Configures Axios for API communication with the backend.
+
+---
+
+## Base API URL
+
+
+http://localhost:5000/api
+
+
+---
+
+## Axios Configuration
+
+Axios is configured with:
+- Base API URL
+- JSON request headers
+- Automatic token attachment
+
+---
+
+## Authentication Handling
+
+The application uses **JWT (JSON Web Token)** authentication.
+
+- After login, a token is stored in `localStorage`
+- Axios interceptor attaches the token to every request
+
+### Example Header
+
+
+Authorization: Bearer <token>
+
+
+---
+
+## Example API Requests
+
+The frontend communicates with backend endpoints such as:
+
+- POST /api/auth/register  
+- POST /api/auth/login  
+- GET /api/users/profile  
+- PUT /api/users/profile  
+- POST /api/users/verify  
+
+---
+
+## Frontend Responsibilities
+
+The frontend is responsible for:
+
+- Rendering the user interface  
+- Handling user inputs  
+- Managing page navigation  
+- Sending API requests to backend  
+- Displaying responses and data  
+
+---
+
+## Summary
+
+The SkillHat frontend is a modular and scalable application built using Next.js. It follows 
