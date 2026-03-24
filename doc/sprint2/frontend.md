@@ -42,14 +42,21 @@ The frontend follows a **component-based architecture** using Next.js App Router
 
 frontend/
 ├── app/
-│ ├── components/
-│ │ ├── CredentialForm.tsx
-│ │ ├── CustomerRegistration.tsx
-│ │ ├── WorkerRegistration.tsx
-│ │ ├── FileUpload.tsx
-│ │ ├── Map.tsx
-│ │ ├── NotificationBell.tsx
-│ │ ├── StatusBadge.tsx
+│   ├── components/
+│   ├── dashboard/
+│   ├── landing/
+│   ├── login/
+│   ├── my-jobs/
+│   ├── pages/
+│   ├── profile/edit
+│   ├── register/
+│   ├── service-request/new
+│   ├── verify-worker/
+│   ├── worker/jobs
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
 │ │
 │ ├── dashboard/
 │ │ └── page.tsx
@@ -88,11 +95,25 @@ frontend/
 │ ├── globals.css
 │
 ├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── skillhat_logo_v2.png
+│   ├── vercel.svg
+│   └── window.svg
+│
+├── src/utils/
+│   └── api.ts
+│       
+│
+├── README.md
 ├── package.json
-├── favicon.ico
-├── globals.css
-├── layout.tsx
-├── page.tsx
+├── package-lock.json
+├── next.config.ts
+├── tsconfig.json
+├── eslint.config.mjs
+├── postcss.config.mjs
+└── .gitignore
 ```
 
 ---
