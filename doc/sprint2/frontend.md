@@ -55,8 +55,13 @@ frontend/
 │ │ └── page.tsx
 │ │
 │ ├── landing/
+│ │ └── page.tsx
+│ │
 │ ├── login/
+│ │ └── page.tsx
+│ │
 │ ├── register/
+│ │ └── page.tsx
 │ │
 │ ├── profile/
 │ │ └── edit/
@@ -78,10 +83,16 @@ frontend/
 │ │
 │ ├── layout.tsx
 │ ├── page.tsx
+│ │ └── page.tsx
+│ │
 │ ├── globals.css
 │
 ├── public/
 ├── package.json
+├── favicon.ico
+├── globals.css
+├── layout.tsx
+├── page.tsx
 ```
 
 ---
