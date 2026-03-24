@@ -16,13 +16,20 @@ Sprint 2 Standups
 ---
 
 Angad  
-What did you work on since the last standup?  
+*What did you work on since the last standup?*
+Updated the database schema to support job assignment and scheduling. Researched the Haversine formula for the geospatial search logic.
 
-What do you commit to next?  
+*What do you commit to next?*
+Implement the ⁠ GET /nearby ⁠ endpoint and the atomic transaction logic for accepting jobs (SH-8).
 
-When do you think you'll be done?  
+*When do you think you'll be done?*
+March 16.
 
-Do you have any blockers?  
+*Do you have any blockers?*
+No blockers.
+
+*
+
 
 ---
 
@@ -89,13 +96,18 @@ No blockers.
 ---
 
 Angad  
-What did you work on since the last standup?  
+*What did you work on since the last standup?*
+Completed the backend for SH-8, including the raw SQL for radius search and race-condition handling for job acceptance.
 
-What do you commit to next?  
+*What do you commit to next?*
+Start implementing the ⁠ GET /upcoming ⁠ endpoint to handle future scheduled jobs (SH-11).
 
-When do you think you'll be done?  
+*When do you think you'll be done?*
+March 20.
 
-Do you have any blockers?  
+*Do you have any blockers?*
+No blockers.
+
 
 ---
 
@@ -161,13 +173,17 @@ Made the schedule document (network diagram) and burndown chart but commit is le
     No blockers.
 
 Angad  
-What did you work on since the last standup?  
+*What did you work on since the last standup?*
+Finalized the logic for SH-11, enabling filtering of upcoming jobs by role (Worker vs Customer) and date. Verified all endpoints with Postman.
 
-What do you commit to next?  
+*What do you commit to next?*
+Assist the frontend team with integrating the job list data.
 
-When do you think you'll be done?  
+*When do you think you'll be done?*
+March 23.
 
-Do you have any blockers?  
+*Do you have any blockers?*
+No blockers.
 
 ---
 
@@ -217,3 +233,4 @@ By Mar 23.
 
 Do you have any blockers?  
 No blockers. 
+---
