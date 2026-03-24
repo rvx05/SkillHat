@@ -16,7 +16,7 @@
 
 ---
 
-## Sprint Goal
+## Sprint Summary
 
 The goal of Sprint 2 is to extend the SkillHat system beyond the authentication foundation built in Sprint 1.  
 
