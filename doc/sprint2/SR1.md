@@ -76,7 +76,7 @@ For Sprint 2, the team plans to:
 ## Unfinished Work
 
 All planned Sprint 1 user stories (1–6) were completed successfully.  
-No tasks were carried over to Sprint 2.
+However, the worker verification issue (SH-6) required additional fixes during the sprint and will be resolved in sprint2.
 
 ---
 

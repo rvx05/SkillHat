@@ -2,17 +2,16 @@ Sprint 2 Standups
 
 --------------------------------------------------
 
-Standup 1 — Mar 14
-
-Rahul  
-What did you work on since the last standup?  
-
-
-What do you commit to next?  
-
-When do you think you'll be done?  
-
-Do you have any blockers?  
+### *Standup 1 – March 14*
+*Rahul*
+*   *What did you work on since the last standup?*
+    Designed the unified Prisma schema for the ServiceRequest and Notification models to support the full job lifecycle (SH-7 to SH-12).
+*   *What do you commit to next?*
+    Implement the POST /api/service-requests endpoint (SH-7) and the geospatial search logic.
+*   *When do you think you'll be done?*
+    Mar 16.
+*   *Do you have any blockers?*
+    None.
 
 ---
 
@@ -48,12 +47,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
-
+- Fixed the verificationStatus logic for workers (SH-6) to ensure certification URLs are stored correctly. Started designing the geospatial search query for the marketplace.
+  
 What do you commit to next?  
+- Implement the backend endpoint for finding nearby jobs and the atomic logic for accepting them (SH-8).
 
 When do you think you'll be done?  
+- March 16
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
@@ -72,16 +75,16 @@ No blockers.
 
 --------------------------------------------------
 
-Standup 2 — Mar 18
-
-Rahul  
-What did you work on since the last standup?  
-
-What do you commit to next?  
-
-When do you think you'll be done?  
-
-Do you have any blockers?  
+### *Standup 2 — Mar 18*
+*Rahul*
+*   *What did you work on since the last standup?*
+    Completed the Service Request creation logic (SH-7). Implemented the Job Status State Machine (SH-10) to handle transitions from Assigned to Completed.
+*   *What do you commit to next?*
+    Build the automated reminder system using Cron jobs (SH-12).
+*   *When do you think you'll be done?*
+    Mar 20.
+*   *Do you have any blockers?*
+    No blockers.
 
 ---
 
@@ -117,12 +120,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
+- Completed the backend for SH-8, including the race-condition handling for job acceptance. Started working on the scheduling logic for upcoming jobs (SH-11).
 
 What do you commit to next?  
+- Finalize the GET /upcoming endpoint (SH-11) and assist with the background notification logic (SH-12).
 
 When do you think you'll be done?  
+- March 20
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
@@ -142,18 +149,16 @@ Made the schedule document (network diagram) and burndown chart but commit is le
 
 --------------------------------------------------
 
-Standup 3 — Mar 21
-
-Rahul  
-What did you work on since the last standup?  
-
-What do you commit to next?  
-
-When do you think you'll be done?  
-
-Do you have any blockers?  
-
----
+### *Standup 3 — Mar 22*
+*Rahul*
+*   *What did you work on since the last standup?*
+    Implemented the background Cron service for automated reminders and the Notification API (SH-12). Verified all endpoints via Postman.
+*   *What do you commit to next?*
+    Assist the frontend team with integrating the Map and Status APIs.
+*   *When do you think you'll be done?*
+    Mar 23.
+*   *Do you have any blockers?*
+    No blockers.
 
 Angad  
 What did you work on since the last standup?  
@@ -187,12 +192,16 @@ Do you have any blockers?
 
 Saurav  
 What did you work on since the last standup?  
+- Completed the backend for SH-11 (Scheduling) and helped integrate the notification triggers into the job scheduler (SH-12).
 
 What do you commit to next?  
+- Perform integration testing to ensure the schedule and notification systems work together seamlessly.
 
 When do you think you'll be done?  
+- March 23
 
 Do you have any blockers?  
+- No blockers.
 
 ---
 
