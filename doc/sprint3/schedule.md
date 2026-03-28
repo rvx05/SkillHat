@@ -48,15 +48,7 @@ Story 22 — Dashboard Overview
 
 ---
 
-## Implementation Mapping
 
-Branch naming: feature/SH-XX-description  
-Commit format: SH-XX short description  
-Tasks assigned to team members  
-
-This ensures traceability from story → code → feature  
-
----
 
 ## Task Dependency Analysis
 
