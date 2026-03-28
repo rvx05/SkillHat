@@ -112,24 +112,6 @@ Start
 ## Network Diagram
 ---
 
-## Critical Path
-
-Secure Payment → Post-Service Rating → Worker Rating System → Rating-Based Perks → Earnings Dashboard → Dashboard Overview → Admin Dispute Management  
-
----
-
-## Critical Path Justification
-
-- Payments must be completed before earnings can be tracked  
-- Ratings can only happen after job completion  
-- Worker rating depends on user feedback  
-- Perks depend on worker ratings  
-- Earnings depend on completed and paid jobs  
-- Dashboard aggregates all system data  
-- Admin tools depend on completed job records  
-
-Any delay here delays the entire sprint  
----
 
 ## Critical Path
 
@@ -148,3 +130,53 @@ Secure Payment → Post-Service Rating → Worker Rating System → Rating-Based
 - Admin tools depend on completed job records  
 
 Any delay here delays the entire sprint  
+
+---
+
+## Plan for Staying on Schedule
+
+- Backend and frontend work split across team  
+- Independent tasks done in parallel  
+-  Core dependent features prioritized early  
+- APIs tested before frontend integration  
+
+Team practices:
+
+- GitHub tracking  
+- Regular standups  
+- Early blocker communication  
+
+---
+
+## Timeline Overview
+
+- March 24–27: Parallel features (Chat, Cancel Job, Delete Account, Job History)  
+- March 28–31: Payment and Rating systems  
+- April 1–3: Earnings dashboard and overview  
+- April 4–6: Admin tools, testing, and documentation  
+
+---
+
+## Sprint Outcome and Reflection
+
+Most planned features are expected to be completed, including:
+
+- Payment system  
+- Rating system  
+- Dashboard features  
+- User management features  
+
+The critical path is expected to be accurate, especially for payment and rating features which require strict sequencing.
+
+Some integration challenges may occur but will be resolved through testing and communication.
+
+The sprint is expected to stay on schedule due to parallel development.
+
+---
+
+## Lessons Learned
+
+- Plan dependencies early  
+- Prioritize critical features first  
+- Test continuously during development  
+- Maintain strong communication across the team  
