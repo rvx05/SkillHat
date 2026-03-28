@@ -88,33 +88,34 @@ Handle admin disputes
 ```
 Start
 │
-├── Story 6: Worker Verification Fix
-│ └── Fix verification logic and API
+├── Story 9: Real-Time Chat
+│ └── Messaging system
 │
-├── Story 7: Create Service Request
-│ ├── Service request UI
-│ └── POST /api/jobs endpoint
+├── Story 18: View Job History
+│ └── Display past jobs
 │
-├── Story 8: Instant Job Acceptance
-│ ├── Accept job button
-│ └── Job assignment logic
+├── Story 19: Cancel Job Request
+│ └── Cancel pending job
 │
-├── Story 10: Job Status Updates
-│ ├── Status update UI
-│ └── PATCH /jobs/:id/status endpoint
+├── Story 21: Delete Account
+│ └── Remove user data
 │
-└── Story 11 & 12: Scheduling + Reminders
-└── Scheduling logic implementation
-    ↓
-    Store scheduled job
-    ↓
-    Display scheduled jobs
-    ↓
-    Reminder system implementation
-    ↓
-    Notification before job
-    ↓
-    End
+└── Core Flow
+└── Story 13: Secure Payment
+   ↓
+   Story 14: Post-Service Rating
+   ↓
+   Story 15: Worker Rating System
+   ↓
+   Story 16: Rating-Based Perks
+   ↓
+   Story 17: Earnings Dashboard
+   ↓
+   Story 22: Dashboard Overview
+   ↓
+   Story 20: Admin Dispute Management
+   ↓
+   End
 ```   
 ## Network Diagram
 ---
