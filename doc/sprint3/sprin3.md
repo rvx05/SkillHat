@@ -7,11 +7,11 @@ Sprint Duration: March 24 – April 6, 2026
 ---
 
 ## Participants
-Khushi Maan  
-Saurav Poona  
-Rahul Verma  
-Dev Patel  
-Angad Ahluwalia  
+- Khushi Maan  
+- Saurav Poona  
+- Rahul Verma  
+- Dev Patel  
+- Angad Ahluwalia  
 
 ---
 
@@ -31,9 +31,9 @@ The team agreed that Sprint 2 successfully implemented the core job workflow, in
 
 Several improvements were identified:
 
-Better handling of integration between frontend and backend  
-Earlier testing of dependent features  
-Improved UI consistency across pages  
+- Better handling of integration between frontend and backend  
+- Earlier testing of dependent features  
+- Improved UI consistency across pages  
 
 Most Sprint 2 user stories were completed successfully, with only minor fixes carried forward.
 
@@ -43,17 +43,17 @@ Most Sprint 2 user stories were completed successfully, with only minor fixes ca
 
 The following user stories were selected for Sprint 3:
 
-Story 9 — Real-Time Chat  
-Story 13 — Secure Payment  
-Story 14 — Post-Service Rating  
-Story 15 — Worker Rating System  
-Story 16 — Rating-Based Perks  
-Story 17 — Earnings Dashboard  
-Story 18 — View Job History  
-Story 19 — Cancel Job Request  
-Story 20 — Admin Dispute Management  
-Story 21 — Delete Account  
-Story 22 — Dashboard Overview  
+- Story 9 — Real-Time Chat  
+- Story 13 — Secure Payment  
+- Story 14 — Post-Service Rating  
+- Story 15 — Worker Rating System  
+- Story 16 — Rating-Based Perks  
+- Story 17 — Earnings Dashboard  
+- Story 18 — View Job History  
+- Story 19 — Cancel Job Request  
+- Story 20 — Admin Dispute Management  
+- Story 21 — Delete Account  
+- Story 22 — Dashboard Overview  
 
 These stories were selected to complete the full functionality of the SkillHat platform.
 
@@ -96,12 +96,12 @@ These spikes will reduce uncertainty for complex features.
 
 The team agreed to follow these practices:
 
-Use feature branches for all development  
-Link commits to story IDs  
-Use pull requests before merging  
-Post regular standup updates  
-Begin integration earlier in the sprint  
-Perform continuous testing during development  
+- Use feature branches for all development  
+- Link commits to story IDs  
+- Use pull requests before merging  
+- Post regular standup updates  
+- Begin integration earlier in the sprint  
+- Perform continuous testing during development  
 
 ---
 
@@ -109,10 +109,10 @@ Perform continuous testing during development
 
 The team will track all Sprint 3 work using Trello.
 
-Each story will be broken into tasks  
-Tasks will be assigned to team members  
-Progress will be updated regularly  
-Activities will match assigned members  
+- Each story will be broken into tasks  
+- Tasks will be assigned to team members  
+- Progress will be updated regularly  
+- Activities will match assigned members  
 
 ---
 
@@ -120,13 +120,13 @@ Activities will match assigned members
 
 By the end of Sprint 3, SkillHat should support:
 
-Real-time communication between users  
-Secure payment system  
-Worker rating and feedback system  
-Earnings tracking for workers  
-Job history for customers  
-Account management features  
-Dashboard overview of system activity  
+- Real-time communication between users  
+- Secure payment system  
+- Worker rating and feedback system  
+- Earnings tracking for workers  
+- Job history for customers  
+- Account management features  
+- Dashboard overview of system activity  
 
 These features will complete the platform for final submission.
 
