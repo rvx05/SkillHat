@@ -1,57 +1,90 @@
-Network Diagram and Critical Path
-Sprint Information
-Sprint: Sprint 2
-Sprint Duration: March 10 – March 23, 2026
-Team Members: Dev, Saurav, Rahul, Angad, Khushi
-Overview
-This document describes the task dependency network for Sprint 2 and identifies the critical path.
+# Network Diagram and Critical Path
 
-The goal is to understand how tasks depend on each other, determine the most time-sensitive sequence, and ensure the sprint stays on schedule.
+## Sprint Information
+Sprint: Sprint 3  
+Sprint Duration: March 24 – April 6, 2026  
+Team Members: Dev, Saurav, Rahul, Angad, Khushi  
 
-Sprint 2 Tasks Considered
-Fix Worker Verification (bug fixes and improvements)
-Service Request UI (Create Job UI)
-POST /api/jobs endpoint
-Instant Job Acceptance logic
-Job assignment handling (first worker gets job)
-Job Status Update system
-PATCH /jobs/:id/status endpoint
-Scheduled Jobs UI
-Scheduling logic implementation
-Automated Reminder logic
-Notification system
-Task Identification and Traceability
-Each task maps to Sprint 2 user stories:
+---
 
-Story 6 — Worker Verification (Fix)
-Story 7 — Create Service Request
-Story 8 — Instant Job Acceptance
-Story 10 — Job Status Updates
-Story 11 — Scheduled Jobs
-Story 12 — Automated Reminders
-Implementation Mapping
-Branch naming: feature/SH-XX-description
-Commit format: SH-XX short description
-Tasks assigned to team members
-This ensures traceability from story → code → feature
+## Overview
+This document describes the task dependency network for Sprint 3 and identifies the critical path.
 
-Task Dependency Analysis
-Parallel Tasks
+The goal is to understand how remaining backlog features depend on each other, determine the most time-sensitive sequence, and ensure the project is completed on schedule.
+
+---
+
+## Sprint 3 Tasks Considered
+
+Real-Time Chat  
+Secure Payment  
+Post-Service Rating  
+Worker Rating System  
+Rating-Based Perks  
+Earnings Dashboard  
+View Job History  
+Cancel Job Request  
+Admin Dispute Management  
+Delete Account  
+Dashboard Overview  
+
+---
+
+## Task Identification and Traceability
+
+Each task maps to Sprint 3 user stories:
+
+Story 9 — Real-Time Chat  
+Story 13 — Secure Payment  
+Story 14 — Post-Service Rating  
+Story 15 — Worker Rating System  
+Story 16 — Rating-Based Perks  
+Story 17 — Earnings Dashboard  
+Story 18 — View Job History  
+Story 19 — Cancel Job Request  
+Story 20 — Admin Dispute Management  
+Story 21 — Delete Account  
+Story 22 — Dashboard Overview  
+
+---
+
+## Implementation Mapping
+
+Branch naming: feature/SH-XX-description  
+Commit format: SH-XX short description  
+Tasks assigned to team members  
+
+This ensures traceability from story → code → feature  
+
+---
+
+## Task Dependency Analysis
+
+### Parallel Tasks
 These can be done at the same time:
 
-Worker verification fixes
-Service request UI
-Job acceptance UI
-Job status UI
-Sequential Tasks (Critical Flow)
+Real-Time Chat  
+View Job History  
+Cancel Job Request  
+Delete Account  
+
+---
+
+### Sequential Tasks (Critical Flow)
+
 These must follow order:
 
-Create job
-Accept job
-Update job status
-Apply scheduling
-Send reminders
-Network Diagram
+Complete payment  
+Rate worker after job  
+Update worker rating  
+Apply rating-based perks  
+Calculate earnings  
+Display dashboard overview  
+Handle admin disputes  
+
+---
+
+## Network Diagram
 ```
 Start
 │
@@ -84,48 +117,41 @@ Start
     End
 ```   
 ## Network Diagram
+---
 
+## Critical Path
 
-Critical Path
-Service Request Creation → Job Acceptance → Job Status Updates → Scheduling Logic → Reminder System
+Secure Payment → Post-Service Rating → Worker Rating System → Rating-Based Perks → Earnings Dashboard → Dashboard Overview → Admin Dispute Management  
 
-Critical Path Justification
-Jobs must be created before acceptance
-Jobs must be accepted before status updates
-Scheduling depends on job creation
-Reminders depend on scheduling
-Any delay here delays the entire sprint.
+---
 
-Plan for Staying on Schedule
-Backend and frontend work split across team
-Independent tasks done in parallel
-Core job flow prioritized early
-APIs tested before frontend integration
-Team practices:
+## Critical Path Justification
 
-GitHub tracking
-Regular standups
-Early blocker communication
-Timeline Overview
-March 10–12: Planning
-March 13–16: Backend development
-March 17–20: Frontend integration
-March 21–23: Testing and documentation
-Sprint Outcome and Reflection
-Most planned features were completed, including:
+Payments must be completed before earnings can be tracked  
+Ratings can only happen after job completion  
+Worker rating depends on user feedback  
+Perks depend on worker ratings  
+Earnings depend on completed and paid jobs  
+Dashboard aggregates all system data  
+Admin tools depend on completed job records  
 
-Service request creation
-Job acceptance
-Job status updates
-Scheduling system
-The critical path was accurate, especially for scheduling and reminders which required sequential development.
+Any delay here delays the entire sprint  
+---
 
-Some integration issues occurred but were resolved through testing and communication.
+## Critical Path
 
-The sprint stayed on schedule due to parallel development.
+Secure Payment → Post-Service Rating → Worker Rating System → Rating-Based Perks → Earnings Dashboard → Dashboard Overview → Admin Dispute Management  
 
-Lessons Learned
-Plan dependencies early
-Break complex features into steps
-Do backend first for smoother integration
-Keep communication frequent
+---
+
+## Critical Path Justification
+
+Payments must be completed before earnings can be tracked  
+Ratings can only happen after job completion  
+Worker rating depends on user feedback  
+Perks depend on worker ratings  
+Earnings depend on completed and paid jobs  
+Dashboard aggregates all system data  
+Admin tools depend on completed job records  
+
+Any delay here delays the entire sprint  
