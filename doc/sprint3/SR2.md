@@ -57,39 +57,53 @@ Sprint 2 successfully extended the application beyond authentication into real u
 ---
 
 ## Fresh Approaches for the Upcoming Sprint
-For Sprint 3, the team plans to:
-
-- Improve UI/UX consistency across all pages  
-- Add better error handling and validation  
+## Planned Work
+- Complete remaining user stories (SH-14, SH-15, SH-18, SH-19, SH-21, SH-22)  
+- Improve UI/UX across all pages  
 - Enhance notification system functionality  
-- Optimize API performance and response handling  
-- Write clearer documentation for APIs and frontend components  
+- Fix remaining bugs in job management and service requests  
+- Improve validation and error handling  
+- Optimize API performance and frontend responsiveness  
+- Final testing and debugging  
+
+---
+
+## What We Aim to Do Better
+- Perform testing alongside development instead of after completion  
+- Ensure better communication between frontend and backend teams  
+- Maintain consistent UI design across all pages  
+- Reduce last-minute bug fixes by validating features early  
+
+---
+
+## Habits to Maintain
+- Regular standup meetings  
+- Proper use of GitHub (commits, branches, pull requests)  
+- Clear task distribution among team members  
+- Continuous integration and testing  
 
 ---
 
 ## Habits to Eliminate
-- Delaying testing until the end of development  
-- Pushing incomplete features without validation  
-- Lack of communication during integration phases  
+- Delaying testing until the end  
+- Working without syncing progress with the team  
+- Making quick fixes without proper validation  
+- Ignoring documentation updates  
 
 ---
 
-## Unfinished Work
-- Some UI improvements and refinements are pending  
-- Notification system can be further enhanced  
-- Minor bug fixes may continue into the next sprint  
+## Expected Outcome
+By the end of Sprint 3:
+- All major features will be completed  
+- The system will be stable and fully functional  
+- UI/UX will be consistent and user-friendly  
+- The application will be ready for final submission/demo  
 
 ---
 
-## Satisfactions & Setbacks
-
-### Satisfactions
-- Core job and service request features were successfully implemented  
-- Worker verification issues (SH-6) were resolved  
-- Frontend and backend integration improved significantly  
-
-### Setbacks
-- Some bugs (e.g., job display issues) required quick fixes  
-- UI polish and consistency were not fully achieved within the sprint  
+## Risks & Challenges
+- Managing multiple remaining tasks within limited time  
+- Ensuring all features are fully tested and bug-free  
+- Maintaining consistency while making final improvements  
 
 ---
