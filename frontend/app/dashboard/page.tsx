@@ -324,13 +324,12 @@ export default function DashboardPage() {
                       <p className="text-sm font-medium text-gray-900">Browse Jobs</p>
                       <p className="text-xs text-gray-600">Find new opportunities</p>
                     </button>
-                    <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <button
+                      onClick={() => router.push('/worker/jobs')}
+                      className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
                       <p className="text-sm font-medium text-gray-900">My Applications</p>
                       <p className="text-xs text-gray-600">Track your job applications</p>
-                    </button>
-                    <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                      <p className="text-sm font-medium text-gray-900">Add Credentials</p>
-                      <p className="text-xs text-gray-600">Upload certifications</p>
                     </button>
                   </div>
                 </div>
