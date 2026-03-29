@@ -145,7 +145,7 @@ export default function DashboardPage() {
                 Welcome back, {user.fullName}!
               </h2>
               <p className="text-gray-600">
-                {user.role === 'WORKER' ? 'Find your next opportunity' : 'Manage your job requests'}
+                {user.role === 'WORKER' ? 'Worker Dashboard' : 'Customer Dashboard'}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -355,6 +355,10 @@ export default function DashboardPage() {
                   >
                     <p className="text-sm font-medium text-gray-900">My Jobs</p>
                     <p className="text-xs text-gray-600">View posted jobs</p>
+                  </button>
+                  <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <p className="text-sm font-medium text-gray-900">Find Workers</p>
+                    <p className="text-xs text-gray-600">Browse available workers</p>
                   </button>
                 </div>
               </div>
