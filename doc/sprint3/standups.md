@@ -2,9 +2,9 @@
 
 ---
 
-### Standup 1 — Mar 25
+## Standup 1 — Mar 25
 
-## Dev
+### Dev
 **What did you work on since the last standup?**  
 Worked on Sprint 3 planning documentation (sprint3.md) and updated schedule.md with the network diagram and critical path. Also reviewed Sprint 2 documents for consistency.
 
@@ -19,7 +19,7 @@ No blockers.
 
 ---
 
-## Saurav
+### Saurav
 **What did you work on since the last standup?**  
 Made necessary fixes for Dashboard page buttons to add correct rerouting/connection. Implemented Job History feature (SH-18) for both Customer and Worker.
 
