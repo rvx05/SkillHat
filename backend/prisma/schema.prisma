@@ -45,8 +45,7 @@ model ServiceRequest {
 
   // Relations
   customerId  Int
-  customer    User     @relation("CustomerRequests", fields: [customerId], references: [id])
-  
+  customer User @relation("CustomerRequests", fields: [customerId], references: [id], onDelete: Cascade)
   // Timestamps
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -55,7 +54,8 @@ model ServiceRequest {
   status      JobStatus @default(PENDING)
   
   workerId    Int?
-  worker      User?     @relation("WorkerJobs", fields: [workerId], references: [id])
+  worker   User? @relation("WorkerJobs", fields: [workerId], references: [id], onDelete: Cascade)  
+
   
   // Scheduling Fields
   scheduledDate DateTime @default(now()) // Defaults to now for immediate jobs
@@ -73,9 +73,29 @@ model Notification {
   isRead    Boolean  @default(false)
   
   userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
   createdAt DateTime @default(now())
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int      // 1 to 5 stars
+  comment   String?  // Optional text feedback
+  
+  // Relations
+  jobId     Int
+  job       ServiceRequest @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  
+  reviewerId  Int
+  reviewer    User   @relation("ReviewsGiven", fields: [reviewerId], references: [id], onDelete: Cascade)
+  
+  revieweeId  Int
+  reviewee    User   @relation("ReviewsReceived", fields: [revieweeId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([jobId, reviewerId])
 }
 
 model User {
@@ -99,34 +119,11 @@ model User {
   updatedAt DateTime @updatedAt
 
   customerRequests ServiceRequest[] @relation("CustomerRequests")
-
   workerJobs       ServiceRequest[] @relation("WorkerJobs")
-
-  notifications Notification[]
-
-  reviewsGiven    Review[] @relation("ReviewsGiven")
-  reviewsReceived Review[] @relation("ReviewsReceived")
+  notifications    Notification[]
+  reviewsGiven     Review[] @relation("ReviewsGiven")
+  reviewsReceived  Review[] @relation("ReviewsReceived")
 
   averageRating Float @default(0.0)
   totalReviews  Int   @default(0)
-}
-
-model Review {
-  id        Int      @id @default(autoincrement())
-  rating    Int      // 1 to 5 stars
-  comment   String?  // Optional text feedback
-  
-  // Relations
-  jobId     Int
-  job       ServiceRequest @relation(fields: [jobId], references: [id])
-  
-  reviewerId  Int
-  reviewer    User   @relation("ReviewsGiven", fields: [reviewerId], references: [id])
-  
-  revieweeId  Int
-  reviewee    User   @relation("ReviewsReceived", fields: [revieweeId], references: [id])
-  
-  createdAt DateTime @default(now())
-  
-  @@unique([jobId, reviewerId]) // One review per job per user
 }
