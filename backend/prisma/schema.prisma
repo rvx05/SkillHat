@@ -64,7 +64,7 @@ model ServiceRequest {
   @@index([status])
   @@index([workerId])
 
-
+  reviews  Review[] //
 }
 
 model Notification {
@@ -103,4 +103,27 @@ model User {
   workerJobs       ServiceRequest[] @relation("WorkerJobs")
 
   notifications Notification[]
+
+  reviewsGiven    Review[] @relation("ReviewsGiven")
+  reviewsReceived Review[] @relation("ReviewsReceived")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int      // 1 to 5 stars
+  comment   String?  // Optional text feedback
+  
+  // Relations
+  jobId     Int
+  job       ServiceRequest @relation(fields: [jobId], references: [id])
+  
+  reviewerId  Int
+  reviewer    User   @relation("ReviewsGiven", fields: [reviewerId], references: [id])
+  
+  revieweeId  Int
+  reviewee    User   @relation("ReviewsReceived", fields: [revieweeId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([jobId, reviewerId]) // One review per job per user
 }
