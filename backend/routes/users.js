@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
 
 const prisma = new PrismaClient();
 
@@ -141,6 +142,43 @@ router.post('/verify', authenticateToken, async (req, res) => {
   } catch (error) {
     console.error("Verification Error:", error);
     res.status(500).json({ message: "Server error during verification submission" });
+  }
+});
+
+router.delete('/profile', authenticateToken, async (req, res) => {
+  try {
+    const { password } = req.body;
+
+    if (!password) {
+      return res.status(400).json({ message: 'Password is required to delete account' });
+    }
+
+    const existingUser = await prisma.user.findUnique({
+      where: { id: req.user.userId },
+      select: {
+        id: true,
+        password: true
+      }
+    });
+
+    if (!existingUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, existingUser.password);
+
+    if (!isPasswordValid) {
+      return res.status(401).json({ message: 'Incorrect password' });
+    }
+
+    await prisma.user.delete({
+      where: { id: req.user.userId }
+    });
+
+    return res.status(200).json({ message: 'Account deleted successfully' });
+  } catch (error) {
+    console.error('Account Deletion Error:', error);
+    return res.status(500).json({ message: 'Failed to delete account' });
   }
 });
 
