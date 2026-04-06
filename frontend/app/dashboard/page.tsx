@@ -355,6 +355,13 @@ export default function DashboardPage() {
                     <p className="text-sm font-medium text-gray-900">My Jobs</p>
                     <p className="text-xs text-gray-600">View posted jobs</p>
                   </button>
+                  <button
+                    onClick={() => router.push('/job-history')}
+                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
+                    <p className="text-sm font-medium text-gray-900">Job History</p>
+                    <p className="text-xs text-gray-600">Filter by completed, cancelled, and more</p>
+                  </button>
                 </div>
               </div>
             )}
@@ -369,6 +376,13 @@ export default function DashboardPage() {
                 >
                   <p className="text-sm font-medium text-gray-900">Settings</p>
                   <p className="text-xs text-gray-600">Manage preferences</p>
+                </button>
+                <button
+                  onClick={() => router.push('/job-history')}
+                  className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                >
+                  <p className="text-sm font-medium text-gray-900">Job History</p>
+                  <p className="text-xs text-gray-600">View and filter your past jobs</p>
                 </button>
                 <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
                   <p className="text-sm font-medium text-gray-900">Help & Support</p>
