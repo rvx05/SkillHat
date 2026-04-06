@@ -19,6 +19,8 @@ router.get('/my', serviceRequestController.getMyJobs);
 
 router.get('/history', serviceRequestController.getJobHistory);
 
+router.put('/:id/cancel', serviceRequestController.cancelJob);
+
 
 module.exports = router;
 

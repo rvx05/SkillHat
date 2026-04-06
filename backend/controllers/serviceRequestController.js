@@ -313,3 +313,84 @@ exports.getJobHistory = async (req, res) => {
     });
   }
 };
+/**
+ * PUT /api/service-requests/:id/cancel
+ * Cancel a job request (only if PENDING or ASSIGNED)
+ */
+exports.cancelJob = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const userId = req.user.userId;
+
+    // Find the job
+    const job = await prisma.serviceRequest.findUnique({
+      where: { id: parseInt(id) },
+      include: {
+        customer: { select: { id: true, fullName: true } },
+        worker: { select: { id: true, fullName: true } }
+      }
+    });
+
+    if (!job) {
+      return res.status(404).json({ error: 'Job not found' });
+    }
+
+    // Authorization: Only the customer who created the job can cancel it
+    if (job.customerId !== userId) {
+      return res.status(403).json({ 
+        error: 'You are not authorized to cancel this job' 
+      });
+    }
+
+    // Validation: Cannot cancel if job is already IN_PROGRESS or COMPLETED
+    if (job.status === 'IN_PROGRESS') {
+      return res.status(400).json({ 
+        error: 'Cannot cancel job that is already in progress',
+        currentStatus: job.status
+      });
+    }
+
+    if (job.status === 'COMPLETED') {
+      return res.status(400).json({ 
+        error: 'Cannot cancel a completed job',
+        currentStatus: job.status
+      });
+    }
+
+    if (job.status === 'CANCELLED') {
+      return res.status(400).json({ 
+        error: 'Job is already cancelled',
+        currentStatus: job.status
+      });
+    }
+
+    // Update job status to CANCELLED
+    const cancelledJob = await prisma.serviceRequest.update({
+      where: { id: parseInt(id) },
+      data: { status: 'CANCELLED' }
+    });
+
+    // Create notification for worker if job was already assigned
+    if (job.workerId) {
+      await prisma.notification.create({
+        data: {
+          userId: job.workerId,
+          jobId: job.id,
+          message: `Job "${job.title}" has been cancelled by the customer`
+        }
+      });
+    }
+
+    res.json({
+      message: 'Job cancelled successfully',
+      job: cancelledJob
+    });
+
+  } catch (error) {
+    console.error('Error cancelling job:', error);
+    res.status(500).json({ 
+      error: 'Failed to cancel job',
+      details: error.message 
+    });
+  }
+};
