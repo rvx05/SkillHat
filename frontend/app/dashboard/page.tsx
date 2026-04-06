@@ -1,11 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { api } from '@/src/utils/api';
-import Image from 'next/image';
-import StatusBadge from '@/app/components/StatusBadge';
 import NotificationBell from '@/app/components/NotificationBell';
+import StatusBadge from '@/app/components/StatusBadge';
+import { api } from '@/src/utils/api';
 
 interface UserProfile {
   id: number;
@@ -24,7 +24,7 @@ interface JobPerson {
   phone?: string;
 }
 
-interface UpcomingJob {
+interface ServiceRequestSummary {
   id: number;
   title: string;
   category: string;
@@ -35,26 +35,198 @@ interface UpcomingJob {
   customer?: JobPerson | null;
 }
 
+interface DashboardSummary {
+  unreadNotifications?: number;
+  worker?: {
+    activeJobs: number;
+    upcomingJobs: number;
+    completedJobs: number;
+    currentJob: ServiceRequestSummary | null;
+    nextScheduledJob: ServiceRequestSummary | null;
+  };
+  customer?: {
+    activeJobs: number;
+    upcomingJobs: number;
+    completedJobs: number;
+    cancelledJobs: number;
+    totalJobs: number;
+    recentActiveJobs: ServiceRequestSummary[];
+    nextScheduledJob: ServiceRequestSummary | null;
+  };
+}
+
+const formatScheduledDate = (dateString: string) =>
+  new Date(dateString).toLocaleString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+
+const formatCurrency = (amount: number) =>
+  new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 2,
+  }).format(amount);
+
+function WidgetShell({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-sm shadow-slate-200/60 backdrop-blur">
+      <div className="mb-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{title}</p>
+        <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function JobSummaryRow({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0 last:pb-0">
+      <span className="text-sm text-slate-500">{label}</span>
+      <span className="max-w-[60%] text-right text-sm font-medium text-slate-900">{value}</span>
+    </div>
+  );
+}
+
+function SkeletonBlock({ className }: { className: string }) {
+  return <div className={`animate-pulse rounded-full bg-slate-200/90 ${className}`} />;
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#eff6ff,_#eef2ff_35%,_#f8fafc_70%,_#ffffff_100%)] text-slate-900">
+      <header className="border-b border-white/70 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <SkeletonBlock className="h-10 w-10 rounded-lg" />
+            <div className="space-y-2">
+              <SkeletonBlock className="h-4 w-32" />
+              <SkeletonBlock className="h-3 w-40" />
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <SkeletonBlock className="h-10 w-10" />
+            <SkeletonBlock className="h-10 w-20" />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <section className="rounded-3xl border border-white/80 bg-slate-950 px-6 py-8 text-white shadow-2xl shadow-slate-900/10 sm:px-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-4">
+              <SkeletonBlock className="h-3 w-28 bg-white/15" />
+              <SkeletonBlock className="h-10 w-72 bg-white/15" />
+              <div className="space-y-2">
+                <SkeletonBlock className="h-4 w-full max-w-2xl bg-white/15" />
+                <SkeletonBlock className="h-4 w-5/6 max-w-xl bg-white/15" />
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <SkeletonBlock className="h-10 w-24 bg-white/15" />
+              <SkeletonBlock className="h-10 w-28 bg-white/15" />
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-8">
+          <div className="mb-4 space-y-2">
+            <SkeletonBlock className="h-6 w-28" />
+            <SkeletonBlock className="h-4 w-56" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            <WidgetSkeleton />
+            <WidgetSkeleton />
+            <WidgetSkeleton />
+          </div>
+        </section>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <section className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm shadow-slate-200/60 backdrop-blur">
+            <div className="flex items-center justify-between gap-4">
+              <SkeletonBlock className="h-6 w-48" />
+              <SkeletonBlock className="h-10 w-28" />
+            </div>
+            <div className="mt-6 space-y-4">
+              <SkeletonBlock className="h-4 w-full" />
+              <SkeletonBlock className="h-4 w-full" />
+              <SkeletonBlock className="h-4 w-5/6" />
+              <SkeletonBlock className="h-4 w-2/3" />
+            </div>
+          </section>
+
+          <div className="space-y-6">
+            <section className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
+              <SkeletonBlock className="h-5 w-32" />
+              <div className="mt-4 space-y-2">
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+              </div>
+            </section>
+
+            <section className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
+              <SkeletonBlock className="h-5 w-24" />
+              <div className="mt-4 space-y-2">
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+                <SkeletonBlock className="h-10 w-full rounded-xl" />
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function WidgetSkeleton() {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-sm shadow-slate-200/60 backdrop-blur">
+      <div className="mb-4 space-y-2">
+        <SkeletonBlock className="h-3 w-28" />
+        <SkeletonBlock className="h-4 w-56" />
+      </div>
+      <div className="space-y-3">
+        <SkeletonBlock className="h-6 w-40" />
+        <SkeletonBlock className="h-4 w-3/4" />
+        <SkeletonBlock className="h-4 w-2/3" />
+        <SkeletonBlock className="h-12 w-full rounded-2xl" />
+      </div>
+    </section>
+  );
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [upcomingJobs, setUpcomingJobs] = useState<UpcomingJob[]>([]);
-  const [jobsLoading, setJobsLoading] = useState(false);
+  const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
+  const [summaryLoading, setSummaryLoading] = useState(true);
   const hasSubmittedVerification =
     user?.role === 'WORKER' && Boolean(user.certificationUrl);
 
-  const formatScheduledDate = (dateString: string) =>
-    new Date(dateString).toLocaleString(undefined, {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchDashboard = async () => {
       try {
         const token = localStorage.getItem('token');
         if (!token) {
@@ -62,19 +234,18 @@ export default function DashboardPage() {
           return;
         }
 
-        const response = await api.get('/users/profile');
-        const userData = response.data;
-        setUser(userData);
+        const profileResponse = await api.get('/users/profile');
+        setUser(profileResponse.data);
 
-        setJobsLoading(true);
+        setSummaryLoading(true);
         try {
-          const jobsResponse = await api.get('/service-requests/upcoming');
-          setUpcomingJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
-        } catch (jobsError) {
-          console.error('Failed to fetch upcoming jobs:', jobsError);
-          setUpcomingJobs([]);
+          const summaryResponse = await api.get('/dashboard/summary');
+          setSummary(summaryResponse.data);
+        } catch (summaryError) {
+          console.error('Failed to fetch dashboard summary:', summaryError);
+          setSummary(null);
         } finally {
-          setJobsLoading(false);
+          setSummaryLoading(false);
         }
       } catch (error) {
         console.error('Failed to fetch profile:', error);
@@ -85,7 +256,7 @@ export default function DashboardPage() {
       }
     };
 
-    fetchProfile();
+    fetchDashboard();
   }, [router]);
 
   const handleLogout = () => {
@@ -94,25 +265,25 @@ export default function DashboardPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (!user) {
     return null;
   }
 
+  const workerSummary = summary?.worker;
+  const customerSummary = summary?.customer;
+  const currentJob = workerSummary?.currentJob;
+  const nextWorkerJob = workerSummary?.nextScheduledJob;
+  const nextCustomerJob = customerSummary?.nextScheduledJob;
+  const bookedServices = customerSummary?.recentActiveJobs ?? [];
+  const todaysEarnings = 0;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex justify-between items-center">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#eff6ff,_#eef2ff_35%,_#f8fafc_70%,_#ffffff_100%)] text-slate-900">
+      <header className="border-b border-white/70 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Image
               src="/skillhat_logo_v2.png"
@@ -121,13 +292,16 @@ export default function DashboardPage() {
               height={40}
               className="rounded-lg"
             />
-            <h1 className="text-2xl font-bold text-gray-900">SkillHat</h1>
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-950">SkillHat</h1>
+              <p className="text-xs text-slate-500">Your workspace for jobs and requests</p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <NotificationBell />
             <button
               onClick={handleLogout}
-              className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800 transition-colors"
+              className="rounded-full px-4 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-50 hover:text-rose-700"
             >
               Logout
             </button>
@@ -135,151 +309,307 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        {/* Welcome Section */}
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-          <div className="flex items-center justify-between">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <section className="rounded-3xl border border-white/80 bg-slate-950 px-6 py-8 text-white shadow-2xl shadow-slate-900/10 sm:px-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                Welcome back, {user.fullName}!
+              <p className="text-sm font-medium uppercase tracking-[0.28em] text-slate-300">Dashboard</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Welcome back, {user.fullName}.
               </h2>
-              <p className="text-gray-600">
-                {user.role === 'WORKER' ? 'Find your next opportunity' : 'Manage your job requests'}
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+                {user.role === 'WORKER'
+                  ? 'Track active jobs, upcoming schedules, and the next assignment without leaving the dashboard.'
+                  : 'Monitor request progress, booked services, and the current state of your job queue.'}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
               <span
-                className={`px-4 py-2 rounded-full text-sm font-medium ${
+                className={`rounded-full px-4 py-2 text-sm font-semibold ${
                   user.role === 'WORKER'
-                    ? 'bg-blue-100 text-blue-800'
-                    : 'bg-green-100 text-green-800'
+                    ? 'bg-sky-400/15 text-sky-200 ring-1 ring-inset ring-sky-300/20'
+                    : 'bg-emerald-400/15 text-emerald-200 ring-1 ring-inset ring-emerald-300/20'
                 }`}
               >
                 {user.role}
               </span>
               {user.isVerified && (
-                <span className="px-4 py-2 rounded-full text-sm font-medium bg-green-100 text-green-800">
-                  ✓ Verified
+                <span className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-inset ring-white/20">
+                  Verified account
                 </span>
               )}
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Profile Section */}
-          <div className="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-gray-900">Profile Information</h3>
+        <section className="mt-8">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 className="text-xl font-semibold text-slate-950">Widgets</h3>
+              <p className="text-sm text-slate-600">Role-specific status at a glance.</p>
+            </div>
+          </div>
+
+          {user.role === 'WORKER' && (
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+              <WidgetShell title="Current Job" subtitle="What you are actively working on right now.">
+                {summaryLoading ? (
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-2">
+                        <SkeletonBlock className="h-5 w-40" />
+                        <SkeletonBlock className="h-4 w-24" />
+                      </div>
+                      <SkeletonBlock className="h-7 w-20" />
+                    </div>
+                    <SkeletonBlock className="h-4 w-full" />
+                    <SkeletonBlock className="h-4 w-4/5" />
+                    <SkeletonBlock className="h-4 w-3/5" />
+                  </div>
+                ) : currentJob ? (
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h4 className="text-lg font-semibold text-slate-950">{currentJob.title}</h4>
+                        <p className="text-sm text-slate-600">{currentJob.category}</p>
+                      </div>
+                      <StatusBadge status={currentJob.status} />
+                    </div>
+                    <JobSummaryRow label="Customer" value={currentJob.customer?.fullName || 'Unassigned'} />
+                    <JobSummaryRow label="Scheduled" value={formatScheduledDate(currentJob.scheduledDate)} />
+                    <JobSummaryRow label="Address" value={currentJob.address || 'No address provided'} />
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-600">
+                    No current job is in progress. When a job starts, it will appear here.
+                  </p>
+                )}
+              </WidgetShell>
+
+              <WidgetShell title="Today's Earnings" subtitle="Check here to keep track of your daily earnings!">
+                {summaryLoading ? (
+                  <div className="space-y-3">
+                    <SkeletonBlock className="h-12 w-36" />
+                    <SkeletonBlock className="h-4 w-full" />
+                    <SkeletonBlock className="h-12 w-full rounded-xl" />
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="text-4xl font-semibold tracking-tight text-slate-950">
+                      {formatCurrency(todaysEarnings)}
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+                      Completed jobs today: {workerSummary?.completedJobs ?? 0}
+                    </div>
+                  </div>
+                )}
+              </WidgetShell>
+
+              <WidgetShell title="Next Scheduled Job" subtitle="The next booking on your calendar.">
+                {summaryLoading ? (
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-2">
+                        <SkeletonBlock className="h-5 w-40" />
+                        <SkeletonBlock className="h-4 w-24" />
+                      </div>
+                      <SkeletonBlock className="h-7 w-20" />
+                    </div>
+                    <SkeletonBlock className="h-4 w-full" />
+                    <SkeletonBlock className="h-4 w-4/5" />
+                    <SkeletonBlock className="h-4 w-3/5" />
+                  </div>
+                ) : nextWorkerJob ? (
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h4 className="text-lg font-semibold text-slate-950">{nextWorkerJob.title}</h4>
+                        <p className="text-sm text-slate-600">{nextWorkerJob.category}</p>
+                      </div>
+                      <StatusBadge status={nextWorkerJob.status} />
+                    </div>
+                    <JobSummaryRow label="Customer" value={nextWorkerJob.customer?.fullName || 'Unknown'} />
+                    <JobSummaryRow label="When" value={formatScheduledDate(nextWorkerJob.scheduledDate)} />
+                    <JobSummaryRow label="Address" value={nextWorkerJob.address || 'No address provided'} />
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-600">
+                    No upcoming job is scheduled yet. Check the job board for your next assignment.
+                  </p>
+                )}
+              </WidgetShell>
+            </div>
+          )}
+
+          {user.role === 'CUSTOMER' && (
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              <WidgetShell title="Active Request Status" subtitle="A quick view of your open requests and their status.">
+                {summaryLoading ? (
+                  <div className="space-y-4">
+                    <div className="flex items-end justify-between gap-4">
+                      <div className="space-y-2">
+                        <SkeletonBlock className="h-4 w-28" />
+                        <SkeletonBlock className="h-10 w-20" />
+                      </div>
+                      <SkeletonBlock className="h-9 w-28 rounded-full" />
+                    </div>
+                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                      <SkeletonBlock className="h-4 w-40" />
+                      <SkeletonBlock className="h-4 w-56" />
+                      <SkeletonBlock className="h-4 w-32" />
+                    </div>
+                  </div>
+                ) : customerSummary ? (
+                  <div className="space-y-4">
+                    <div className="flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-sm text-slate-500">Active requests</p>
+                        <p className="text-4xl font-semibold tracking-tight text-slate-950">
+                          {customerSummary.activeJobs}
+                        </p>
+                      </div>
+                      <div className="rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-700">
+                        {customerSummary.upcomingJobs} scheduled
+                      </div>
+                    </div>
+
+                    {nextCustomerJob ? (
+                      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className="text-sm font-semibold text-slate-950">Next scheduled request</p>
+                            <p className="text-sm text-slate-600">{nextCustomerJob.title}</p>
+                          </div>
+                          <StatusBadge status={nextCustomerJob.status} />
+                        </div>
+                        <p className="mt-3 text-sm text-slate-600">
+                          {formatScheduledDate(nextCustomerJob.scheduledDate)}
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-sm text-slate-600">
+                        No active request is scheduled yet. Create a request to start tracking progress.
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-600">
+                    We could not load your request summary right now.
+                  </p>
+                )}
+              </WidgetShell>
+
+              <WidgetShell title="Booked Services" subtitle="Recent active services you have posted.">
+                {summaryLoading ? (
+                  <div className="space-y-3">
+                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                      <SkeletonBlock className="h-4 w-40" />
+                      <SkeletonBlock className="h-4 w-56" />
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <SkeletonBlock className="h-4 w-full" />
+                        <SkeletonBlock className="h-4 w-full" />
+                      </div>
+                    </div>
+                    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                      <SkeletonBlock className="h-4 w-36" />
+                      <SkeletonBlock className="h-4 w-48" />
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <SkeletonBlock className="h-4 w-full" />
+                        <SkeletonBlock className="h-4 w-full" />
+                      </div>
+                    </div>
+                  </div>
+                ) : bookedServices.length > 0 ? (
+                  <div className="space-y-3">
+                    {bookedServices.slice(0, 3).map((job) => (
+                      <article key={job.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <h4 className="text-base font-semibold text-slate-950">{job.title}</h4>
+                            <p className="text-sm text-slate-600">
+                              {job.category} • {formatScheduledDate(job.scheduledDate)}
+                            </p>
+                          </div>
+                          <StatusBadge status={job.status} />
+                        </div>
+
+                        <div className="mt-3 grid gap-2 text-sm text-slate-600 sm:grid-cols-2">
+                          <p>
+                            <span className="font-medium text-slate-500">Worker: </span>
+                            {job.worker?.fullName || 'Not assigned yet'}
+                          </p>
+                          <p>
+                            <span className="font-medium text-slate-500">Address: </span>
+                            {job.address || 'No address provided'}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-600">
+                    You have no active bookings yet. Once you post a request, it will appear here.
+                  </p>
+                )}
+              </WidgetShell>
+            </div>
+          )}
+        </section>
+
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm shadow-slate-200/60 backdrop-blur">
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-xl font-semibold text-slate-950">Profile Information</h3>
               <button
                 onClick={() => router.push('/profile/edit')}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
               >
                 Edit Profile
               </button>
             </div>
 
-            <div className="space-y-4">
-                <div className="flex items-center py-3 border-b border-gray-200">
-                  <span className="text-sm font-medium text-gray-600 w-32">Full Name:</span>
-                  <span className="text-gray-900">{user.fullName}</span>
-                </div>
-                <div className="flex items-center py-3 border-b border-gray-200">
-                  <span className="text-sm font-medium text-gray-600 w-32">Email:</span>
-                  <span className="text-gray-900">{user.email}</span>
-                </div>
-                <div className="flex items-center py-3 border-b border-gray-200">
-                  <span className="text-sm font-medium text-gray-600 w-32">Account Type:</span>
-                  <span className="text-gray-900">{user.role}</span>
-                </div>
-                <div className="flex items-center py-3">
-                  <span className="text-sm font-medium text-gray-600 w-32">Status:</span>
-                  <span
-                    className={`px-3 py-1 rounded-full text-sm ${
-                      user.isVerified
-                        ? 'bg-green-100 text-green-800'
-                        : hasSubmittedVerification
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-yellow-100 text-yellow-800'
-                    }`}
-                  >
-                    {user.isVerified
-                      ? 'Verified'
+            <div className="mt-6 space-y-1">
+              <div className="flex items-center justify-between gap-4 border-b border-slate-100 py-3">
+                <span className="text-sm font-medium text-slate-500">Full Name</span>
+                <span className="text-sm text-slate-950">{user.fullName}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-slate-100 py-3">
+                <span className="text-sm font-medium text-slate-500">Email</span>
+                <span className="text-sm text-slate-950">{user.email}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-slate-100 py-3">
+                <span className="text-sm font-medium text-slate-500">Account Type</span>
+                <span className="text-sm text-slate-950">{user.role}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-sm font-medium text-slate-500">Status</span>
+                <span
+                  className={`rounded-full px-3 py-1 text-sm font-medium ${
+                    user.isVerified
+                      ? 'bg-emerald-100 text-emerald-800'
                       : hasSubmittedVerification
-                        ? 'Verification Submitted'
-                        : 'Pending Verification'}
-                  </span>
-                </div>
+                        ? 'bg-sky-100 text-sky-800'
+                        : 'bg-amber-100 text-amber-800'
+                  }`}
+                >
+                  {user.isVerified
+                    ? 'Verified'
+                    : hasSubmittedVerification
+                      ? 'Verification Submitted'
+                      : 'Pending Verification'}
+                </span>
               </div>
-
-              <div className="mt-8 border-t border-gray-200 pt-6">
-                <div className="mb-4">
-                  <h4 className="text-lg font-semibold text-gray-900">Upcoming Jobs</h4>
-                </div>
-
-                {jobsLoading && <p className="text-sm text-gray-600">Loading upcoming jobs...</p>}
-
-                {!jobsLoading && upcomingJobs.length === 0 && (
-                  <p className="text-sm text-gray-600">
-                    No upcoming jobs yet. Once a worker accepts your request, it will appear here.
-                  </p>
-                )}
-
-                {!jobsLoading && upcomingJobs.length > 0 && (
-                  <div className="space-y-3">
-                    {upcomingJobs.slice(0, 3).map((job) => {
-                      const workerName = job.worker?.fullName || 'Not assigned yet';
-                      const workerPhone = job.worker?.phone || 'N/A';
-
-                      return (
-                        <article key={job.id} className="rounded-lg border border-gray-200 bg-gray-50 p-4">
-                          <div className="flex flex-wrap items-start justify-between gap-3">
-                            <div>
-                              <h5 className="text-base font-semibold text-gray-900">{job.title}</h5>
-                              <p className="text-sm text-gray-600">
-                                {job.category} • {formatScheduledDate(job.scheduledDate)}
-                              </p>
-                              {job.address && (
-                                <p className="mt-1 text-xs text-gray-500">{job.address}</p>
-                              )}
-                            </div>
-                            <StatusBadge status={job.status} />
-                          </div>
-
-                          <div className="mt-3 rounded-md bg-white p-3 border border-gray-200">
-                            <p className="text-xs font-semibold text-gray-700 uppercase tracking-wide mb-2">
-                              Worker Details
-                            </p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-                              <p className="text-gray-700">
-                                <span className="font-medium text-gray-600">Name: </span>
-                                {workerName}
-                              </p>
-                              <p className="text-gray-700">
-                                <span className="font-medium text-gray-600">Phone: </span>
-                                {workerPhone}
-                              </p>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+            </div>
           </div>
 
-          {/* Quick Actions Sidebar */}
           <div className="space-y-6">
-            {/* Worker-specific actions */}
             {user.role === 'WORKER' && (
               <>
                 {!user.isVerified && (
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
                     <div className="flex items-start">
                       <svg
-                        className="w-5 h-5 text-yellow-600 mt-0.5 mr-2 flex-shrink-0"
+                        className="mr-2 mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -292,10 +622,10 @@ export default function DashboardPage() {
                         />
                       </svg>
                       <div>
-                        <h4 className="text-sm font-semibold text-yellow-900 mb-1">
+                        <h4 className="mb-1 text-sm font-semibold text-amber-900">
                           {hasSubmittedVerification ? 'Verification Submitted' : 'Verification Required'}
                         </h4>
-                        <p className="text-xs text-yellow-800">
+                        <p className="text-xs text-amber-800">
                           {hasSubmittedVerification
                             ? "Your account is under review. You'll be notified once verified."
                             : 'Submit your certification URL to start verification.'}
@@ -305,88 +635,86 @@ export default function DashboardPage() {
                   </div>
                 )}
 
-                <div className="bg-white rounded-lg shadow-md p-4">
-                  <h4 className="font-semibold text-gray-900 mb-3">Worker Actions</h4>
+                <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
+                  <h4 className="mb-3 font-semibold text-slate-950">Worker Actions</h4>
                   <div className="space-y-2">
                     {!user.isVerified && !hasSubmittedVerification && (
                       <button
                         onClick={() => router.push('/verify-worker')}
-                        className="w-full text-left px-4 py-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors border border-blue-200"
+                        className="w-full rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-left transition hover:bg-sky-100"
                       >
-                        <p className="text-sm font-medium text-blue-900">Request Verification</p>
-                        <p className="text-xs text-blue-700">Complete verification process</p>
+                        <p className="text-sm font-medium text-sky-900">Request Verification</p>
+                        <p className="text-xs text-sky-700">Complete verification process</p>
                       </button>
                     )}
                     <button
                       onClick={() => router.push('/worker/jobs')}
-                      className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                      className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                     >
-                      <p className="text-sm font-medium text-gray-900">Browse Jobs</p>
-                      <p className="text-xs text-gray-600">Find new opportunities</p>
+                      <p className="text-sm font-medium text-slate-950">Browse Jobs</p>
+                      <p className="text-xs text-slate-600">Find new opportunities</p>
                     </button>
                     <button
                       onClick={() => router.push('/worker/jobs')}
-                      className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                      className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                     >
-                      <p className="text-sm font-medium text-gray-900">My Applications</p>
-                      <p className="text-xs text-gray-600">Track your job applications</p>
+                      <p className="text-sm font-medium text-slate-950">My Applications</p>
+                      <p className="text-xs text-slate-600">Track your job applications</p>
                     </button>
                   </div>
                 </div>
               </>
             )}
 
-            {/* Customer-specific actions */}
             {user.role === 'CUSTOMER' && (
-              <div className="bg-white rounded-lg shadow-md p-4">
-                <h4 className="font-semibold text-gray-900 mb-3">Customer Actions</h4>
+              <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
+                <h4 className="mb-3 font-semibold text-slate-950">Customer Actions</h4>
                 <div className="space-y-2">
                   <button
                     onClick={() => router.push('/service-requests/new')}
-                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                   >
-                    <p className="text-sm font-medium text-gray-900">Post a Job</p>
-                    <p className="text-xs text-gray-600">Find workers for your task</p>
+                    <p className="text-sm font-medium text-slate-950">Post a Job</p>
+                    <p className="text-xs text-slate-600">Find workers for your task</p>
                   </button>
                   <button
                     onClick={() => router.push('/my-jobs')}
-                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                   >
-                    <p className="text-sm font-medium text-gray-900">My Jobs</p>
-                    <p className="text-xs text-gray-600">View posted jobs</p>
+                    <p className="text-sm font-medium text-slate-950">My Jobs</p>
+                    <p className="text-xs text-slate-600">View posted jobs</p>
                   </button>
                   <button
                     onClick={() => router.push('/job-history')}
-                    className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                   >
-                    <p className="text-sm font-medium text-gray-900">Job History</p>
-                    <p className="text-xs text-gray-600">Filter by completed, cancelled, and more</p>
+                    <p className="text-sm font-medium text-slate-950">Job History</p>
+                    <p className="text-xs text-slate-600">Filter by completed, cancelled, and more</p>
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Common Section */}
-            <div className="bg-white rounded-lg shadow-md p-4">
-              <h4 className="font-semibold text-gray-900 mb-3">Account</h4>
+            <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
+              <h4 className="mb-3 font-semibold text-slate-950">Account</h4>
               <div className="space-y-2">
                 <button
                   onClick={() => router.push('/settings')}
-                  className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                 >
-                  <p className="text-sm font-medium text-gray-900">Settings</p>
-                  <p className="text-xs text-gray-600">Manage preferences</p>
+                  <p className="text-sm font-medium text-slate-950">Settings</p>
+                  <p className="text-xs text-slate-600">Manage preferences</p>
                 </button>
                 <button
                   onClick={() => router.push('/job-history')}
-                  className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                 >
-                  <p className="text-sm font-medium text-gray-900">Job History</p>
-                  <p className="text-xs text-gray-600">View and filter your past jobs</p>
+                  <p className="text-sm font-medium text-slate-950">Job History</p>
+                  <p className="text-xs text-slate-600">View and filter your past jobs</p>
                 </button>
-                <button className="w-full text-left px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                  <p className="text-sm font-medium text-gray-900">Help & Support</p>
-                  <p className="text-xs text-gray-600">Get assistance</p>
+                <button className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100">
+                  <p className="text-sm font-medium text-slate-950">Help & Support</p>
+                  <p className="text-xs text-slate-600">Get assistance</p>
                 </button>
               </div>
             </div>
