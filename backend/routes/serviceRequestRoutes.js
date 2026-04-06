@@ -17,6 +17,8 @@ router.get('/upcoming', serviceRequestController.getUpcomingJobs);
 
 router.get('/my', serviceRequestController.getMyJobs);
 
+router.get('/history', serviceRequestController.getJobHistory);
+
 
 module.exports = router;
 

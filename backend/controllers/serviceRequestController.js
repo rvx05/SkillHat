@@ -219,3 +219,97 @@ exports.getMyJobs = async (req, res) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+/**
+ * GET /api/service-requests/history
+ * Get user's job history (completed and cancelled jobs)
+ */
+exports.getJobHistory = async (req, res) => {
+  try {
+    const userId = req.user.userId;
+    const { status } = req.query; // Optional filter: 'COMPLETED', 'CANCELLED', or 'all'
+
+    // Get user to determine role
+    const user = await prisma.user.findUnique({
+      where: { id: userId }
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    // Build where clause based on role
+    let whereClause = {};
+
+    if (user.role === 'WORKER') {
+      whereClause.workerId = userId;
+    } else if (user.role === 'CUSTOMER') {
+      whereClause.customerId = userId;
+    }
+
+    // Filter by status if provided
+    if (status && status !== 'all') {
+      if (status === 'COMPLETED' || status === 'CANCELLED') {
+        whereClause.status = status;
+      } else {
+        return res.status(400).json({ 
+          error: 'Invalid status filter. Use COMPLETED, CANCELLED, or all' 
+        });
+      }
+    } else {
+      // Default: show both completed and cancelled
+      whereClause.status = {
+        in: ['COMPLETED', 'CANCELLED']
+      };
+    }
+
+    // Fetch job history
+    const jobs = await prisma.serviceRequest.findMany({
+      where: whereClause,
+      include: {
+        customer: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            avatarUrl: true
+          }
+        },
+        worker: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phone: true,
+            avatarUrl: true,
+            averageRating: true,
+            totalReviews: true
+          }
+        },
+        reviews: {
+          include: {
+            reviewer: {
+              select: { fullName: true }
+            }
+          }
+        }
+      },
+      orderBy: {
+        updatedAt: 'desc' // Newest first (when job was last updated/completed)
+      }
+    });
+
+    res.json({
+      total: jobs.length,
+      jobs
+    });
+
+  } catch (error) {
+    console.error('Error fetching job history:', error);
+    res.status(500).json({ 
+      error: 'Failed to fetch job history',
+      details: error.message 
+    });
+  }
+};
