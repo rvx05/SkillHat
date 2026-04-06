@@ -43,15 +43,11 @@ Most Sprint 2 user stories were completed successfully, with only minor fixes ca
 
 The following user stories were selected for Sprint 3:
 
-- Story 9 — Real-Time Chat  
 - Story 13 — Secure Payment  
 - Story 14 — Post-Service Rating  
 - Story 15 — Worker Rating System  
-- Story 16 — Rating-Based Perks  
-- Story 17 — Earnings Dashboard  
 - Story 18 — View Job History  
 - Story 19 — Cancel Job Request  
-- Story 20 — Admin Dispute Management  
 - Story 21 — Delete Account  
 - Story 22 — Dashboard Overview  
 
@@ -65,11 +61,11 @@ The team discussed availability and distributed work across backend, frontend, a
 
 | Team Member | Expected Capacity | Main Focus |
 |------------|------------------|-----------|
-| Rahul      | Medium–High      | Backend APIs, payments, ratings |
-| Angad      | Medium           | Backend logic, dashboards, optimization |
-| Khushi     | Medium–High      | Frontend UI (dashboard, ratings, chat) |
-| Saurav     | Medium           | Frontend integration, API connection |
-| Dev        | Medium           | Documentation, diagrams, reports |
+| Rahul      | 40HOURS          |  Backend APIs, payments, ratings |
+| Angad      | 35 HOURS         |Backend logic, dashboards, optimization |
+| Khushi     | 40 HOURS         |Frontend UI (dashboard, ratings, chat) |
+| Saurav     | 35 HOURS         | Frontend integration, API connection |
+| Dev        | 30 HOURS         | Documentation, diagrams, reports |
 
 Each team member will contribute to at least one major feature.
 
@@ -120,10 +116,8 @@ The team will track all Sprint 3 work using Trello.
 
 By the end of Sprint 3, SkillHat should support:
 
-- Real-time communication between users  
 - Secure payment system  
 - Worker rating and feedback system  
-- Earnings tracking for workers  
 - Job history for customers  
 - Account management features  
 - Dashboard overview of system activity  
@@ -146,22 +140,16 @@ The team divided user stories into implementation tasks:
 
 | Story | Task | Assigned To |
 |------|------|------------|
-| 9 — Real-Time Chat | Chat UI | Khushi & Saurav |
-|  | Messaging logic | Rahul & Angad |
 | 13 — Secure Payment | Payment API | Rahul & Angad |
 |  | Payment UI | Khushi & Saurav |
 | 14 — Post-Service Rating | Rating UI | Khushi & Saurav |
 |  | Save rating logic | Rahul & Angad |
 | 15 — Worker Rating System | Calculate average rating | Rahul & Angad |
 |  | Display rating | Khushi & Saurav |
-| 16 — Rating-Based Perks | Prioritization logic | Rahul & Angad |
-| 17 — Earnings Dashboard | Earnings calculation | Rahul & Angad |
-|  | Dashboard UI | Khushi & Saurav |
 | 18 — View Job History | Job history UI | Khushi & Saurav |
 |  | Fetch job history API | Rahul & Angad |
 | 19 — Cancel Job Request | Cancel logic | Rahul & Angad |
 |  | UI button | Khushi & Saurav |
-| 20 — Admin Dispute Management | Admin logic | Rahul & Angad |
 | 21 — Delete Account | Delete API | Rahul & Angad |
 |  | UI flow | Khushi & Saurav |
 | 22 — Dashboard Overview | Dashboard backend | Rahul & Angad |

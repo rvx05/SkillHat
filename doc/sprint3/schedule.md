@@ -16,15 +16,11 @@ The goal is to understand how remaining backlog features depend on each other, d
 
 ## Sprint 3 Tasks Considered
 
-- Real-Time Chat  
 - Secure Payment  
 - Post-Service Rating  
 - Worker Rating System  
-- Rating-Based Perks  
-- Earnings Dashboard  
 - View Job History  
 - Cancel Job Request  
-- Admin Dispute Management  
 - Delete Account  
 - Dashboard Overview  
   
@@ -34,15 +30,11 @@ The goal is to understand how remaining backlog features depend on each other, d
 
 Each task maps to Sprint 3 user stories:
 
-- Story 9 — Real-Time Chat  
 - Story 13 — Secure Payment  
 - Story 14 — Post-Service Rating  
 - Story 15 — Worker Rating System  
-- Story 16 — Rating-Based Perks  
-- Story 17 — Earnings Dashboard  
 - Story 18 — View Job History  
 - Story 19 — Cancel Job Request  
-- Story 20 — Admin Dispute Management  
 - Story 21 — Delete Account  
 - Story 22 — Dashboard Overview  
 
@@ -55,7 +47,6 @@ Each task maps to Sprint 3 user stories:
 ### Parallel Tasks
 These can be done at the same time:
 
-- Real-Time Chat  
 - View Job History  
 - Cancel Job Request  
 - Delete Account  
@@ -69,10 +60,7 @@ These must follow order:
 - Complete payment  
 - Rate worker after job  
 - Update worker rating  
-- Apply rating-based perks  
-- Calculate earnings  
 - Display dashboard overview  
-- Handle admin disputes  
 
 ---
 
@@ -99,13 +87,7 @@ Start
    ↓
    Story 15: Worker Rating System
    ↓
-   Story 16: Rating-Based Perks
-   ↓
-   Story 17: Earnings Dashboard
-   ↓
    Story 22: Dashboard Overview
-   ↓
-   Story 20: Admin Dispute Management
    ↓
    End
 ```   
@@ -115,21 +97,17 @@ Start
 
 ## Critical Path
 
-Secure Payment → Post-Service Rating → Worker Rating System → Rating-Based Perks → Earnings Dashboard → Dashboard Overview → Admin Dispute Management  
+Secure Payment → Post-Service Rating → Worker Rating System → Dashboard Overview 
 
 ---
 
 ## Critical Path Justification
 
-- Payments must be completed before earnings can be tracked  
+- Payments must be completed before ratings can be given 
 - Ratings can only happen after job completion  
 - Worker rating depends on user feedback  
-- Perks depend on worker ratings  
-- Earnings depend on completed and paid jobs  
 - Dashboard aggregates all system data  
-- Admin tools depend on completed job records  
-
-Any delay here delays the entire sprint  
+- Any delay here delays the entire sprint  
 
 ---
 
