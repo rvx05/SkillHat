@@ -96,7 +96,22 @@ exports.createReview = async (req, res) => {
         }
       }
     });
+    const worker = await prisma.user.findUnique({
+  where: { id: job.workerId },
+  select: { averageRating: true, totalReviews: true }
+});
 
+const newTotalReviews = worker.totalReviews + 1;
+const newAverageRating = 
+  ((worker.averageRating * worker.totalReviews) + parseInt(rating)) / newTotalReviews;
+
+await prisma.user.update({
+  where: { id: job.workerId },
+  data: {
+    averageRating: newAverageRating,
+    totalReviews: newTotalReviews
+  }
+});
     res.status(201).json({
       message: 'Review submitted successfully',
       review
