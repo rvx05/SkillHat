@@ -585,18 +585,22 @@ export default function DashboardPage() {
                 <span className="text-sm font-medium text-slate-500">Status</span>
                 <span
                   className={`rounded-full px-3 py-1 text-sm font-medium ${
-                    user.isVerified
+                    user.role === 'CUSTOMER'
                       ? 'bg-emerald-100 text-emerald-800'
-                      : hasSubmittedVerification
-                        ? 'bg-sky-100 text-sky-800'
-                        : 'bg-amber-100 text-amber-800'
+                      : user.isVerified
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : hasSubmittedVerification
+                          ? 'bg-sky-100 text-sky-800'
+                          : 'bg-amber-100 text-amber-800'
                   }`}
                 >
-                  {user.isVerified
-                    ? 'Verified'
-                    : hasSubmittedVerification
-                      ? 'Verification Submitted'
-                      : 'Pending Verification'}
+                  {user.role === 'CUSTOMER'
+                    ? 'CUSTOMER'
+                    : user.isVerified
+                      ? 'Verified'
+                      : hasSubmittedVerification
+                        ? 'Verification Submitted'
+                        : 'Pending Verification'}
                 </span>
               </div>
             </div>

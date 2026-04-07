@@ -76,12 +76,58 @@ function JobCard({ job }: { job: MyJob }) {
   );
 }
 
+const canCustomerCancelJob = (job: MyJob, userRole: Role | undefined) =>
+  userRole === 'CUSTOMER' && (job.status === 'PENDING' || job.status === 'ASSIGNED');
+
 export default function MyJobsPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [jobs, setJobs] = useState<MyJob[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [cancellingJobId, setCancellingJobId] = useState<number | null>(null);
+
+  const loadMyJobs = async () => {
+    const profileResponse = await api.get('/users/profile');
+    const profileData: UserProfile = profileResponse.data;
+    setUser(profileData);
+
+    const jobsResponse = await api.get('/service-requests/my');
+    setJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
+  };
+
+  const handleCancelJob = async (job: MyJob) => {
+    if (!canCustomerCancelJob(job, user?.role)) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Cancel job "${job.title}"? This action cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setCancellingJobId(job.id);
+    setError(null);
+    setSuccessMessage(null);
+
+    try {
+      await api.put(`/service-requests/${job.id}/cancel`);
+      setSuccessMessage('Job cancelled successfully.');
+      await loadMyJobs();
+    } catch (err: any) {
+      const message =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        'Unable to cancel this job right now.';
+      setError(message);
+    } finally {
+      setCancellingJobId(null);
+    }
+  };
 
   useEffect(() => {
     const fetchMyJobs = async () => {
@@ -92,12 +138,7 @@ export default function MyJobsPage() {
           return;
         }
 
-        const profileResponse = await api.get('/users/profile');
-        const profileData: UserProfile = profileResponse.data;
-        setUser(profileData);
-
-        const jobsResponse = await api.get('/service-requests/my');
-        setJobs(Array.isArray(jobsResponse.data) ? jobsResponse.data : []);
+        await loadMyJobs();
       } catch (err: any) {
         const message =
           err?.response?.data?.error ||
@@ -155,12 +196,32 @@ export default function MyJobsPage() {
                 </span>
               </div>
 
+              {successMessage && (
+                <p className="mb-4 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">
+                  {successMessage}
+                </p>
+              )}
+
               {jobs.length === 0 ? (
                 <p className="text-sm text-gray-600">No jobs created yet.</p>
               ) : (
                 <div className="space-y-3">
                   {jobs.map((job) => (
-                    <JobCard key={job.id} job={job} />
+                    <div key={job.id}>
+                      <JobCard job={job} />
+                      {canCustomerCancelJob(job, user?.role) && (
+                        <div className="mt-2 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => handleCancelJob(job)}
+                            disabled={cancellingJobId === job.id}
+                            className="rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            {cancellingJobId === job.id ? 'Cancelling...' : 'Cancel Job'}
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </div>
               )}
