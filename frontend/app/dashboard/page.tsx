@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import NotificationBell from '@/app/components/NotificationBell';
+import StarRating from '@/app/components/StarRating';
 import StatusBadge from '@/app/components/StatusBadge';
 import { api } from '@/src/utils/api';
 
@@ -43,6 +44,12 @@ interface DashboardSummary {
     completedJobs: number;
     currentJob: ServiceRequestSummary | null;
     nextScheduledJob: ServiceRequestSummary | null;
+    rating?: {
+      averageRating: number;
+      totalReviews: number;
+      verificationStatus?: 'PENDING' | 'APPROVED' | 'REJECTED';
+      isVerified?: boolean;
+    };
   };
   customer?: {
     activeJobs: number;
@@ -279,6 +286,12 @@ export default function DashboardPage() {
   const nextCustomerJob = customerSummary?.nextScheduledJob;
   const bookedServices = customerSummary?.recentActiveJobs ?? [];
   const todaysEarnings = 0;
+  const workerReviewCount = workerSummary?.rating?.totalReviews ?? 0;
+  const workerAverageRating = workerReviewCount > 0 ? Number(workerSummary?.rating?.averageRating ?? 0) || 0 : 0;
+  const workerRatingLabel =
+    workerReviewCount > 0
+      ? `${workerAverageRating.toFixed(1)} average across ${workerReviewCount} review${workerReviewCount === 1 ? '' : 's'}`
+      : 'No reviews yet';
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#eff6ff,_#eef2ff_35%,_#f8fafc_70%,_#ffffff_100%)] text-slate-900">
@@ -638,6 +651,47 @@ export default function DashboardPage() {
                     </div>
                   </div>
                 )}
+
+                <WidgetShell title="Worker Rating" subtitle="Your customer feedback at a glance.">
+                  {summaryLoading ? (
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="space-y-2">
+                          <SkeletonBlock className="h-4 w-28" />
+                          <SkeletonBlock className="h-10 w-20" />
+                        </div>
+                        <SkeletonBlock className="h-9 w-24 rounded-full" />
+                      </div>
+                      <SkeletonBlock className="h-12 w-full rounded-2xl" />
+                      <SkeletonBlock className="h-4 w-4/5" />
+                    </div>
+                  ) : workerSummary?.rating ? (
+                    <div className="space-y-4">
+                      <div className="flex items-end justify-between gap-4">
+                        <div>
+                          <p className="text-sm text-slate-500">Average rating</p>
+                          <p className="text-4xl font-semibold tracking-tight text-slate-950">
+                            {workerAverageRating.toFixed(1)}
+                          </p>
+                        </div>
+                        <div className="rounded-full bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700">
+                          {workerReviewCount} review{workerReviewCount === 1 ? '' : 's'}
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl bg-slate-50 p-4">
+                        <StarRating value={Math.round(workerAverageRating)} onChange={() => undefined} disabled label={workerRatingLabel} />
+                        <p className="mt-3 text-sm text-slate-600">
+                          {workerReviewCount > 0
+                            ? `Based on ${workerReviewCount} completed review${workerReviewCount === 1 ? '' : 's'}.`
+                            : 'No completed reviews yet.'}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-slate-600">We could not load your rating right now.</p>
+                  )}
+                </WidgetShell>
 
                 <div className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm shadow-slate-200/60 backdrop-blur">
                   <h4 className="mb-3 font-semibold text-slate-950">Worker Actions</h4>
