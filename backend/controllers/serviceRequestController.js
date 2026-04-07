@@ -130,6 +130,31 @@ exports.updateJobStatus = async (req, res) => {
       return res.status(403).json({ error: 'You are not assigned to this job.' });
     }
 
+    const now = new Date();
+    const scheduledDate = new Date(job.scheduledDate);
+
+    if (status === 'COMPLETED') {
+      if (now < scheduledDate) {
+        return res.status(400).json({
+          error: 'You can only mark this job completed after its scheduled date has passed.',
+          scheduledDate: job.scheduledDate
+        });
+      }
+
+      if (job.status !== 'ASSIGNED' && job.status !== 'IN_PROGRESS') {
+        return res.status(400).json({
+          error: `Cannot complete job from ${job.status}`
+        });
+      }
+
+      const updatedJob = await prisma.serviceRequest.update({
+        where: { id: parseInt(id) },
+        data: { status }
+      });
+
+      return res.json({ message: `Job status updated to ${status}`, job: updatedJob });
+    }
+
     const validTransitions = {
       'PENDING': ['ASSIGNED', 'CANCELLED'], 
       'ASSIGNED': ['IN_PROGRESS', 'CANCELLED'],

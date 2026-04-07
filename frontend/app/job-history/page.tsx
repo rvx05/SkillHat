@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/src/utils/api';
 import StatusBadge from '@/app/components/StatusBadge';
+import ReviewModel from '@/app/components/ReviewModel';
+import StarRating from '@/app/components/StarRating';
 
 type JobStatus = 'PENDING' | 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
 type Role = 'WORKER' | 'CUSTOMER';
@@ -33,6 +35,16 @@ interface JobHistoryItem {
   worker?: JobPerson | null;
 }
 
+interface ReviewSummary {
+  id: number;
+  rating: number;
+  comment: string | null;
+  createdAt: string;
+  reviewer?: {
+    fullName?: string;
+  };
+}
+
 const HISTORY_FILTERS: Array<{ key: HistoryFilter; label: string }> = [
   { key: 'ALL', label: 'All' },
   { key: 'COMPLETED', label: 'Completed' },
@@ -51,12 +63,24 @@ const formatDateTime = (dateString: string) =>
     minute: '2-digit',
   });
 
-function HistoryCard({ job }: { job: JobHistoryItem }) {
+function HistoryCard({
+  job,
+  userRole,
+  review,
+  onReview,
+}: {
+  job: JobHistoryItem;
+  userRole: Role | null;
+  review: ReviewSummary | null | undefined;
+  onReview: (job: JobHistoryItem) => void;
+}) {
   const workerName = job.worker?.fullName || 'Not assigned yet';
   const workerPhone = job.worker?.phone || 'N/A';
+  const canReview = userRole === 'CUSTOMER' && job.status === 'COMPLETED';
+  const reviewLabel = review ? `Reviewed ${review.rating} out of 5 stars` : 'Review available after completion';
 
   return (
-    <article className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+    <article className="rounded-2xl border border-gray-200 bg-gray-50 p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-gray-900">{job.title}</h3>
@@ -81,6 +105,47 @@ function HistoryCard({ job }: { job: JobHistoryItem }) {
           </p>
         </div>
       </div>
+
+      {canReview && (
+        <div className="mt-4 rounded-2xl border border-amber-100 bg-amber-50/70 p-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-slate-950">Worker review</p>
+              <p className="mt-1 text-sm text-slate-600">
+                {review ? 'You already reviewed this job.' : 'Share feedback for the worker who completed this job.'}
+              </p>
+            </div>
+
+            {!review && review !== undefined && (
+              <button
+                type="button"
+                onClick={() => onReview(job)}
+                className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Leave Review
+              </button>
+            )}
+          </div>
+
+          {review === undefined && <p className="mt-3 text-sm text-slate-500">Checking review status...</p>}
+
+          {review && (
+            <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-emerald-900">Your review</p>
+                  <p className="mt-1 text-xs text-slate-500">Submitted on {formatDateTime(review.createdAt)}</p>
+                </div>
+                <StarRating value={review.rating} onChange={() => undefined} disabled label={reviewLabel} />
+              </div>
+
+              {review.comment && <p className="mt-3 text-sm text-slate-700">{review.comment}</p>}
+            </div>
+          )}
+
+          {review === null && <p className="mt-3 text-sm text-slate-500">No review has been submitted yet.</p>}
+        </div>
+      )}
     </article>
   );
 }
@@ -89,6 +154,8 @@ export default function JobHistoryPage() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [jobs, setJobs] = useState<JobHistoryItem[]>([]);
+  const [reviewByJobId, setReviewByJobId] = useState<Record<number, ReviewSummary | null | undefined>>({});
+  const [activeReviewJob, setActiveReviewJob] = useState<JobHistoryItem | null>(null);
   const [filter, setFilter] = useState<HistoryFilter>('ALL');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -130,6 +197,57 @@ export default function JobHistoryPage() {
     fetchJobHistory();
   }, [router]);
 
+  useEffect(() => {
+    if (!user || user.role !== 'CUSTOMER' || jobs.length === 0) {
+      return;
+    }
+
+    const completedJobs = jobs.filter((job) => job.status === 'COMPLETED');
+    if (completedJobs.length === 0) {
+      setReviewByJobId({});
+      return;
+    }
+
+    let cancelled = false;
+
+    const loadReviews = async () => {
+      const reviewEntries = await Promise.all(
+        completedJobs.map(async (job) => {
+          try {
+            const response = await api.get(`/reviews/job/${job.id}`);
+            return [job.id, response.data as ReviewSummary] as const;
+          } catch (reviewError: any) {
+            if (reviewError?.response?.status !== 404) {
+              console.error(`Unable to load review for job ${job.id}:`, reviewError);
+            }
+
+            return [job.id, null] as const;
+          }
+        })
+      );
+
+      if (cancelled) {
+        return;
+      }
+
+      setReviewByJobId((previous) => {
+        const nextState = { ...previous };
+
+        for (const [jobId, review] of reviewEntries) {
+          nextState[jobId] = review;
+        }
+
+        return nextState;
+      });
+    };
+
+    loadReviews();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [jobs, user]);
+
   const counts = useMemo(() => {
     return jobs.reduce<Record<JobStatus, number>>(
       (acc, job) => {
@@ -152,6 +270,13 @@ export default function JobHistoryPage() {
     }
     return jobs.filter((job) => job.status === filter);
   }, [filter, jobs]);
+
+  const handleReviewSubmitted = (jobId: number, review: ReviewSummary) => {
+    setReviewByJobId((previous) => ({
+      ...previous,
+      [jobId]: review,
+    }));
+  };
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50 px-4 py-10 sm:px-6 lg:px-8">
@@ -229,7 +354,13 @@ export default function JobHistoryPage() {
               ) : (
                 <div className="space-y-3">
                   {filteredJobs.map((job) => (
-                    <HistoryCard key={job.id} job={job} />
+                    <HistoryCard
+                      key={job.id}
+                      job={job}
+                      userRole={user?.role || null}
+                      review={reviewByJobId[job.id]}
+                      onReview={setActiveReviewJob}
+                    />
                   ))}
                 </div>
               )}
@@ -241,6 +372,19 @@ export default function JobHistoryPage() {
           <p className="mt-6 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
             You are viewing jobs connected to your worker account.
           </p>
+        )}
+
+        {activeReviewJob && user?.role === 'CUSTOMER' && (
+          <ReviewModel
+            isOpen={Boolean(activeReviewJob)}
+            jobId={activeReviewJob.id}
+            jobTitle={activeReviewJob.title}
+            workerName={activeReviewJob.worker?.fullName || 'the assigned worker'}
+            onClose={() => setActiveReviewJob(null)}
+            onSubmitted={(review) => {
+              handleReviewSubmitted(activeReviewJob.id, review);
+            }}
+          />
         )}
       </div>
     </main>
