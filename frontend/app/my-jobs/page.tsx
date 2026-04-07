@@ -42,9 +42,23 @@ const formatDateTime = (dateString: string) =>
     minute: '2-digit',
   });
 
-function JobCard({ job }: { job: MyJob }) {
+function JobCard({
+  job,
+  userRole,
+  onMarkCompleted,
+  completing,
+}: {
+  job: MyJob;
+  userRole: Role | null;
+  onMarkCompleted: (job: MyJob) => void;
+  completing: boolean;
+}) {
   const workerName = job.worker?.fullName || 'Not assigned yet';
   const workerPhone = job.worker?.phone || 'N/A';
+  const canWorkerCompleteJob =
+    userRole === 'WORKER' &&
+    (job.status === 'ASSIGNED' || job.status === 'IN_PROGRESS') &&
+    new Date(job.scheduledDate).getTime() <= Date.now();
 
   return (
     <article className="rounded-xl border border-gray-200 bg-gray-50 p-4">
@@ -72,6 +86,30 @@ function JobCard({ job }: { job: MyJob }) {
           </p>
         </div>
       </div>
+
+      {userRole === 'WORKER' && (
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-medium text-slate-950">Worker action</p>
+              <p className="mt-1 text-xs text-slate-600">
+                {canWorkerCompleteJob
+                  ? 'The scheduled time has passed, so you can mark this job completed.'
+                  : 'This job can be marked completed once the scheduled time has passed.'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onMarkCompleted(job)}
+              disabled={!canWorkerCompleteJob || completing}
+              className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              {completing ? 'Updating...' : 'Mark Completed'}
+            </button>
+          </div>
+        </div>
+      )}
     </article>
   );
 }
@@ -87,6 +125,7 @@ export default function MyJobsPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [cancellingJobId, setCancellingJobId] = useState<number | null>(null);
+  const [completingJobId, setCompletingJobId] = useState<number | null>(null);
 
   const loadMyJobs = async () => {
     const profileResponse = await api.get('/users/profile');
@@ -126,6 +165,41 @@ export default function MyJobsPage() {
       setError(message);
     } finally {
       setCancellingJobId(null);
+    }
+  };
+
+  const handleMarkCompleted = async (job: MyJob) => {
+    if (user?.role !== 'WORKER') {
+      return;
+    }
+
+    const scheduledDate = new Date(job.scheduledDate);
+    if (scheduledDate.getTime() > Date.now()) {
+      setError('You can only complete this job after its scheduled time has passed.');
+      return;
+    }
+
+    if (job.status !== 'ASSIGNED' && job.status !== 'IN_PROGRESS') {
+      setError('Only assigned or in-progress jobs can be marked completed.');
+      return;
+    }
+
+    setCompletingJobId(job.id);
+    setError(null);
+    setSuccessMessage(null);
+
+    try {
+      await api.put(`/service-requests/${job.id}/status`, { status: 'COMPLETED' });
+      setSuccessMessage('Job marked as completed.');
+      await loadMyJobs();
+    } catch (err: any) {
+      const message =
+        err?.response?.data?.error ||
+        err?.response?.data?.message ||
+        'Unable to complete this job right now.';
+      setError(message);
+    } finally {
+      setCompletingJobId(null);
     }
   };
 
@@ -208,7 +282,12 @@ export default function MyJobsPage() {
                 <div className="space-y-3">
                   {jobs.map((job) => (
                     <div key={job.id}>
-                      <JobCard job={job} />
+                      <JobCard
+                        job={job}
+                        userRole={user?.role || null}
+                        onMarkCompleted={handleMarkCompleted}
+                        completing={completingJobId === job.id}
+                      />
                       {canCustomerCancelJob(job, user?.role) && (
                         <div className="mt-2 flex justify-end">
                           <button

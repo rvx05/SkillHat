@@ -659,7 +659,7 @@ export default function DashboardPage() {
                       <p className="text-xs text-slate-600">Find new opportunities</p>
                     </button>
                     <button
-                      onClick={() => router.push('/worker/jobs')}
+                      onClick={() => router.push('/my-jobs')}
                       className="w-full rounded-xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
                     >
                       <p className="text-sm font-medium text-slate-950">My Applications</p>
