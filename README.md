@@ -184,6 +184,20 @@ The Sprint 2 documentation includes the following files:
 - **schedule.pdf** – Network diagram illustrating task dependencies and the critical path for the sprint.  
 - **sprint2_rubric.md** – Sprint 2 evaluation rubric outlining grading criteria.
 
+The Sprint 3 documentation includes the following files:
+
+- **PB.md** – Updated Product Backlog including refined and newly added user stories for upcoming work.  
+- **SR2.md** – Sprint 2 Retrospective documenting team reflections, improvements, and lessons learned.  
+- **sprint3.md** – Sprint 3 planning document outlining sprint goals, selected user stories, and task breakdown.  
+- **standups.md** – Standup logs capturing team progress, commitments, and blockers throughout the sprint.  
+- **backend.md** – Updates to backend architecture, including new routes, services, or logic implemented in Sprint 3.  
+- **frontend.md** – Frontend updates including new components, pages, and UI improvements.  
+- **database.md** – Changes and updates to the database schema and models.  
+- **Burndown Chart.pdf** – Burndown chart visualizing sprint progress, velocity, and comparison with planned work.  
+- **schedule.md** – Description and analysis of task dependencies and sprint scheduling.  
+- **schedule.pdf** – Network diagram illustrating task dependencies and the critical path for the sprint.  
+- **sprint3_rubric.md** – Sprint 3 evaluation rubric outlining grading criteria.
+
 All documentation is written in **Markdown format** so it can be easily viewed directly on GitHub.
 <!-- Project Documents
 
