@@ -63,6 +63,24 @@ const formatDateTime = (dateString: string) =>
     minute: '2-digit',
   });
 
+function ReviewSkeleton() {
+  return (
+    <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="animate-pulse space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="space-y-2">
+            <div className="h-4 w-28 rounded bg-slate-200" />
+            <div className="h-3 w-44 rounded bg-slate-200" />
+          </div>
+          <div className="h-8 w-24 rounded-full bg-slate-200" />
+        </div>
+        <div className="h-8 w-44 rounded bg-slate-200" />
+        <div className="h-3 w-full rounded bg-slate-200" />
+      </div>
+    </div>
+  );
+}
+
 function HistoryCard({
   job,
   userRole,
@@ -77,7 +95,9 @@ function HistoryCard({
   const workerName = job.worker?.fullName || 'Not assigned yet';
   const workerPhone = job.worker?.phone || 'N/A';
   const canReview = userRole === 'CUSTOMER' && job.status === 'COMPLETED';
+  const canViewReceivedReview = userRole === 'WORKER' && job.status === 'COMPLETED';
   const reviewLabel = review ? `Reviewed ${review.rating} out of 5 stars` : 'Review available after completion';
+  const receivedReviewLabel = review ? `Received ${review.rating} out of 5 stars` : 'No review available yet';
 
   return (
     <article className="rounded-2xl border border-gray-200 bg-gray-50 p-4 shadow-sm">
@@ -127,7 +147,7 @@ function HistoryCard({
             )}
           </div>
 
-          {review === undefined && <p className="mt-3 text-sm text-slate-500">Checking review status...</p>}
+          {review === undefined && <ReviewSkeleton />}
 
           {review && (
             <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-4">
@@ -137,6 +157,45 @@ function HistoryCard({
                   <p className="mt-1 text-xs text-slate-500">Submitted on {formatDateTime(review.createdAt)}</p>
                 </div>
                 <StarRating value={review.rating} onChange={() => undefined} disabled label={reviewLabel} />
+              </div>
+
+              {review.comment && <p className="mt-3 text-sm text-slate-700">{review.comment}</p>}
+            </div>
+          )}
+
+          {review === null && <p className="mt-3 text-sm text-slate-500">No review has been submitted yet.</p>}
+        </div>
+      )}
+
+      {canViewReceivedReview && (
+        <div className="mt-4 rounded-2xl border border-sky-100 bg-sky-50/70 p-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-slate-950">Customer review</p>
+              <p className="mt-1 text-sm text-slate-600">
+                {review ? 'This is the feedback left for your completed job.' : 'No review has been posted for this job yet.'}
+              </p>
+            </div>
+
+            {review && (
+              <div className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-200">
+                {receivedReviewLabel}
+              </div>
+            )}
+          </div>
+
+          {review === undefined && <ReviewSkeleton />}
+
+          {review && (
+            <div className="mt-4 rounded-2xl border border-sky-200 bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-sky-900">Received review</p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Left by {review.reviewer?.fullName || 'the customer'} on {formatDateTime(review.createdAt)}
+                  </p>
+                </div>
+                <StarRating value={review.rating} onChange={() => undefined} disabled label={receivedReviewLabel} />
               </div>
 
               {review.comment && <p className="mt-3 text-sm text-slate-700">{review.comment}</p>}
@@ -198,7 +257,7 @@ export default function JobHistoryPage() {
   }, [router]);
 
   useEffect(() => {
-    if (!user || user.role !== 'CUSTOMER' || jobs.length === 0) {
+    if (!user || jobs.length === 0) {
       return;
     }
 
